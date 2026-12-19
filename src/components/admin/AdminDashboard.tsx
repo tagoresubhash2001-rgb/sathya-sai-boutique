@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { optimizedImageUrl } from '../shared/BoutiqueImage';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { Product, Order, Category, BannerItem, StoreSettings, ProductVariant } from '../../types';
@@ -488,7 +489,7 @@ export const AdminDashboard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#E6D7C3] text-stone-900 pb-20">
+    <div className="admin-root min-h-screen bg-[#E6D7C3] text-stone-900 pb-20">
       {/* Top Admin Header */}
       <header className="bg-[#0D3B4E] text-white border-b-2 border-[#C85A3E] px-4 sm:px-6 py-3.5 sm:py-4 sticky top-0 z-30 shadow-md">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -921,7 +922,7 @@ export const AdminDashboard: React.FC = () => {
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <img
-                                src={item.image}
+                                src={optimizedImageUrl(item.image || '', 320)}
                                 alt={item.title}
                                 className="w-10 h-12 rounded-lg object-cover border border-[#C85A3E]/40 shrink-0"
                               />
@@ -1304,7 +1305,7 @@ export const AdminDashboard: React.FC = () => {
                     </span>
                     <div className="relative rounded-2xl overflow-hidden bg-[#5A6B44] text-white min-h-[220px] sm:min-h-[260px] p-6 flex flex-col justify-end">
                       <img
-                        src={bannerForm.imageDesktop}
+                        src={optimizedImageUrl(bannerForm.imageDesktop || '', 320)}
                         alt="Preview"
                         className="absolute inset-0 w-full h-full object-cover opacity-60"
                       />
@@ -1400,7 +1401,7 @@ export const AdminDashboard: React.FC = () => {
                             {/* Circular Image Preview */}
                             <div className="w-16 h-16 rounded-full aspect-square overflow-hidden bg-[#DCCAB2] ring-2 ring-[#5A6B44]/20 shrink-0">
                               <img
-                                src={cat.imageUrl}
+                                src={optimizedImageUrl(cat.imageUrl || '', 320)}
                                 alt={cat.name}
                                 className="w-full h-full object-cover object-top"
                               />
@@ -1710,7 +1711,7 @@ export const AdminDashboard: React.FC = () => {
                           <td className="py-3 px-3">
                             <div className="flex items-center gap-3">
                               <img
-                                src={p.image}
+                                src={optimizedImageUrl(p.image || '', 320)}
                                 alt={p.title}
                                 className="w-10 h-13 rounded-lg object-cover shrink-0 border border-[#C85A3E]/40"
                               />
@@ -2290,7 +2291,7 @@ export const AdminDashboard: React.FC = () => {
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <img
-                              src={p.image}
+                              src={optimizedImageUrl(p.image || '', 320)}
                               alt={p.title}
                               className="w-12 h-14 rounded-lg object-cover border border-[#C85A3E]/40 shrink-0"
                             />

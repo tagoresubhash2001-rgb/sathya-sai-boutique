@@ -75,17 +75,17 @@ export const BackInStockForm: React.FC<BackInStockFormProps> = ({
   }
 
   return (
-    <div className="bg-[#E6D7C3] border border-[#C85A3E]/40 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
+    <div className="bg-[#F3E9DC] border border-[#9F263E]/40 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
       <div className="flex items-start gap-3">
-        <div className="w-9 h-9 rounded-xl bg-[#5A6B44]/10 text-[#5A6B44] flex items-center justify-center shrink-0 mt-0.5">
+        <div className="w-9 h-9 rounded-xl bg-[#171719]/10 text-[#6E1724] flex items-center justify-center shrink-0 mt-0.5">
           <Bell className="w-4 h-4" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#5A6B44]">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#6E1724]">
               Sold Out · Restock In Progress
             </span>
-            <span className="text-[9px] px-1.5 py-0.2 bg-[#F2E9DC] text-[#0D3B4E] border border-[#C85A3E]/40 rounded-full font-bold">
+            <span className="text-[9px] px-1.5 py-0.2 bg-[#FBF6EF] text-[#173F35] border border-[#9F263E]/40 rounded-full font-bold">
               Priority Alert
             </span>
           </div>
@@ -111,7 +111,7 @@ export const BackInStockForm: React.FC<BackInStockFormProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. yourname@example.com"
-              className="w-full pl-9 pr-3 py-2 bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E]"
+              className="w-full pl-9 pr-3 py-2 bg-[#FBF6EF] border border-[#9F263E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E]"
               required
             />
           </div>
@@ -130,7 +130,7 @@ export const BackInStockForm: React.FC<BackInStockFormProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 77806 68564"
-                className="w-full pl-9 pr-3 py-2 bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E]"
+                className="w-full pl-9 pr-3 py-2 bg-[#FBF6EF] border border-[#9F263E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E]"
               />
             </div>
           </div>
@@ -142,7 +142,7 @@ export const BackInStockForm: React.FC<BackInStockFormProps> = ({
             <select
               value={sizePreference}
               onChange={(e) => setSizePreference(e.target.value)}
-              className="w-full px-3 py-2 bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E]"
+              className="w-full px-3 py-2 bg-[#FBF6EF] border border-[#9F263E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E]"
             >
               {product.sizes.map((s) => (
                 <option key={s} value={s}>
@@ -158,7 +158,7 @@ export const BackInStockForm: React.FC<BackInStockFormProps> = ({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2.5 bg-[#5A6B44] hover:bg-[#5A6B44] disabled:bg-stone-400 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+          className="w-full py-2.5 bg-[#171719] hover:bg-[#171719] disabled:bg-stone-400 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
         >
           {isSubmitting ? (
             <>

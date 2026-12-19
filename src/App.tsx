@@ -1,5 +1,4 @@
-import React from 'react';
-import { BulkUploadPage } from './pages/BulkUploadPage';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { CartProvider, useCart } from './context/CartContext';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -22,7 +21,13 @@ import { EnquiryModal } from './components/EnquiryModal';
 import { AccountModal } from './components/AccountModal';
 import { ToastContainer } from './components/ToastContainer';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
-import { AdminDashboard } from './components/admin/AdminDashboard';
+const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
+const BulkUploadPage = lazy(() => import('./pages/BulkUploadPage').then((m) => ({ default: m.BulkUploadPage })));
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="w-8 h-8 rounded-full border-2 border-[#6E1724]/20 border-t-[#6E1724] animate-spin" />
+  </div>
+);
 
 import { ShippingPolicyPage } from './pages/ShippingPolicyPage';
 import { ReturnRefundPolicyPage } from './pages/ReturnRefundPolicyPage';
@@ -32,8 +37,10 @@ import { PaymentCallbackPage } from './pages/PaymentCallbackPage';
 
 const AdminRouteWrapper: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#E6D7C3]">
-      <AdminDashboard />
+    <div className="min-h-screen bg-[#F3E9DC]">
+      <Suspense fallback={<PageLoader />}>
+        <AdminDashboard />
+      </Suspense>
       <ToastContainer />
     </div>
   );
@@ -41,7 +48,7 @@ const AdminRouteWrapper: React.FC = () => {
 
 const StorefrontLayout: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#E6D7C3] text-stone-900 flex flex-col justify-between selection:bg-[#E8D8C4] selection:text-stone-900">
+    <div className="min-h-screen bg-[#F3E9DC] text-stone-900 flex flex-col justify-between selection:bg-[#E8D8C4] selection:text-stone-900">
       {/* 1. Header with Sree Sathya Sai Silks Logo, Home & Shop Links, Profile, Wishlist, Cart & Search */}
       <Navbar />
 
@@ -86,7 +93,7 @@ export default function App() {
       <ScrollToTop />
       <CartProvider>
         <Routes>
-          <Route path="/bulk-upload/:token" element={<BulkUploadPage />} />
+          <Route path="/bulk-upload/:token" element={<Suspense fallback={<PageLoader />}><BulkUploadPage /></Suspense>} />
           <Route path="/admin" element={<AdminRouteWrapper />} />
           <Route path="/admin/login" element={<AdminRouteWrapper />} />
           <Route path="/*" element={<StorefrontLayout />} />

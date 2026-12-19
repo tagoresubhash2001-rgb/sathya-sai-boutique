@@ -10,7 +10,7 @@ export const TermsConditionsPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#E6D7C3] py-8 sm:py-16 animate-in fade-in duration-300">
+    <div className="min-h-screen bg-[#F3E9DC] py-8 sm:py-16 animate-in fade-in duration-300">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Back Link */}
         <Link
@@ -22,8 +22,8 @@ export const TermsConditionsPage: React.FC = () => {
         </Link>
 
         {/* Page Header */}
-        <div className="border-b border-[#C85A3E]/40 pb-6 space-y-2">
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#0D3B4E] font-bold">
+        <div className="border-b border-[#9F263E]/40 pb-6 space-y-2">
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#173F35] font-bold">
             Legal Terms &amp; Conditions
           </span>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">
@@ -35,17 +35,17 @@ export const TermsConditionsPage: React.FC = () => {
         </div>
 
         {/* Introduction Banner */}
-        <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-2xl p-5 text-xs sm:text-sm text-stone-700 leading-relaxed space-y-2 shadow-2xs">
+        <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-2xl p-5 text-xs sm:text-sm text-stone-700 leading-relaxed space-y-2 shadow-2xs">
           <p>
-            Welcome to <strong>Sree Sathya Sai Silks</strong>. By accessing our website, browsing our catalog, or placing an order, you agree to be bound by these Terms &amp; Conditions, together with our <Link to="/shipping-policy" className="text-[#5A6B44] font-semibold underline">Shipping Policy</Link>, <Link to="/return-refund-policy" className="text-[#5A6B44] font-semibold underline">Return &amp; Refund Policy</Link>, and <Link to="/privacy-policy" className="text-[#5A6B44] font-semibold underline">Privacy Policy</Link>.
+            Welcome to <strong>Sree Sathya Sai Silks</strong>. By accessing our website, browsing our catalog, or placing an order, you agree to be bound by these Terms &amp; Conditions, together with our <Link to="/shipping-policy" className="text-[#6E1724] font-semibold underline">Shipping Policy</Link>, <Link to="/return-refund-policy" className="text-[#6E1724] font-semibold underline">Return &amp; Refund Policy</Link>, and <Link to="/privacy-policy" className="text-[#6E1724] font-semibold underline">Privacy Policy</Link>.
           </p>
         </div>
 
         {/* Content Body */}
-        <div className="bg-[#F2E9DC] rounded-3xl border border-[#C85A3E]/40 p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="bg-[#FBF6EF] rounded-3xl border border-[#9F263E]/40 p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-stone-700 leading-relaxed">
           {/* Section 1 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               1. Commercial Identity &amp; Platform Ownership
             </h2>
             <p>
@@ -55,7 +55,7 @@ export const TermsConditionsPage: React.FC = () => {
 
           {/* Section 2 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               2. Handcrafted Products &amp; Natural Color Variations
             </h2>
             <p>
@@ -73,7 +73,7 @@ export const TermsConditionsPage: React.FC = () => {
 
           {/* Section 3 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               3. Pricing, Taxes &amp; Product Availability
             </h2>
             <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
@@ -91,7 +91,7 @@ export const TermsConditionsPage: React.FC = () => {
 
           {/* Section 4 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               4. Order Acceptance, Payment &amp; Fulfilment
             </h2>
             <p>
@@ -104,7 +104,7 @@ export const TermsConditionsPage: React.FC = () => {
 
           {/* Section 5 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               5. Intellectual Property
             </h2>
             <p>
@@ -114,7 +114,7 @@ export const TermsConditionsPage: React.FC = () => {
 
           {/* Section 6 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               6. Governing Law &amp; Jurisdiction
             </h2>
             <p>
@@ -124,13 +124,13 @@ export const TermsConditionsPage: React.FC = () => {
 
           {/* Section 7 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               7. Customer Support &amp; Redressal
             </h2>
             <p>
               For any questions regarding these terms, orders, or services, please contact us:
             </p>
-            <div className="bg-[#E6D7C3] p-3.5 rounded-xl border border-[#C85A3E]/40 space-y-1 text-xs">
+            <div className="bg-[#F3E9DC] p-3.5 rounded-xl border border-[#9F263E]/40 space-y-1 text-xs">
               <p className="font-semibold text-stone-900">Sree Sathya Sai Silks</p>
               <p>Gandhi Road, Varadaraja Nagar, Tirupati, AP — 517501</p>
               <p>Helpline: 077806 68564 · WhatsApp: 77806 68564</p>

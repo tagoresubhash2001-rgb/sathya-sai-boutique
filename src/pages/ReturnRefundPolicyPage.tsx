@@ -10,7 +10,7 @@ export const ReturnRefundPolicyPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#E6D7C3] py-8 sm:py-16 animate-in fade-in duration-300">
+    <div className="min-h-screen bg-[#F3E9DC] py-8 sm:py-16 animate-in fade-in duration-300">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Back Link & Breadcrumb */}
         <Link
@@ -22,8 +22,8 @@ export const ReturnRefundPolicyPage: React.FC = () => {
         </Link>
 
         {/* Page Header */}
-        <div className="border-b border-[#C85A3E]/40 pb-6 space-y-2">
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#0D3B4E] font-bold">
+        <div className="border-b border-[#9F263E]/40 pb-6 space-y-2">
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#173F35] font-bold">
             Customer Information &amp; Protection
           </span>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">
@@ -35,8 +35,8 @@ export const ReturnRefundPolicyPage: React.FC = () => {
         </div>
 
         {/* Overview Box */}
-        <div className="bg-[#5A6B44] text-stone-100 rounded-2xl p-5 sm:p-6 space-y-2 shadow-md">
-          <div className="flex items-center gap-2 text-[#C85A3E] font-semibold text-xs uppercase tracking-wider">
+        <div className="bg-[#171719] text-stone-100 rounded-2xl p-5 sm:p-6 space-y-2 shadow-md">
+          <div className="flex items-center gap-2 text-[#9F263E] font-semibold text-xs uppercase tracking-wider">
             <RotateCcw className="w-4 h-4" />
             <span>Our Quality &amp; Authenticity Pledge</span>
           </div>
@@ -46,10 +46,10 @@ export const ReturnRefundPolicyPage: React.FC = () => {
         </div>
 
         {/* Policy Content */}
-        <div className="bg-[#F2E9DC] rounded-3xl border border-[#C85A3E]/40 p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="bg-[#FBF6EF] rounded-3xl border border-[#9F263E]/40 p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-stone-700 leading-relaxed">
           {/* Section 1 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               1. Return Window &amp; Notification Period
             </h2>
             <p>
@@ -67,7 +67,7 @@ export const ReturnRefundPolicyPage: React.FC = () => {
 
           {/* Section 2 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               2. Eligibility Criteria for Returns &amp; Exchanges
             </h2>
             <p>To be eligible for a return or replacement, the product must satisfy the following conditions:</p>
@@ -102,12 +102,12 @@ export const ReturnRefundPolicyPage: React.FC = () => {
 
           {/* Section 3 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               3. Return Authorization &amp; Step-by-Step Workflow
             </h2>
             <ol className="list-decimal pl-5 space-y-2 text-stone-600">
               <li>
-                <strong>Initiate Request:</strong> Contact our Tirupati customer support team via WhatsApp at <a href="https://wa.me/917780668564" className="text-[#5A6B44] font-semibold underline">077806 68564</a> or email <strong>sreesathyasaisilks2@gmail.com</strong> with your Order ID and photo evidence.
+                <strong>Initiate Request:</strong> Contact our Tirupati customer support team via WhatsApp at <a href="https://wa.me/917780668564" className="text-[#6E1724] font-semibold underline">077806 68564</a> or email <strong>sreesathyasaisilks2@gmail.com</strong> with your Order ID and photo evidence.
               </li>
               <li>
                 <strong>Evaluation &amp; RMA:</strong> Our boutique manager reviews the case within 24 business hours. If approved, a Return Merchandise Authorization (RMA) is generated.
@@ -123,7 +123,7 @@ export const ReturnRefundPolicyPage: React.FC = () => {
 
           {/* Section 4 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               4. Refund Timelines &amp; Settlement Modes
             </h2>
             <p>
@@ -144,7 +144,7 @@ export const ReturnRefundPolicyPage: React.FC = () => {
 
           {/* Section 5 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#9F263E]/25 pb-2">
               5. Order Cancellation Policy
             </h2>
             <ul className="list-disc pl-5 space-y-1 text-stone-600">

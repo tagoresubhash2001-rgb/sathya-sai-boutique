@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { optimizedImageUrl } from '../shared/BoutiqueImage';
 import {
   Link2,
   Copy,
@@ -370,7 +371,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
               >
                 <div className="flex -space-x-2">
                   {s.items.slice(0, 4).map((i) => (
-                    <img key={i.id} src={i.image} alt="" className="w-10 h-12 object-cover rounded-lg border-2 border-white" />
+                    <img key={i.id} src={optimizedImageUrl(i.image || '', 320)} alt="" className="w-10 h-12 object-cover rounded-lg border-2 border-white" />
                   ))}
                 </div>
                 <div className="flex-1 text-xs">
@@ -401,7 +402,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
                         }`}
                       >
                         <div className="relative">
-                          <img src={i.image} alt={i.title} className="w-full aspect-[3/4] object-cover rounded-lg" />
+                          <img src={optimizedImageUrl(i.image || '', 320)} alt={i.title} className="w-full aspect-[3/4] object-cover rounded-lg" />
                           {i.status !== 'published' && (
                             <input
                               type="checkbox"

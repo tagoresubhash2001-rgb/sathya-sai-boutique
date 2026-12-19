@@ -142,7 +142,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       aria-label="Featured Collection Carousel"
-      className="py-3 sm:py-6 bg-[#E6D7C3] select-none"
+      className="py-3 sm:py-6 bg-[#F3E9DC] select-none"
       onMouseEnter={() => setIsPlaying(false)}
       onMouseLeave={() => setIsPlaying(true)}
     >
@@ -152,7 +152,7 @@ export const HeroSection: React.FC = () => {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="relative rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden bg-[#48573A] text-white min-h-[360px] sm:min-h-[440px] lg:min-h-[480px] flex items-center shadow-lg transition-all"
+          className="relative rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden bg-[#6E1724] text-white min-h-[360px] sm:min-h-[440px] lg:min-h-[480px] flex items-center shadow-lg transition-all"
         >
           {/* Background Images with dedicated responsive focal points */}
           <div className="absolute inset-0">
@@ -190,7 +190,7 @@ export const HeroSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleExplore(slide.category)}
-                className="px-7 sm:px-9 py-3.5 sm:py-4 bg-[#5A6B44] text-white hover:bg-[#48573A] hover:text-white active:scale-95 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 flex items-center gap-2.5 shadow-md cursor-pointer shrink-0"
+                className="px-7 sm:px-9 py-3.5 sm:py-4 bg-[#171719] text-white hover:bg-[#6E1724] hover:text-white active:scale-95 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 flex items-center gap-2.5 shadow-md cursor-pointer shrink-0"
               >
                 <span>{slide.ctaText}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -222,7 +222,7 @@ export const HeroSection: React.FC = () => {
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
               aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#5A6B44]/90 hover:bg-[#5A6B44] border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#171719]/90 hover:bg-[#171719] border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs"
               title={isPlaying ? 'Pause Autoplay' : 'Resume Autoplay'}
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
@@ -233,7 +233,7 @@ export const HeroSection: React.FC = () => {
               type="button"
               onClick={prevSlide}
               aria-label="Previous Slide"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#5A6B44]/90 hover:bg-[#5A6B44] border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs active:scale-95"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#171719]/90 hover:bg-[#171719] border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -243,7 +243,7 @@ export const HeroSection: React.FC = () => {
               type="button"
               onClick={nextSlide}
               aria-label="Next Slide"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#5A6B44]/90 hover:bg-[#5A6B44] border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs active:scale-95"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#171719]/90 hover:bg-[#171719] border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs active:scale-95"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -264,7 +264,7 @@ export const HeroSection: React.FC = () => {
                 onClick={() => setCurrentSlide(idx)}
                 className={`transition-all duration-300 rounded-full cursor-pointer h-2 ${
                   idx === currentSlide
-                    ? 'w-8 bg-[#C85A3E]'
+                    ? 'w-8 bg-[#9F263E]'
                     : 'w-2 bg-white/40 hover:bg-white/70'
                 }`}
               />

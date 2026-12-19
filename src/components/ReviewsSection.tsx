@@ -40,11 +40,11 @@ export const ReviewsSection: React.FC = () => {
   };
 
   return (
-    <section className="py-16 bg-[#E6D7C3] border-b border-[#C85A3E]/40">
+    <section className="py-16 bg-[#F3E9DC] border-b border-[#9F263E]/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#0D3B4E]">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#173F35]">
               Verified Client Experiences
             </span>
             <h2 className="text-3xl sm:text-4xl font-serif text-stone-900 mt-1">
@@ -54,7 +54,7 @@ export const ReviewsSection: React.FC = () => {
 
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-6 py-3 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-95 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all flex items-center gap-2 self-start md:self-auto shadow-xs cursor-pointer"
+            className="px-6 py-3 bg-[#171719] hover:bg-[#171719] active:scale-95 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all flex items-center gap-2 self-start md:self-auto shadow-xs cursor-pointer"
           >
             <MessageSquarePlus className="w-3.5 h-3.5" />
             <span>Write a Review</span>
@@ -66,16 +66,16 @@ export const ReviewsSection: React.FC = () => {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-[#F2E9DC] p-6 border border-[#C85A3E]/40 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="bg-[#FBF6EF] p-6 border border-[#9F263E]/40 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div className="space-y-3">
                 {/* Stars */}
-                <div className="flex items-center gap-1 text-[#C85A3E]">
+                <div className="flex items-center gap-1 text-[#9F263E]">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
                       className={`w-3.5 h-3.5 ${
-                        i < rev.rating ? 'fill-current text-[#C85A3E]' : 'text-stone-300'
+                        i < rev.rating ? 'fill-current text-[#9F263E]' : 'text-stone-300'
                       }`}
                     />
                   ))}
@@ -91,7 +91,7 @@ export const ReviewsSection: React.FC = () => {
               </div>
 
               {/* Author & Product */}
-              <div className="pt-4 mt-4 border-t border-[#C85A3E]/25 space-y-1">
+              <div className="pt-4 mt-4 border-t border-[#9F263E]/25 space-y-1">
                 <div className="flex items-center justify-between text-xs font-semibold text-stone-900">
                   <span>{rev.author}</span>
                   <span className="text-stone-400 font-normal">{rev.city}</span>
@@ -117,8 +117,8 @@ export const ReviewsSection: React.FC = () => {
       {/* Review Submission Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-[#F2E9DC] max-w-lg w-full p-6 sm:p-8 rounded-2xl border border-[#C85A3E]/40 shadow-2xl relative space-y-5">
-            <div className="flex items-center justify-between border-b border-[#C85A3E]/40 pb-3">
+          <div className="bg-[#FBF6EF] max-w-lg w-full p-6 sm:p-8 rounded-2xl border border-[#9F263E]/40 shadow-2xl relative space-y-5">
+            <div className="flex items-center justify-between border-b border-[#9F263E]/40 pb-3">
               <h3 className="text-lg font-serif font-semibold text-stone-900">
                 Share Your Boutique Experience
               </h3>
@@ -138,7 +138,7 @@ export const ReviewsSection: React.FC = () => {
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
                   placeholder="e.g. Swathi Chennupati"
-                  className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none"
                 />
               </div>
 
@@ -149,7 +149,7 @@ export const ReviewsSection: React.FC = () => {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="e.g. Tirupati / Hyderabad / Dallas"
-                  className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none"
                 />
               </div>
 
@@ -158,7 +158,7 @@ export const ReviewsSection: React.FC = () => {
                 <select
                   value={productId}
                   onChange={(e) => setProductId(e.target.value)}
-                  className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none bg-[#F2E9DC]"
+                  className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none bg-[#FBF6EF]"
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -176,11 +176,11 @@ export const ReviewsSection: React.FC = () => {
                       key={star}
                       type="button"
                       onClick={() => setRating(star)}
-                      className="p-1 text-stone-400 hover:text-[#C85A3E] transition-colors"
+                      className="p-1 text-stone-400 hover:text-[#9F263E] transition-colors"
                     >
                       <Star
                         className={`w-6 h-6 ${
-                          star <= rating ? 'fill-current text-[#C85A3E]' : 'text-stone-300'
+                          star <= rating ? 'fill-current text-[#9F263E]' : 'text-stone-300'
                         }`}
                       />
                     </button>
@@ -198,7 +198,7 @@ export const ReviewsSection: React.FC = () => {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Tell us about the fabric texture, zari luster, fit, and your shopping experience with Sree Sathya Sai Silks..."
-                  className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none"
                 />
               </div>
 
@@ -208,13 +208,13 @@ export const ReviewsSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-[#C85A3E]/60 text-stone-700 hover:bg-[#E6D7C3] active:scale-95 uppercase tracking-wider font-semibold rounded-lg text-xs"
+                  className="px-4 py-2 border border-[#9F263E]/60 text-stone-700 hover:bg-[#F3E9DC] active:scale-95 uppercase tracking-wider font-semibold rounded-lg text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-95 text-white uppercase tracking-wider font-semibold rounded-lg shadow-sm text-xs"
+                  className="px-6 py-2 bg-[#171719] hover:bg-[#171719] active:scale-95 text-white uppercase tracking-wider font-semibold rounded-lg shadow-sm text-xs"
                 >
                   Submit Review
                 </button>

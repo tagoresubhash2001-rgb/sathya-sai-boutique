@@ -23,13 +23,13 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#0D3B4E] text-[#FAF9F5] border-t border-[#5A6B44]">
+    <footer className="bg-[#173F35] text-[#FAF9F5] border-t border-[#171719]">
       {/* 1. Shared Newsletter Signup Row */}
-      <div className="border-b border-[#5A6B44]/80 py-10 bg-black/30">
+      <div className="border-b border-[#171719]/80 py-10 bg-black/30">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left space-y-1">
-              <span className="text-xs uppercase tracking-widest text-[#C85A3E] font-bold">
+              <span className="text-xs uppercase tracking-widest text-[#9F263E] font-bold">
                 Stay In Touch
               </span>
               <h3 className="text-xl sm:text-2xl font-serif font-bold text-white">
@@ -47,11 +47,11 @@ export const Footer: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
                 aria-label="Email address for newsletter"
-                className="bg-[#5A6B44] border border-stone-700/80 rounded-full px-5 py-3 text-xs text-white placeholder-stone-500 focus:outline-hidden focus:border-[#C85A3E] flex-1 min-w-0"
+                className="bg-[#171719] border border-stone-700/80 rounded-full px-5 py-3 text-xs text-white placeholder-stone-500 focus:outline-hidden focus:border-[#9F263E] flex-1 min-w-0"
               />
               <button
                 type="submit"
-                className="min-h-[44px] px-6 py-3 bg-[#C85A3E] hover:bg-[#C49746] active:scale-95 text-stone-950 text-xs font-semibold uppercase tracking-wider rounded-full transition-all shrink-0 flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                className="min-h-[44px] px-6 py-3 bg-[#9F263E] hover:bg-[#C49746] active:scale-95 text-stone-950 text-xs font-semibold uppercase tracking-wider rounded-full transition-all shrink-0 flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
               >
                 <span>Subscribe</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -70,13 +70,13 @@ export const Footer: React.FC = () => {
               <img
                 src="/assets/brand/logo.png"
                 alt="Sree Sathya Sai Silks Official Logo"
-                className="w-14 h-14 rounded-full object-contain bg-[#F2E9DC] shadow-md border border-[#C85A3E]/50 group-hover:scale-105 transition-transform shrink-0"
+                className="w-14 h-14 rounded-full object-contain bg-[#FBF6EF] shadow-md border border-[#9F263E]/50 group-hover:scale-105 transition-transform shrink-0"
               />
               <div>
-                <h2 className="text-2xl font-serif tracking-[0.16em] uppercase font-bold text-white group-hover:text-[#C85A3E] transition-colors leading-none">
+                <h2 className="text-2xl font-serif tracking-[0.16em] uppercase font-bold text-white group-hover:text-[#9F263E] transition-colors leading-none">
                   Sree Sathya Sai Silks
                 </h2>
-                <p className="text-[10px] tracking-[0.2em] text-[#C85A3E] uppercase font-semibold mt-1">
+                <p className="text-[10px] tracking-[0.2em] text-[#9F263E] uppercase font-semibold mt-1">
                   Varadaraja Nagar · Tirupati
                 </p>
               </div>
@@ -88,23 +88,23 @@ export const Footer: React.FC = () => {
 
             <div className="space-y-2 text-xs text-stone-300 pt-1">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#C85A3E] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#9F263E] shrink-0 mt-0.5" />
                 <span>Gandhi Road, Varadaraja Nagar, Tirupati, Andhra Pradesh 517501</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#C85A3E] shrink-0" />
+                <Phone className="w-4 h-4 text-[#9F263E] shrink-0" />
                 <a href="tel:07780668564" className="hover:text-white transition-colors underline">
                   077806 68564
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#C85A3E] shrink-0" />
+                <Mail className="w-4 h-4 text-[#9F263E] shrink-0" />
                 <a href="mailto:sreesathyasaisilks2@gmail.com" className="hover:text-white transition-colors">
                   sreesathyasaisilks2@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#C85A3E] shrink-0" />
+                <Clock className="w-4 h-4 text-[#9F263E] shrink-0" />
                 <span>Mon – Sun: 10:00 AM – 9:30 PM</span>
               </div>
             </div>
@@ -112,7 +112,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Exactly Four Primary Page Navigation Links */}
           <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-widest text-[#C85A3E] font-bold">
+            <h4 className="text-xs uppercase tracking-widest text-[#9F263E] font-bold">
               Navigation
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-300">
@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Legal & Customer Policies Section */}
           <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-widest text-[#C85A3E] font-bold">
+            <h4 className="text-xs uppercase tracking-widest text-[#9F263E] font-bold">
               Legal &amp; Policies
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-400">
@@ -182,7 +182,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Customer Services & In-Store Assistance */}
           <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-widest text-[#C85A3E] font-bold">
+            <h4 className="text-xs uppercase tracking-widest text-[#9F263E] font-bold">
               Customer Services
             </h4>
             <ul className="space-y-2.5 text-xs text-stone-400">
@@ -219,7 +219,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t border-[#5A6B44] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <div className="mt-14 pt-8 border-t border-[#171719] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
           <p>© {new Date().getFullYear()} Sree Sathya Sai Silks. All Rights Reserved. Gandhi Road, Varadaraja Nagar, Tirupati.</p>
           <div className="flex items-center gap-4 text-stone-400">
             <Link to="/" className="hover:text-white transition-colors">
@@ -244,7 +244,7 @@ export const Footer: React.FC = () => {
       {/* Legal Modal Dialog */}
       {legalModalTitle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="bg-[#E6D7C3] text-stone-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#C85A3E]/40 relative max-h-[85vh] overflow-y-auto">
+          <div className="bg-[#F3E9DC] text-stone-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#9F263E]/40 relative max-h-[85vh] overflow-y-auto">
             <h3 className="font-serif text-2xl font-bold text-stone-900 mb-4">
               {legalModalTitle}
             </h3>
@@ -294,7 +294,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLegalModalTitle(null)}
-                className="px-6 py-2.5 bg-[#5A6B44] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#48573A] transition-colors cursor-pointer"
+                className="px-6 py-2.5 bg-[#171719] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#6E1724] transition-colors cursor-pointer"
               >
                 Close
               </button>

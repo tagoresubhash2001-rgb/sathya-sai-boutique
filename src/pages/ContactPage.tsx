@@ -111,7 +111,7 @@ export const ContactPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#E6D7C3] py-6 sm:py-12 animate-in fade-in duration-300">
+    <div className="min-h-screen bg-[#F3E9DC] py-6 sm:py-12 animate-in fade-in duration-300">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-stone-500">
@@ -143,8 +143,8 @@ export const ContactPage: React.FC = () => {
         {/* B. Contact Information Cards (Phone, Email, Bulk Orders, Store Address) */}
         <section aria-label="Contact Information" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Card 1: Phone */}
-          <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
-            <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+          <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
+            <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
               <Phone className="w-5 h-5" />
             </div>
             <h2 className="font-serif text-lg font-bold text-stone-900">Phone &amp; Call</h2>
@@ -152,7 +152,7 @@ export const ContactPage: React.FC = () => {
               Speak with our boutique team 7 days a week:
             </p>
             <p className="text-sm font-semibold text-stone-900 pt-1">
-              <a href="tel:07780668564" className="hover:text-[#5A6B44] underline">
+              <a href="tel:07780668564" className="hover:text-[#6E1724] underline">
                 077806 68564
               </a>
             </p>
@@ -160,8 +160,8 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Card 2: Email */}
-          <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
-            <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+          <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
+            <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
               <Mail className="w-5 h-5" />
             </div>
             <h2 className="font-serif text-lg font-bold text-stone-900">Email Enquiries</h2>
@@ -169,7 +169,7 @@ export const ContactPage: React.FC = () => {
               Send us your questions or order inquiries:
             </p>
             <p className="text-sm font-semibold text-stone-900 pt-1">
-              <a href="mailto:sreesathyasaisilks2@gmail.com" className="hover:text-[#5A6B44] underline">
+              <a href="mailto:sreesathyasaisilks2@gmail.com" className="hover:text-[#6E1724] underline">
                 sreesathyasaisilks2@gmail.com
               </a>
             </p>
@@ -177,8 +177,8 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Card 3: Bulk Orders */}
-          <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
-            <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+          <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
+            <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
               <Package className="w-5 h-5" />
             </div>
             <h2 className="font-serif text-lg font-bold text-stone-900">Bulk &amp; Bridal Orders</h2>
@@ -186,7 +186,7 @@ export const ContactPage: React.FC = () => {
               Wedding trousseaus and bulk festive gifting:
             </p>
             <p className="text-sm font-semibold text-stone-900 pt-1">
-              <a href="mailto:sreesathyasaisilks2@gmail.com" className="hover:text-[#5A6B44] underline">
+              <a href="mailto:sreesathyasaisilks2@gmail.com" className="hover:text-[#6E1724] underline">
                 sreesathyasaisilks2@gmail.com
               </a>
             </p>
@@ -194,8 +194,8 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Card 4: Store Address */}
-          <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
-            <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+          <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs hover:shadow-sm transition-shadow">
+            <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
               <MapPin className="w-5 h-5" />
             </div>
             <h2 className="font-serif text-lg font-bold text-stone-900">Store Address</h2>
@@ -206,7 +206,7 @@ export const ContactPage: React.FC = () => {
               href="https://maps.google.com/?q=Sree+Sathya+Sai+Silks+Gandhi+Rd+Varadaraja+Nagar+Tirupati"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-xs font-semibold text-[#5A6B44] hover:underline pt-1"
+              className="inline-block text-xs font-semibold text-[#6E1724] hover:underline pt-1"
             >
               Get Directions &rarr;
             </a>
@@ -216,9 +216,9 @@ export const ContactPage: React.FC = () => {
         {/* C. Contact/Enquiry Form & D. Store Location Map */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* C. Contact / Enquiry Form */}
-          <div className="lg:col-span-7 bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 sm:p-10 shadow-xs">
+          <div className="lg:col-span-7 bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 sm:p-10 shadow-xs">
             <div className="mb-6">
-              <span className="text-xs uppercase tracking-widest text-[#0D3B4E] font-bold">
+              <span className="text-xs uppercase tracking-widest text-[#173F35] font-bold">
                 Send Us a Message
               </span>
               <h2 className="text-2xl font-serif font-bold text-stone-900 mt-1">
@@ -230,7 +230,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             {submissionState === 'success' ? (
-              <div className="p-8 text-center bg-[#E6D7C3] border border-emerald-300 rounded-2xl space-y-3 animate-in fade-in">
+              <div className="p-8 text-center bg-[#F3E9DC] border border-emerald-300 rounded-2xl space-y-3 animate-in fade-in">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <h3 className="font-serif text-xl font-bold text-stone-900">
                   Enquiry Submitted Successfully!
@@ -252,7 +252,7 @@ export const ContactPage: React.FC = () => {
                       });
                       setFormErrors({});
                     }}
-                    className="px-6 py-2.5 bg-[#5A6B44] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#48573A] transition-colors cursor-pointer"
+                    className="px-6 py-2.5 bg-[#171719] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#6E1724] transition-colors cursor-pointer"
                   >
                     Submit Another Enquiry
                   </button>
@@ -283,8 +283,8 @@ export const ContactPage: React.FC = () => {
                         if (formErrors.name) setFormErrors({ ...formErrors, name: undefined });
                       }}
                       placeholder="e.g. Sravani Devi"
-                      className={`w-full bg-[#E6D7C3] border rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E] ${
-                        formErrors.name ? 'border-rose-400 bg-rose-50/30' : 'border-[#C85A3E]/60'
+                      className={`w-full bg-[#F3E9DC] border rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E] ${
+                        formErrors.name ? 'border-rose-400 bg-rose-50/30' : 'border-[#9F263E]/60'
                       }`}
                     />
                     {formErrors.name && (
@@ -307,8 +307,8 @@ export const ContactPage: React.FC = () => {
                         if (formErrors.phone) setFormErrors({ ...formErrors, phone: undefined });
                       }}
                       placeholder="e.g. 077806 68564"
-                      className={`w-full bg-[#E6D7C3] border rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E] ${
-                        formErrors.phone ? 'border-rose-400 bg-rose-50/30' : 'border-[#C85A3E]/60'
+                      className={`w-full bg-[#F3E9DC] border rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E] ${
+                        formErrors.phone ? 'border-rose-400 bg-rose-50/30' : 'border-[#9F263E]/60'
                       }`}
                     />
                     {formErrors.phone && (
@@ -329,7 +329,7 @@ export const ContactPage: React.FC = () => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="e.g. customer@example.com"
-                      className="w-full bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E]"
+                      className="w-full bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E]"
                     />
                   </div>
 
@@ -342,7 +342,7 @@ export const ContactPage: React.FC = () => {
                       id="contact-category"
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E] cursor-pointer"
+                      className="w-full bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl px-4 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E] cursor-pointer"
                     >
                       <option value="Bridal & Occasion Wear">Bridal &amp; Occasion Wear</option>
                       <option value="Saree Curation & Draping">Saree Curation &amp; Draping</option>
@@ -368,8 +368,8 @@ export const ContactPage: React.FC = () => {
                       if (formErrors.message) setFormErrors({ ...formErrors, message: undefined });
                     }}
                     placeholder="Tell us about the occasion, fabric preference, color choices, or any specific questions..."
-                    className={`w-full bg-[#E6D7C3] border rounded-xl p-3 text-xs text-stone-900 focus:outline-hidden focus:border-[#C85A3E] ${
-                      formErrors.message ? 'border-rose-400 bg-rose-50/30' : 'border-[#C85A3E]/60'
+                    className={`w-full bg-[#F3E9DC] border rounded-xl p-3 text-xs text-stone-900 focus:outline-hidden focus:border-[#9F263E] ${
+                      formErrors.message ? 'border-rose-400 bg-rose-50/30' : 'border-[#9F263E]/60'
                     }`}
                   />
                   {formErrors.message && (
@@ -380,7 +380,7 @@ export const ContactPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3.5 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-98 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 bg-[#171719] hover:bg-[#171719] active:scale-98 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Submitting Enquiry...' : 'Submit Boutique Enquiry'}</span>
@@ -391,25 +391,25 @@ export const ContactPage: React.FC = () => {
 
           {/* D. Store Location & Properly Labelled Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xs">
+            <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xs">
               <div className="flex items-center gap-3">
                 <img
                   src="/assets/brand/logo.png"
                   alt="Sree Sathya Sai Silks Logo"
-                  className="w-12 h-12 rounded-full object-contain bg-[#F2E9DC] border border-[#C85A3E]/50 shadow-xs shrink-0"
+                  className="w-12 h-12 rounded-full object-contain bg-[#FBF6EF] border border-[#9F263E]/50 shadow-xs shrink-0"
                 />
                 <div>
                   <h3 className="font-serif text-lg font-bold text-stone-900">
                     Sree Sathya Sai Silks Showroom
                   </h3>
-                  <p className="text-[11px] tracking-wider uppercase text-[#0D3B4E] font-semibold">
+                  <p className="text-[11px] tracking-wider uppercase text-[#173F35] font-semibold">
                     Gandhi Road · Varadaraja Nagar
                   </p>
                 </div>
               </div>
 
               {/* Map Canvas / Visual */}
-              <div className="rounded-2xl overflow-hidden border border-[#C85A3E]/40 relative bg-[#E6D7C3] aspect-[16/10]">
+              <div className="rounded-2xl overflow-hidden border border-[#9F263E]/40 relative bg-[#F3E9DC] aspect-[16/10]">
                 <iframe
                   title="Sree Sathya Sai Silks Location Map in Varadaraja Nagar Tirupati"
                   src="https://maps.google.com/maps?q=Sree%20Sathya%20Sai%20Silks%2C%20Gandhi%20Rd%2C%20Varadaraja%20Nagar%2C%20Tirupati&output=embed"
@@ -421,7 +421,7 @@ export const ContactPage: React.FC = () => {
                   referrerPolicy="no-referrer-when-downgrade"
                   className="w-full h-full"
                 />
-                <div className="absolute top-2 left-2 bg-[#48573A]/80 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-xs">
+                <div className="absolute top-2 left-2 bg-[#6E1724]/80 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-xs">
                   Tirupati, AP 517501
                 </div>
               </div>
@@ -443,9 +443,9 @@ export const ContactPage: React.FC = () => {
                   href="https://maps.google.com/?q=Sree+Sathya+Sai+Silks+Gandhi+Rd+Varadaraja+Nagar+Tirupati"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 bg-[#E6D7C3] hover:bg-[#E6D7C3] border border-[#C85A3E]/60 text-stone-900 text-xs font-semibold uppercase tracking-wider rounded-full flex items-center justify-center gap-2 transition-all shadow-2xs"
+                  className="w-full py-3 bg-[#F3E9DC] hover:bg-[#F3E9DC] border border-[#9F263E]/60 text-stone-900 text-xs font-semibold uppercase tracking-wider rounded-full flex items-center justify-center gap-2 transition-all shadow-2xs"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-[#0D3B4E]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#173F35]" />
                   <span>Open in Google Maps / Get Directions</span>
                 </a>
               </div>
@@ -491,9 +491,9 @@ export const ContactPage: React.FC = () => {
         </div>
 
         {/* G. Relevant Customer FAQs */}
-        <section aria-labelledby="faq-heading" className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
+        <section aria-labelledby="faq-heading" className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 sm:p-10 shadow-xs space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs uppercase tracking-widest text-[#0D3B4E] font-bold">
+            <span className="text-xs uppercase tracking-widest text-[#173F35] font-bold">
               Frequently Asked Questions
             </span>
             <h2 id="faq-heading" className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
@@ -504,7 +504,7 @@ export const ContactPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="max-w-3xl mx-auto divide-y divide-[#C85A3E]/25">
+          <div className="max-w-3xl mx-auto divide-y divide-[#9F263E]/25">
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
@@ -512,12 +512,12 @@ export const ContactPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full flex items-center justify-between text-left gap-4 py-1 text-xs sm:text-sm font-semibold text-stone-900 hover:text-[#5A6B44] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between text-left gap-4 py-1 text-xs sm:text-sm font-semibold text-stone-900 hover:text-[#6E1724] transition-colors cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-stone-400 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#5A6B44]' : ''
+                        isOpen ? 'rotate-180 text-[#6E1724]' : ''
                       }`}
                     />
                   </button>

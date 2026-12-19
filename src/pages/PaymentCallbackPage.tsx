@@ -137,14 +137,14 @@ export const PaymentCallbackPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[80vh] bg-[#E6D7C3] flex items-center justify-center p-4 sm:p-8">
-      <div className="bg-[#F2E9DC] max-w-xl w-full rounded-3xl shadow-xl border border-[#C85A3E]/40 p-6 sm:p-10 text-center animate-in fade-in duration-300">
+    <div className="min-h-[80vh] bg-[#F3E9DC] flex items-center justify-center p-4 sm:p-8">
+      <div className="bg-[#FBF6EF] max-w-xl w-full rounded-3xl shadow-xl border border-[#9F263E]/40 p-6 sm:p-10 text-center animate-in fade-in duration-300">
         {/* 1. CHECKING STATUS */}
         {status === 'checking' && (
           <div className="space-y-6 py-8">
             <div className="relative w-20 h-20 mx-auto">
-              <div className="w-20 h-20 border-4 border-[#C85A3E]/40 border-t-[#8B1E2D] rounded-full animate-spin" />
-              <div className="absolute inset-0 flex items-center justify-center text-[#0D3B4E]">
+              <div className="w-20 h-20 border-4 border-[#9F263E]/40 border-t-[#8B1E2D] rounded-full animate-spin" />
+              <div className="absolute inset-0 flex items-center justify-center text-[#173F35]">
                 <ShieldCheck className="w-8 h-8" />
               </div>
             </div>
@@ -158,7 +158,7 @@ export const PaymentCallbackPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 bg-[#E6D7C3] text-stone-600 px-3 py-1.5 rounded-full text-xs font-mono">
+            <div className="inline-flex items-center gap-2 bg-[#F3E9DC] text-stone-600 px-3 py-1.5 rounded-full text-xs font-mono">
               <span>Order Ref: {orderId || merchantOrderId}</span>
             </div>
           </div>
@@ -184,25 +184,25 @@ export const PaymentCallbackPage: React.FC = () => {
             </div>
 
             {/* Transaction Receipt Card */}
-            <div className="bg-[#E6D7C3] border border-[#C85A3E]/40 rounded-2xl p-5 text-left text-xs space-y-2.5">
-              <div className="flex justify-between border-b border-[#C85A3E]/40 pb-2">
+            <div className="bg-[#F3E9DC] border border-[#9F263E]/40 rounded-2xl p-5 text-left text-xs space-y-2.5">
+              <div className="flex justify-between border-b border-[#9F263E]/40 pb-2">
                 <span className="text-stone-500">Order Reference</span>
                 <span className="font-mono font-bold text-stone-900">{orderId || confirmedOrder?.id}</span>
               </div>
-              <div className="flex justify-between border-b border-[#C85A3E]/40 pb-2">
+              <div className="flex justify-between border-b border-[#9F263E]/40 pb-2">
                 <span className="text-stone-500">Amount Paid</span>
                 <span className="font-bold text-stone-900 font-numeric">
                   ₹{(verificationData?.amount || confirmedOrder?.total || 0).toLocaleString('en-IN')}
                 </span>
               </div>
               {verificationData?.phonePeTransactionId && (
-                <div className="flex justify-between border-b border-[#C85A3E]/40 pb-2">
+                <div className="flex justify-between border-b border-[#9F263E]/40 pb-2">
                   <span className="text-stone-500">Razorpay Payment ID</span>
                   <span className="font-mono text-purple-900 font-semibold">{verificationData.phonePeTransactionId}</span>
                 </div>
               )}
               {verificationData?.utr && (
-                <div className="flex justify-between border-b border-[#C85A3E]/40 pb-2">
+                <div className="flex justify-between border-b border-[#9F263E]/40 pb-2">
                   <span className="text-stone-500">Bank UTR Reference</span>
                   <span className="font-mono font-bold text-emerald-800">{verificationData.utr}</span>
                 </div>
@@ -221,7 +221,7 @@ export const PaymentCallbackPage: React.FC = () => {
                   navigate('/');
                   setIsTrackingOpen(true);
                 }}
-                className="flex-1 py-3 px-5 bg-[#5A6B44] hover:bg-[#5A6B44] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-5 bg-[#171719] hover:bg-[#171719] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Truck className="w-4 h-4" />
                 <span>Track Your Order</span>
@@ -229,7 +229,7 @@ export const PaymentCallbackPage: React.FC = () => {
 
               <Link
                 to="/shop"
-                className="flex-1 py-3 px-5 bg-[#F2E9DC] border border-[#C85A3E]/60 hover:border-[#5A6B44] text-stone-800 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-3 px-5 bg-[#FBF6EF] border border-[#9F263E]/60 hover:border-[#171719] text-stone-800 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Continue Shopping</span>
@@ -260,7 +260,7 @@ export const PaymentCallbackPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Link
                 to="/shop"
-                className="flex-1 py-3 px-5 bg-[#5A6B44] hover:bg-[#5A6B44] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2"
+                className="flex-1 py-3 px-5 bg-[#171719] hover:bg-[#171719] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Retry from Shop</span>
@@ -298,7 +298,7 @@ export const PaymentCallbackPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#E6D7C3] border border-[#C85A3E]/40 rounded-2xl p-4 text-xs font-mono text-stone-700">
+            <div className="bg-[#F3E9DC] border border-[#9F263E]/40 rounded-2xl p-4 text-xs font-mono text-stone-700">
               Reference: {orderId || merchantOrderId}
             </div>
 
@@ -306,7 +306,7 @@ export const PaymentCallbackPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="flex-1 py-3 px-5 bg-[#5A6B44] hover:bg-[#5A6B44] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3 px-5 bg-[#171719] hover:bg-[#171719] text-white rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Re-Check Status</span>
@@ -314,7 +314,7 @@ export const PaymentCallbackPage: React.FC = () => {
 
               <Link
                 to="/shop"
-                className="flex-1 py-3 px-5 bg-[#F2E9DC] border border-[#C85A3E]/60 hover:border-[#5A6B44] text-stone-800 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-3 px-5 bg-[#FBF6EF] border border-[#9F263E]/60 hover:border-[#171719] text-stone-800 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2"
               >
                 <span>Return to Store</span>
                 <ArrowRight className="w-4 h-4" />

@@ -24,7 +24,7 @@ export const AboutPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#E6D7C3] py-6 sm:py-12 animate-in fade-in duration-300">
+    <div className="min-h-screen bg-[#F3E9DC] py-6 sm:py-12 animate-in fade-in duration-300">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
         {/* Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-stone-500">
@@ -51,7 +51,7 @@ export const AboutPage: React.FC = () => {
         {/* 2. About Sree Sathya Sai Silks — Complete Brand Introduction */}
         <section aria-labelledby="about-boutique-heading" className="space-y-6">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#0D3B4E]">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#173F35]">
               Our Story &amp; Craft
             </span>
             <h2 id="about-boutique-heading" className="text-3xl sm:text-4xl font-serif text-stone-900 mt-2 font-bold leading-tight">
@@ -81,7 +81,7 @@ export const AboutPage: React.FC = () => {
                   'Careful Dispatch & Nationwide Delivery'
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2.5 text-xs text-stone-800 font-medium">
-                    <CheckCircle2 className="w-4 h-4 text-[#0D3B4E] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#173F35] shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -89,14 +89,14 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg border border-[#C85A3E]/40">
+              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg border border-[#9F263E]/40">
                 <img
                   src="/assets/banners/silk-fold.webp"
                   alt="Traditional Saree Drapery at Sree Sathya Sai Silks"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                  <span className="text-[10px] uppercase tracking-widest text-[#C85A3E] font-bold">
+                  <span className="text-[10px] uppercase tracking-widest text-[#9F263E] font-bold">
                     Curated Ethnic Collections
                   </span>
                   <p className="font-serif text-lg font-bold mt-1">
@@ -112,10 +112,10 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* 3. Our Heritage — Since 1965 */}
-        <section aria-labelledby="about-founder-heading" className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12 shadow-xs">
+        <section aria-labelledby="about-founder-heading" className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-2xl sm:rounded-3xl p-5 sm:p-10 lg:p-12 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative rounded-3xl overflow-hidden aspect-square w-full max-w-sm shadow-xl border-4 border-[#FAF2E6] bg-[#F2E9DC] flex items-center justify-center p-10">
+              <div className="relative rounded-3xl overflow-hidden aspect-square w-full max-w-sm shadow-xl border-4 border-[#FAF2E6] bg-[#FBF6EF] flex items-center justify-center p-10">
                 <img
                   src="/assets/brand/logo.png"
                   alt="Sree Sathya Sai Silks — Est. 1965"
@@ -125,7 +125,7 @@ export const AboutPage: React.FC = () => {
             </div>
             <div className="lg:col-span-7 space-y-5">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#0D3B4E]">
+                <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#173F35]">
                   Heritage Since 1965
                 </span>
                 <h2 id="about-founder-heading" className="text-2xl sm:text-3xl font-serif text-stone-900 mt-1 font-bold">
@@ -140,7 +140,7 @@ export const AboutPage: React.FC = () => {
                   From our store on Gandhi Road, Varadaraja Nagar, we continue the same tradition of personal attention, honest pricing and carefully chosen weaves &mdash; now available online, delivered to your doorstep.
                 </p>
               </div>
-              <div className="pt-2 flex items-center gap-3 border-t border-[#C85A3E]/25">
+              <div className="pt-2 flex items-center gap-3 border-t border-[#9F263E]/25">
                 <div>
                   <span className="text-xs font-bold text-stone-900 block font-serif">
                     “Trusted by Tirupati families since 1965.”
@@ -157,11 +157,11 @@ export const AboutPage: React.FC = () => {
         {/* 4. Our Mission & 5. Our Vision (Separate, Meaningful Sections) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* 4. Our Mission */}
-          <section aria-labelledby="mission-heading" className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-8 sm:p-10 space-y-4 shadow-2xs hover:shadow-sm transition-shadow">
-            <div className="w-12 h-12 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+          <section aria-labelledby="mission-heading" className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-8 sm:p-10 space-y-4 shadow-2xs hover:shadow-sm transition-shadow">
+            <div className="w-12 h-12 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
               <Target className="w-6 h-6" />
             </div>
-            <span className="text-[11px] uppercase tracking-widest text-[#0D3B4E] font-bold block">
+            <span className="text-[11px] uppercase tracking-widest text-[#173F35] font-bold block">
               Guiding Purpose
             </span>
             <h3 id="mission-heading" className="text-2xl font-serif font-bold text-stone-900">
@@ -173,11 +173,11 @@ export const AboutPage: React.FC = () => {
           </section>
 
           {/* 5. Our Vision */}
-          <section aria-labelledby="vision-heading" className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-8 sm:p-10 space-y-4 shadow-2xs hover:shadow-sm transition-shadow">
-            <div className="w-12 h-12 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+          <section aria-labelledby="vision-heading" className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-8 sm:p-10 space-y-4 shadow-2xs hover:shadow-sm transition-shadow">
+            <div className="w-12 h-12 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
               <Compass className="w-6 h-6" />
             </div>
-            <span className="text-[11px] uppercase tracking-widest text-[#0D3B4E] font-bold block">
+            <span className="text-[11px] uppercase tracking-widest text-[#173F35] font-bold block">
               Aspiration
             </span>
             <h3 id="vision-heading" className="text-2xl font-serif font-bold text-stone-900">
@@ -192,7 +192,7 @@ export const AboutPage: React.FC = () => {
         {/* 6. Brand Values & Service Benefits */}
         <section aria-labelledby="values-heading" className="space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#0D3B4E]">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#173F35]">
               What Defines Us
             </span>
             <h2 id="values-heading" className="text-3xl font-serif text-stone-900 font-bold">
@@ -204,8 +204,8 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
-              <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+            <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
+              <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
               </div>
               <h3 className="font-serif text-lg font-bold text-stone-900">Curated Curation</h3>
               <p className="text-xs text-stone-600 leading-relaxed">
@@ -213,8 +213,8 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
-              <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+            <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
+              <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
                 <HeartHandshake className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-lg font-bold text-stone-900">Personal Stylist Care</h3>
@@ -223,8 +223,8 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
-              <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+            <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
+              <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
                 <Scissors className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-lg font-bold text-stone-900">Custom Alterations</h3>
@@ -233,8 +233,8 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
-              <div className="w-11 h-11 rounded-2xl bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E]">
+            <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-6 space-y-3 shadow-2xs">
+              <div className="w-11 h-11 rounded-2xl bg-[#FBF6EF] flex items-center justify-center text-[#173F35]">
                 <ShoppingBag className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-lg font-bold text-stone-900">Safe Delivery</h3>
@@ -246,10 +246,10 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* 7. Flagship Showroom Section with Address & Directions Link */}
-        <section aria-labelledby="showroom-heading" className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-8 sm:p-12 shadow-sm">
+        <section aria-labelledby="showroom-heading" className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-8 sm:p-12 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="text-xs uppercase tracking-widest text-[#0D3B4E] font-bold">
+              <span className="text-xs uppercase tracking-widest text-[#173F35] font-bold">
                 Experience in Person
               </span>
               <h2 id="showroom-heading" className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
@@ -261,22 +261,22 @@ export const AboutPage: React.FC = () => {
 
               <div className="space-y-3 pt-2 text-xs text-stone-700">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#0D3B4E] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#173F35] shrink-0 mt-0.5" />
                   <span>
                     <strong>Store Address:</strong> Gandhi Road, Varadaraja Nagar, Tirupati, Andhra Pradesh 517501
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-[#0D3B4E] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#173F35] shrink-0" />
                   <span>
                     <strong>Direct Desk:</strong>{' '}
-                    <a href="tel:07780668564" className="underline font-semibold hover:text-[#5A6B44]">
+                    <a href="tel:07780668564" className="underline font-semibold hover:text-[#6E1724]">
                       077806 68564
                     </a>
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Clock className="w-4 h-4 text-[#0D3B4E] shrink-0" />
+                  <Clock className="w-4 h-4 text-[#173F35] shrink-0" />
                   <span>
                     <strong>Store Hours:</strong> Monday – Sunday: 10:00 AM – 9:30 PM (Open All 7 Days)
                   </span>
@@ -288,13 +288,13 @@ export const AboutPage: React.FC = () => {
                   href="https://maps.google.com/?q=Sree+Sathya+Sai+Silks+Gandhi+Rd+Varadaraja+Nagar+Tirupati"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-95 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all shadow-xs"
+                  className="px-6 py-3 bg-[#171719] hover:bg-[#171719] active:scale-95 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all shadow-xs"
                 >
                   Get Driving Directions
                 </a>
                 <Link
                   to="/contact-us"
-                  className="px-6 py-3 bg-[#E6D7C3] hover:bg-[#E6D7C3] text-stone-800 border border-[#C85A3E]/60 text-xs font-semibold uppercase tracking-wider rounded-full transition-all"
+                  className="px-6 py-3 bg-[#F3E9DC] hover:bg-[#F3E9DC] text-stone-800 border border-[#9F263E]/60 text-xs font-semibold uppercase tracking-wider rounded-full transition-all"
                 >
                   Contact Us
                 </Link>
@@ -302,13 +302,13 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-[#E6D7C3] border border-[#C85A3E]/40 relative">
+              <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-[#F3E9DC] border border-[#9F263E]/40 relative">
                 <img
                   src="/assets/banners/saree-purple.webp"
                   alt="Sree Sathya Sai Silks Tirupati Storefront & Interior"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute top-3 right-3 bg-[#5A6B44]/90 text-white text-[10px] font-semibold px-3 py-1 rounded-full backdrop-blur-xs">
+                <div className="absolute top-3 right-3 bg-[#171719]/90 text-white text-[10px] font-semibold px-3 py-1 rounded-full backdrop-blur-xs">
                   Tirupati Flagship
                 </div>
               </div>
@@ -317,8 +317,8 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* 8. Final CTA linking to /shop */}
-        <section aria-label="Explore Collection CTA" className="text-center bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-8 sm:p-14 space-y-4">
-          <span className="text-xs uppercase tracking-widest text-[#0D3B4E] font-bold">
+        <section aria-label="Explore Collection CTA" className="text-center bg-[#FBF6EF] border border-[#9F263E]/40 rounded-3xl p-8 sm:p-14 space-y-4">
+          <span className="text-xs uppercase tracking-widest text-[#173F35] font-bold">
             Discover Our Handpicked Creastions
           </span>
           <h2 className="text-2xl sm:text-4xl font-serif font-bold text-stone-900">
@@ -330,7 +330,7 @@ export const AboutPage: React.FC = () => {
           <div className="pt-2">
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-95 text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#171719] hover:bg-[#171719] active:scale-95 text-white text-xs font-bold uppercase tracking-widest rounded-full transition-all shadow-md"
             >
               <span>Explore Collection</span>
               <ArrowRight className="w-4 h-4" />

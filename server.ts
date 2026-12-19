@@ -1,15 +1,18 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import dotenv from 'dotenv';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { buildRouter } from './server/routes';
+import { buildImageRouter } from './server/images';
 import { DATA_DIR as STORE_DATA_DIR, UPLOAD_DIR } from './server/store';
 
 dotenv.config();
 
 const app = express();
+app.use(compression());
 app.use(cors({ origin: true, credentials: true }));
 // Keep the raw body so Razorpay webhook signatures can be verified
 const jsonParser = express.json({
@@ -403,6 +406,9 @@ for (const dir of [legacyCopy, LEGACY_UPLOADS_DIR]) {
   app.use('/wp-content/uploads', express.static(dir, { maxAge: '30d' }));
 }
 
+// Resized WebP versions of product images (fast pages on mobile)
+app.use(buildImageRouter([legacyCopy, LEGACY_UPLOADS_DIR]));
+
 // Catch-all for undefined /api routes to guarantee JSON 404 response
 app.all('/api/*', (req: Request, res: Response) => {
   res.status(404).json({
@@ -423,7 +429,20 @@ app.use('/api', (err: any, req: Request, res: Response, next: any) => {
 // Static frontend serving & SPA fallback (for App Hosting / Node.js production deployment)
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 if (fs.existsSync(DIST_DIR)) {
-  app.use(express.static(DIST_DIR));
+  // Hashed build files never change: cache them for a year; index.html always fresh
+  app.use(
+    express.static(DIST_DIR, {
+      setHeaders: (res, filePath) => {
+        if (filePath.includes(`${path.sep}assets${path.sep}`) && /-[A-Za-z0-9_-]{8,}\.(js|css)$/.test(filePath)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        } else if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-cache');
+        } else {
+          res.setHeader('Cache-Control', 'public, max-age=604800');
+        }
+      },
+    })
+  );
   app.get('*', (req: Request, res: Response) => {
     res.sendFile(path.join(DIST_DIR, 'index.html'));
   });

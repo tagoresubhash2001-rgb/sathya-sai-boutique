@@ -77,11 +77,11 @@ export const RelatedProducts: React.FC<RelatedProductsProps> = ({
   return (
     <section
       aria-labelledby="related-creations-heading"
-      className="pt-10 sm:pt-14 border-t border-[#C85A3E]/40"
+      className="pt-10 sm:pt-14 border-t border-[#9F263E]/40"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-[#C85A3E]/25 gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-[#9F263E]/25 gap-2">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-[#0D3B4E] font-bold">
+          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-widest text-[#173F35] font-bold">
             <span>Curated Pairings &amp; Similar Silhouettes</span>
           </div>
           <h2
@@ -94,7 +94,7 @@ export const RelatedProducts: React.FC<RelatedProductsProps> = ({
 
         <Link
           to={`/shop?category=${currentProduct.category}`}
-          className="text-xs font-semibold uppercase tracking-wider text-stone-800 hover:text-[#5A6B44] flex items-center gap-1.5 transition-colors cursor-pointer py-1"
+          className="text-xs font-semibold uppercase tracking-wider text-stone-800 hover:text-[#6E1724] flex items-center gap-1.5 transition-colors cursor-pointer py-1"
         >
           <span>View More in {currentProduct.categoryLabel}</span>
           <ArrowRight className="w-3.5 h-3.5" />

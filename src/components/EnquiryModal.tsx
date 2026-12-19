@@ -41,10 +41,10 @@ export const EnquiryModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-fade-in">
-      <div className="bg-[#F2E9DC] max-w-xl w-full rounded-none shadow-2xl border border-[#C85A3E]/40 overflow-hidden relative p-6 sm:p-8 space-y-6">
-        <div className="flex items-center justify-between border-b border-[#C85A3E]/40 pb-3">
+      <div className="bg-[#FBF6EF] max-w-xl w-full rounded-none shadow-2xl border border-[#9F263E]/40 overflow-hidden relative p-6 sm:p-8 space-y-6">
+        <div className="flex items-center justify-between border-b border-[#9F263E]/40 pb-3">
           <div className="flex items-center gap-2">
-            <Scissors className="w-5 h-5 text-[#0D3B4E]" />
+            <Scissors className="w-5 h-5 text-[#173F35]" />
             <h3 className="text-xl font-serif font-semibold text-stone-900">
               Boutique Services & Bridal Styling
             </h3>
@@ -82,7 +82,7 @@ export const EnquiryModal: React.FC = () => {
                     type="button"
                     onClick={() => setType(item.id as any)}
                     className={`p-2.5 border rounded flex flex-col items-center justify-center gap-1 transition-colors ${
-                      type === item.id ? 'border-[#5A6B44] bg-[#5A6B44] text-white font-medium' : 'border-[#C85A3E]/40 bg-[#E6D7C3] text-stone-700'
+                      type === item.id ? 'border-[#171719] bg-[#171719] text-white font-medium' : 'border-[#9F263E]/40 bg-[#F3E9DC] text-stone-700'
                     }`}
                   >
                     {item.icon}
@@ -100,7 +100,7 @@ export const EnquiryModal: React.FC = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Rohini Chowdary"
-                  className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none"
                 />
               </div>
 
@@ -111,7 +111,7 @@ export const EnquiryModal: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. 98480 12345"
-                  className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none"
+                  className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none"
                 />
               </div>
             </div>
@@ -123,7 +123,7 @@ export const EnquiryModal: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. rohini@example.com"
-                className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none"
+                className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none"
               />
             </div>
 
@@ -134,7 +134,7 @@ export const EnquiryModal: React.FC = () => {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Mention the saree/lehenga you are looking at, event date, measurements or specific maggam design ideas..."
-                className="w-full px-3 py-2 border border-[#C85A3E]/60 rounded focus:border-[#5A6B44] focus:outline-none"
+                className="w-full px-3 py-2 border border-[#9F263E]/60 rounded focus:border-[#171719] focus:outline-none"
               />
             </div>
 
@@ -153,7 +153,7 @@ export const EnquiryModal: React.FC = () => {
 
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-[#5A6B44] hover:bg-[#48573A] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow"
+                className="px-6 py-2.5 bg-[#171719] hover:bg-[#6E1724] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow"
               >
                 Submit Request
               </button>

@@ -1,6 +1,25 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Crown } from 'lucide-react';
 
+// Width (px) requested from the server's image resizer for each usage
+const VARIANT_WIDTH: Record<string, number> = {
+  thumbnail: 160,
+  'cart-item': 160,
+  'category-circle': 320,
+  'product-card': 640,
+  'pdp-hero': 1280,
+  lightbox: 1600,
+};
+
+/** Local store images are served as resized WebP from /_img/<width>/... */
+export function optimizedImageUrl(src: string, width: number): string {
+  if (/^\/(wp-content\/uploads|uploads)\//.test(src) && !/\.(gif|svg)$/i.test(src)) {
+    const dpr = typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1;
+    return `/_img/${Math.round(width * dpr)}${src}`;
+  }
+  return src;
+}
+
 export interface BoutiqueImageProps {
   src?: string;
   alt: string;
@@ -30,8 +49,8 @@ export const BoutiqueImage: React.FC<BoutiqueImageProps> = ({
 }) => {
   const resolvedSrc = useMemo(() => {
     if (!src || typeof src !== 'string' || src.trim() === '') return '';
-    return src.trim();
-  }, [src]);
+    return optimizedImageUrl(src.trim(), VARIANT_WIDTH[variant] || 640);
+  }, [src, variant]);
 
   // Determine effective loading behavior: PDP hero and lightboxes load eagerly
   const effectiveLoading: 'lazy' | 'eager' = loading || (variant === 'pdp-hero' || variant === 'lightbox' ? 'eager' : 'lazy');
@@ -116,11 +135,11 @@ export const BoutiqueImage: React.FC<BoutiqueImageProps> = ({
 
     return (
       <div
-        className={`w-full h-full rounded-full bg-gradient-to-br from-[#E6D7C3] via-[#E6D7C3] to-[#E6D7C3] flex flex-col items-center justify-center p-2 text-center select-none border border-[#C85A3E]/30 shadow-inner relative overflow-hidden ${containerClassName}`}
+        className={`w-full h-full rounded-full bg-gradient-to-br from-[#F3E9DC] via-[#F3E9DC] to-[#F3E9DC] flex flex-col items-center justify-center p-2 text-center select-none border border-[#9F263E]/30 shadow-inner relative overflow-hidden ${containerClassName}`}
         onClick={onClick}
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#FAF8F5_20%,transparent_70%)] opacity-60 pointer-events-none" />
-        <Crown className="w-4 h-4 text-[#0D3B4E] mb-1 shrink-0" />
+        <Crown className="w-4 h-4 text-[#173F35] mb-1 shrink-0" />
         <span className="font-serif font-bold text-xs tracking-wider text-stone-900 leading-tight">
           {initials}
         </span>
@@ -132,10 +151,10 @@ export const BoutiqueImage: React.FC<BoutiqueImageProps> = ({
   if (status === 'error' && (variant === 'thumbnail' || variant === 'cart-item')) {
     return (
       <div
-        className={`w-full h-full bg-gradient-to-br from-[#E6D7C3] via-[#E6D7C3] to-[#E6D7C3] flex flex-col items-center justify-center p-1 text-center select-none border border-[#C85A3E]/40 ${containerClassName}`}
+        className={`w-full h-full bg-gradient-to-br from-[#F3E9DC] via-[#F3E9DC] to-[#F3E9DC] flex flex-col items-center justify-center p-1 text-center select-none border border-[#9F263E]/40 ${containerClassName}`}
         onClick={onClick}
       >
-        <span className="font-serif text-[11px] font-bold text-[#5A6B44] tracking-wider">SSS</span>
+        <span className="font-serif text-[11px] font-bold text-[#6E1724] tracking-wider">SSS</span>
         <span className="text-[9px] uppercase tracking-wider text-stone-500 line-clamp-1 mt-0.5">
           {fallbackCategory || 'Silk'}
         </span>
@@ -147,12 +166,12 @@ export const BoutiqueImage: React.FC<BoutiqueImageProps> = ({
   if (status === 'error' && variant === 'lightbox') {
     return (
       <div
-        className={`w-[80vw] max-w-lg aspect-[3/4] bg-[#5A6B44] border border-[#5A6B44] rounded-2xl flex flex-col items-center justify-center p-8 text-center text-white shadow-2xl relative overflow-hidden ${containerClassName}`}
+        className={`w-[80vw] max-w-lg aspect-[3/4] bg-[#171719] border border-[#171719] rounded-2xl flex flex-col items-center justify-center p-8 text-center text-white shadow-2xl relative overflow-hidden ${containerClassName}`}
         onClick={onClick}
       >
-        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#0D3B4E] to-[#0D3B4E] flex items-center justify-center mb-4 shadow-lg ring-4 ring-[#C85A3E]/30">
+        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#173F35] to-[#173F35] flex items-center justify-center mb-4 shadow-lg ring-4 ring-[#9F263E]/30">
         </div>
-        <span className="text-xs uppercase tracking-[0.25em] text-[#C85A3E] font-semibold mb-2">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#9F263E] font-semibold mb-2">
           {fallbackCategory || 'Sree Sathya Sai Silks Exclusive'}
         </span>
         <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-100 max-w-sm leading-snug mb-3">
@@ -174,7 +193,7 @@ export const BoutiqueImage: React.FC<BoutiqueImageProps> = ({
   if (status === 'error') {
     return (
       <div
-        className={`w-full h-full ${getAspectClass()} bg-gradient-to-br from-[#E6D7C3] via-[#E6D7C3] to-[#E6D7C3] flex flex-col items-center justify-between p-4 sm:p-5 text-center select-none relative overflow-hidden border border-[#C85A3E]/40 shadow-inner ${containerClassName}`}
+        className={`w-full h-full ${getAspectClass()} bg-gradient-to-br from-[#F3E9DC] via-[#F3E9DC] to-[#F3E9DC] flex flex-col items-center justify-between p-4 sm:p-5 text-center select-none relative overflow-hidden border border-[#9F263E]/40 shadow-inner ${containerClassName}`}
         onClick={onClick}
       >
         {/* Subtle Luxury Watermark Pattern */}
@@ -182,17 +201,17 @@ export const BoutiqueImage: React.FC<BoutiqueImageProps> = ({
 
         {/* Top Emblem Row */}
         <div className="w-full flex items-center justify-between relative z-10">
-          <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#0D3B4E] font-bold truncate max-w-[70%]">
+          <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#173F35] font-bold truncate max-w-[70%]">
             {fallbackCategory || 'Handcrafted'}
           </span>
-          <div className="w-6 h-6 rounded-full bg-white/80 shadow-2xs flex items-center justify-center border border-[#C85A3E]/40">
+          <div className="w-6 h-6 rounded-full bg-white/80 shadow-2xs flex items-center justify-center border border-[#9F263E]/40">
           </div>
         </div>
 
         {/* Centerpiece Monogram */}
         <div className="relative z-10 flex flex-col items-center justify-center my-auto py-2">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#F2E9DC] shadow-md flex items-center justify-center border-2 border-[#C85A3E]/50 ring-4 ring-[#E6D7C3]">
-            <span className="font-serif text-lg sm:text-xl font-bold tracking-widest text-[#5A6B44]">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#FBF6EF] shadow-md flex items-center justify-center border-2 border-[#9F263E]/50 ring-4 ring-[#F3E9DC]">
+            <span className="font-serif text-lg sm:text-xl font-bold tracking-widest text-[#6E1724]">
               SSS
             </span>
           </div>
@@ -228,7 +247,7 @@ export const BoutiqueImage: React.FC<BoutiqueImageProps> = ({
     >
       {/* Skeleton Shimmer (fades out as soon as image loads or is complete) */}
       {status === 'loading' && (
-        <div className="absolute inset-0 bg-[#E6D7C3] flex items-center justify-center z-1 pointer-events-none transition-opacity duration-300">
+        <div className="absolute inset-0 bg-[#F3E9DC] flex items-center justify-center z-1 pointer-events-none transition-opacity duration-300">
           <div className="w-full h-full bg-gradient-to-r from-stone-100 via-stone-200/70 to-stone-100 animate-pulse flex items-center justify-center">
             <span className="font-serif text-stone-300 text-xs font-semibold tracking-widest select-none">
               SSS

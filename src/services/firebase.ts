@@ -1,6 +1,4 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAnalytics, isSupported } from 'firebase/analytics';
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs } from 'firebase/firestore';
 import {
   getAuth,
   GoogleAuthProvider,
@@ -22,61 +20,19 @@ export const firebaseConfig = {
   measurementId: "G-DLB5P18S97"
 };
 
-import { getStorage, ref, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 
 // Initialize Firebase safely
 export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
 
-/**
- * Upload an image file to Firebase Storage with progress tracking
- */
-export async function uploadImageToStorage(
-  file: File,
-  folder: 'banners' | 'products' | 'categories' = 'products',
-  onProgress?: (progressPercent: number) => void
-): Promise<{ downloadUrl: string; storagePath: string }> {
-  // Validate file type
-  if (!file.type.startsWith('image/')) {
-    throw new Error('Please select a valid image file (JPG, PNG, WebP, etc.)');
-  }
-
-  // Validate size (max 10MB)
-  if (file.size > 10 * 1024 * 1024) {
-    throw new Error('Image file size must be less than 10MB');
-  }
-
-  const cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-  const storagePath = `${folder}/${Date.now()}_${cleanName}`;
-  const storageRef = ref(storage, storagePath);
-
-  return new Promise((resolve, reject) => {
-    const uploadTask = uploadBytesResumable(storageRef, file, {
-      contentType: file.type
-    });
-
-    uploadTask.on(
-      'state_changed',
-      (snapshot) => {
-        const progress = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-        if (onProgress) onProgress(progress);
-      },
-      (error) => {
-        reject(error);
-      },
-      async () => {
-        try {
-          const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
-          resolve({ downloadUrl, storagePath });
-        } catch (err) {
-          reject(err);
-        }
-      }
-    );
-  });
+// Firestore is large, so it is loaded only when an order/review/settings call needs it
+let firestoreModule: Promise<typeof import('firebase/firestore')> | null = null;
+async function getDb() {
+  firestoreModule = firestoreModule || import('firebase/firestore');
+  const m = await firestoreModule;
+  return { ...m, db: m.getFirestore(app) };
 }
+
 
 // Authorized administrator email (Strictly checked on client & token)
 export const AUTHORIZED_ADMIN_EMAIL = 'sreesathyasaisilks2@gmail.com';
@@ -128,18 +84,6 @@ export async function verifyAdminAuthorization(user: FirebaseUser | null): Promi
   return true;
 }
 
-// Initialize analytics safely (only in client browser when supported)
-export let analytics: any = null;
-if (typeof window !== 'undefined') {
-  isSupported().then((supported) => {
-    if (supported) {
-      analytics = getAnalytics(app);
-    }
-  }).catch(() => {
-    // Analytics optional fallback
-  });
-}
-
 export interface SeoSettings {
   defaultTitle: string;
   defaultDescription: string;
@@ -172,6 +116,7 @@ export async function fetchOrderFromFirestore(orderId: string): Promise<Order | 
   if (!cleanId) return null;
 
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     const docRef = doc(db, 'orders', cleanId);
     const docSnap = await getDoc(docRef);
 
@@ -190,6 +135,7 @@ export async function fetchOrderFromFirestore(orderId: string): Promise<Order | 
  */
 export async function saveOrderToFirestore(order: Order): Promise<void> {
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     const docRef = doc(db, 'orders', order.id);
     await setDoc(docRef, order, { merge: true });
   } catch (error) {
@@ -202,6 +148,7 @@ export async function saveOrderToFirestore(order: Order): Promise<void> {
  */
 export async function fetchSeoSettingsFromFirestore(): Promise<SeoSettings> {
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     const docRef = doc(db, 'settings', 'seo');
     const docSnap = await getDoc(docRef);
 
@@ -231,6 +178,7 @@ export async function saveSeoSettingsToFirestore(settings: SeoSettings): Promise
   };
 
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     localStorage.setItem('sss_seo_settings', JSON.stringify(payload));
     const docRef = doc(db, 'settings', 'seo');
     await setDoc(docRef, payload, { merge: true });
@@ -244,6 +192,7 @@ export async function saveSeoSettingsToFirestore(settings: SeoSettings): Promise
  */
 export async function saveReviewToFirestore(review: Review): Promise<void> {
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     const docRef = doc(db, 'reviews', review.id);
     await setDoc(docRef, review, { merge: true });
   } catch (error) {
@@ -256,6 +205,7 @@ export async function saveReviewToFirestore(review: Review): Promise<void> {
  */
 export async function fetchReviewsFromFirestore(productId?: string): Promise<Review[]> {
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     const colRef = collection(db, 'reviews');
     const snapshot = await getDocs(colRef);
     const reviewsList: Review[] = [];
@@ -279,6 +229,7 @@ export async function fetchReviewsFromFirestore(productId?: string): Promise<Rev
  */
 export async function saveBackInStockRequestToFirestore(request: BackInStockRequest): Promise<void> {
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     const docRef = doc(db, 'back_in_stock_requests', request.id);
     await setDoc(docRef, request, { merge: true });
   } catch (error) {
@@ -291,6 +242,7 @@ export async function saveBackInStockRequestToFirestore(request: BackInStockRequ
  */
 export async function fetchBackInStockRequestsFromFirestore(): Promise<BackInStockRequest[]> {
   try {
+    const { db, doc, getDoc, setDoc, collection, getDocs } = await getDb();
     const colRef = collection(db, 'back_in_stock_requests');
     const snapshot = await getDocs(colRef);
     const list: BackInStockRequest[] = [];

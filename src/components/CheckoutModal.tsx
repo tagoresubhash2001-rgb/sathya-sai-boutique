@@ -185,9 +185,9 @@ export const CheckoutModal: React.FC = () => {
       aria-label="Secure Checkout"
       className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-6 animate-in fade-in duration-200"
     >
-      <div className="bg-[#F2E9DC] max-w-3xl w-full max-h-[94vh] overflow-y-auto rounded-2xl sm:rounded-3xl shadow-2xl border border-[#C85A3E]/40 relative flex flex-col my-auto">
+      <div className="bg-[#FBF6EF] max-w-3xl w-full max-h-[94vh] overflow-y-auto rounded-2xl sm:rounded-3xl shadow-2xl border border-[#9F263E]/40 relative flex flex-col my-auto">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-[#C85A3E]/40 bg-[#E6D7C3] flex items-center justify-between sticky top-0 z-10">
+        <div className="p-4 sm:p-5 border-b border-[#9F263E]/40 bg-[#F3E9DC] flex items-center justify-between sticky top-0 z-10">
           <div className="flex items-center gap-2 sm:gap-3">
             <h2 className="text-base sm:text-xl font-serif font-bold text-stone-900 truncate">
               {step === 'confirmation' ? 'Order Confirmed' : 'Sree Sathya Sai Silks Secure Checkout'}
@@ -196,7 +196,7 @@ export const CheckoutModal: React.FC = () => {
               <Lock className="w-3 h-3" />
               <span>256-Bit SSL</span>
             </div>
-            <div className="hidden sm:flex items-center gap-1 text-[10px] sm:text-[11px] text-[#0D3B4E] bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200 font-medium">
+            <div className="hidden sm:flex items-center gap-1 text-[10px] sm:text-[11px] text-[#173F35] bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200 font-medium">
               <ShieldCheck className="w-3 h-3" />
               <span>Razorpay Secure</span>
             </div>
@@ -219,7 +219,7 @@ export const CheckoutModal: React.FC = () => {
             <form onSubmit={handleContinueToPayment} noValidate className="space-y-6">
               <div>
                 <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-800 mb-3 sm:mb-4 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#5A6B44] text-white text-xs flex items-center justify-center font-bold">1</span>
+                  <span className="w-5 h-5 rounded-full bg-[#171719] text-white text-xs flex items-center justify-center font-bold">1</span>
                   Delivery Address &amp; Contact
                 </h3>
 
@@ -236,7 +236,7 @@ export const CheckoutModal: React.FC = () => {
                       value={address.fullName}
                       onChange={(e) => setAddress({ ...address, fullName: e.target.value })}
                       placeholder="e.g. Sravanthi Reddy"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     />
                     {errors.fullName && <p className="text-[11px] text-rose-600 mt-1">{errors.fullName}</p>}
                   </div>
@@ -255,7 +255,7 @@ export const CheckoutModal: React.FC = () => {
                       onChange={(e) => setAddress({ ...address, phone: e.target.value.replace(/\D/g, '') })}
                       placeholder="e.g. 9848012345"
                       maxLength={10}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     />
                     {errors.phone && <p className="text-[11px] text-rose-600 mt-1">{errors.phone}</p>}
                   </div>
@@ -272,7 +272,7 @@ export const CheckoutModal: React.FC = () => {
                       value={address.email}
                       onChange={(e) => setAddress({ ...address, email: e.target.value })}
                       placeholder="patron@gmail.com"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     />
                     {errors.email && <p className="text-[11px] text-rose-600 mt-1">{errors.email}</p>}
                   </div>
@@ -289,7 +289,7 @@ export const CheckoutModal: React.FC = () => {
                       value={address.addressLine1}
                       onChange={(e) => setAddress({ ...address, addressLine1: e.target.value })}
                       placeholder="e.g. D.No 4-12-88, 2nd Line, Varadaraja Nagar"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     />
                     {errors.addressLine1 && <p className="text-[11px] text-rose-600 mt-1">{errors.addressLine1}</p>}
                   </div>
@@ -304,7 +304,7 @@ export const CheckoutModal: React.FC = () => {
                       value={address.landmark || ''}
                       onChange={(e) => setAddress({ ...address, landmark: e.target.value })}
                       placeholder="e.g. Gandhi Road"
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     />
                   </div>
 
@@ -319,7 +319,7 @@ export const CheckoutModal: React.FC = () => {
                       required
                       value={address.city}
                       onChange={(e) => setAddress({ ...address, city: e.target.value })}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     />
                     {errors.city && <p className="text-[11px] text-rose-600 mt-1">{errors.city}</p>}
                   </div>
@@ -332,7 +332,7 @@ export const CheckoutModal: React.FC = () => {
                       id="chk-state"
                       value={address.state}
                       onChange={(e) => setAddress({ ...address, state: e.target.value })}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#FBF6EF] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     >
                       <option value="Andhra Pradesh">Andhra Pradesh</option>
                       <option value="Telangana">Telangana</option>
@@ -359,7 +359,7 @@ export const CheckoutModal: React.FC = () => {
                       onChange={(e) => setAddress({ ...address, pincode: e.target.value.replace(/\D/g, '') })}
                       placeholder="e.g. 517501"
                       maxLength={6}
-                      className="w-full px-3 py-2.5 sm:py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl focus:border-[#5A6B44] focus:outline-hidden"
+                      className="w-full px-3 py-2.5 sm:py-2 bg-[#F3E9DC] border border-[#9F263E]/60 rounded-xl focus:border-[#171719] focus:outline-hidden"
                     />
                     {errors.pincode && <p className="text-[11px] text-rose-600 mt-1">{errors.pincode}</p>}
                   </div>
@@ -367,12 +367,12 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               {/* Shipping Method */}
-              <div className="border-t border-[#C85A3E]/40 pt-5">
+              <div className="border-t border-[#9F263E]/40 pt-5">
                 <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-800 mb-3 flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-[#0D3B4E]" />
+                  <Truck className="w-4 h-4 text-[#173F35]" />
                   Shipping Method
                 </h3>
-                <div className="p-3.5 border border-[#5A6B44] bg-[#E6D7C3] rounded-2xl flex items-center justify-between text-xs">
+                <div className="p-3.5 border border-[#171719] bg-[#F3E9DC] rounded-2xl flex items-center justify-between text-xs">
                   <div>
                     <p className="font-semibold text-stone-900">Standard Delivery</p>
                     <p className="text-stone-500">Delivered across India in 3–5 business days</p>
@@ -384,14 +384,14 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#C85A3E]/40">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#9F263E]/40">
                 <span className="text-xs text-stone-500 text-center sm:text-left">
                   Total Payable: <strong className="text-sm text-stone-900 font-numeric">₹{finalTotal.toLocaleString('en-IN')}</strong>
                 </span>
 
                 <button
                   type="submit"
-                  className="min-h-[48px] px-8 py-3 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer"
+                  className="min-h-[48px] px-8 py-3 bg-[#171719] hover:bg-[#171719] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer"
                 >
                   Continue to Payment
                 </button>
@@ -402,9 +402,9 @@ export const CheckoutModal: React.FC = () => {
           {/* STEP 2: Payment */}
           {step === 'payment' && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between border-b border-[#C85A3E]/40 pb-3">
+              <div className="flex items-center justify-between border-b border-[#9F263E]/40 pb-3">
                 <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-800 flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-[#5A6B44] text-white text-xs flex items-center justify-center font-bold">2</span>
+                  <span className="w-5 h-5 rounded-full bg-[#171719] text-white text-xs flex items-center justify-center font-bold">2</span>
                   Select Payment Method
                 </h3>
                 <button
@@ -424,7 +424,7 @@ export const CheckoutModal: React.FC = () => {
                     id: 'upi',
                     label: 'UPI / Online Payment',
                     sub: 'UPI, Cards, NetBanking & Wallets',
-                    icon: <ShieldCheck className="w-5 h-5 text-[#0D3B4E]" />
+                    icon: <ShieldCheck className="w-5 h-5 text-[#173F35]" />
                   },
                   {
                     id: 'cod',
@@ -439,8 +439,8 @@ export const CheckoutModal: React.FC = () => {
                     onClick={() => setPaymentMethod(pm.id as any)}
                     className={`min-h-[58px] p-3.5 rounded-2xl border flex flex-col items-start justify-center gap-1 transition-all cursor-pointer text-left ${
                       (paymentMethod === 'cod' && pm.id === 'cod') || (paymentMethod !== 'cod' && pm.id === 'upi')
-                        ? 'border-[#5A6B44] bg-[#E6D7C3] font-bold text-stone-900 ring-2 ring-[#5A6B44]/10'
-                        : 'border-[#C85A3E]/40 bg-[#F2E9DC] text-stone-600 hover:border-[#C85A3E]'
+                        ? 'border-[#171719] bg-[#F3E9DC] font-bold text-stone-900 ring-2 ring-[#6E1724]/10'
+                        : 'border-[#9F263E]/40 bg-[#FBF6EF] text-stone-600 hover:border-[#9F263E]'
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -453,10 +453,10 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               {/* Payment Details Container */}
-              <div className="bg-[#E6D7C3] border border-[#C85A3E]/40 rounded-2xl p-4 sm:p-6 text-xs">
+              <div className="bg-[#F3E9DC] border border-[#9F263E]/40 rounded-2xl p-4 sm:p-6 text-xs">
                 {paymentMethod !== 'cod' ? (
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between border-b border-[#C85A3E]/40 pb-3">
+                    <div className="flex items-center justify-between border-b border-[#9F263E]/40 pb-3">
                       <div>
                         <p className="font-serif font-bold text-sm text-stone-900">
                           Secure Payment via Razorpay
@@ -465,7 +465,7 @@ export const CheckoutModal: React.FC = () => {
                           256-bit SSL encrypted checkout powered by Razorpay
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5 px-3 py-1 bg-purple-50 text-[#0D3B4E] border border-purple-200 rounded-full font-semibold text-[11px]">
+                      <div className="flex items-center gap-1.5 px-3 py-1 bg-purple-50 text-[#173F35] border border-purple-200 rounded-full font-semibold text-[11px]">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>Razorpay Secure</span>
                       </div>
@@ -477,19 +477,19 @@ export const CheckoutModal: React.FC = () => {
                       </p>
 
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-stone-800 text-[11px] font-medium pt-1">
-                        <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-xl p-2.5 flex items-center gap-2">
-                          <span className="w-2 h-2 rounded-full bg-[#0D3B4E]" />
+                        <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-xl p-2.5 flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-[#173F35]" />
                           <span>UPI (GPay, PhonePe)</span>
                         </div>
-                        <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-xl p-2.5 flex items-center gap-2">
+                        <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-xl p-2.5 flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-blue-600" />
                           <span>Paytm &amp; BHIM</span>
                         </div>
-                        <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-xl p-2.5 flex items-center gap-2">
+                        <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-xl p-2.5 flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-emerald-600" />
                           <span>Credit &amp; Debit Cards</span>
                         </div>
-                        <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-xl p-2.5 flex items-center gap-2">
+                        <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-xl p-2.5 flex items-center gap-2">
                           <span className="w-2 h-2 rounded-full bg-amber-600" />
                           <span>Net Banking</span>
                         </div>
@@ -520,7 +520,7 @@ export const CheckoutModal: React.FC = () => {
               </div>
 
               {/* Order Total Review */}
-              <div className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-2xl p-4 text-xs space-y-1.5">
+              <div className="bg-[#FBF6EF] border border-[#9F263E]/40 rounded-2xl p-4 text-xs space-y-1.5">
                 <div className="flex justify-between">
                   <span>Subtotal ({cart.length} creations)</span>
                   <span className="font-numeric font-medium">₹{subtotal.toLocaleString('en-IN')}</span>
@@ -537,7 +537,7 @@ export const CheckoutModal: React.FC = () => {
                     {shippingFee === 0 ? 'FREE' : `₹${shippingFee}`}
                   </span>
                 </div>
-                <div className="flex justify-between text-sm font-bold text-stone-950 border-t border-[#C85A3E]/40 pt-2">
+                <div className="flex justify-between text-sm font-bold text-stone-950 border-t border-[#9F263E]/40 pt-2">
                   <span>Total Amount Due</span>
                   <span className="font-numeric text-base">₹{finalTotal.toLocaleString('en-IN')}</span>
                 </div>
@@ -546,7 +546,7 @@ export const CheckoutModal: React.FC = () => {
               {/* Place Order Primary CTA */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
                 <span className="text-xs text-stone-500 text-center sm:text-left flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#0D3B4E]" />
+                  <ShieldCheck className="w-4 h-4 text-[#173F35]" />
                   <span>256-Bit SSL Encrypted &bull; Automated Verification</span>
                 </span>
 
@@ -554,7 +554,7 @@ export const CheckoutModal: React.FC = () => {
                   type="button"
                   onClick={handlePayNow}
                   disabled={isSubmitting}
-                  className="min-h-[48px] px-8 py-3.5 bg-[#5A6B44] hover:bg-[#48573A] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="min-h-[48px] px-8 py-3.5 bg-[#171719] hover:bg-[#6E1724] active:scale-95 text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -593,19 +593,19 @@ export const CheckoutModal: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-[#E6D7C3] border border-[#C85A3E]/40 rounded-2xl p-4 sm:p-6 max-w-md mx-auto text-left text-xs space-y-2">
-                <div className="flex justify-between border-b border-[#C85A3E]/40 pb-2">
+              <div className="bg-[#F3E9DC] border border-[#9F263E]/40 rounded-2xl p-4 sm:p-6 max-w-md mx-auto text-left text-xs space-y-2">
+                <div className="flex justify-between border-b border-[#9F263E]/40 pb-2">
                   <span className="text-stone-500">Order Reference:</span>
                   <span className="font-mono font-bold text-stone-900">{createdOrder.id}</span>
                 </div>
                 {createdOrder.phonePe && (
-                  <div className="flex justify-between border-b border-[#C85A3E]/40 pb-2 text-stone-600">
+                  <div className="flex justify-between border-b border-[#9F263E]/40 pb-2 text-stone-600">
                     <span>Payment ID:</span>
                     <span className="font-mono font-bold text-purple-900">{createdOrder.phonePe.phonePeTransactionId}</span>
                   </div>
                 )}
                 {createdOrder.phonePe?.paymentInstrument.utr && (
-                  <div className="flex justify-between border-b border-[#C85A3E]/40 pb-2 text-stone-600">
+                  <div className="flex justify-between border-b border-[#9F263E]/40 pb-2 text-stone-600">
                     <span>Bank UTR:</span>
                     <span className="font-mono font-bold text-emerald-800">{createdOrder.phonePe.paymentInstrument.utr}</span>
                   </div>
@@ -624,7 +624,7 @@ export const CheckoutModal: React.FC = () => {
                     {createdOrder.paymentMethod} ({createdOrder.paymentStatus})
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-[#C85A3E]/40 pt-2 font-bold text-stone-900">
+                <div className="flex justify-between border-t border-[#9F263E]/40 pt-2 font-bold text-stone-900">
                   <span>Grand Total:</span>
                   <span className="font-numeric text-sm">₹{createdOrder.total.toLocaleString('en-IN')}</span>
                 </div>
@@ -634,7 +634,7 @@ export const CheckoutModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="px-5 py-2.5 bg-[#E6D7C3] hover:bg-[#DCCAB2] text-stone-800 font-semibold text-xs rounded-full flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-5 py-2.5 bg-[#F3E9DC] hover:bg-[#EADDCB] text-stone-800 font-semibold text-xs rounded-full flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Receipt</span>
@@ -646,7 +646,7 @@ export const CheckoutModal: React.FC = () => {
                     setIsCheckoutOpen(false);
                     if (setIsTrackingOpen) setIsTrackingOpen(true);
                   }}
-                  className="px-6 py-2.5 bg-[#5A6B44] hover:bg-[#5A6B44] text-white font-bold text-xs uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer"
+                  className="px-6 py-2.5 bg-[#171719] hover:bg-[#171719] text-white font-bold text-xs uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer"
                 >
                   Track Order
                 </button>
