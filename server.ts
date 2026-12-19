@@ -4,6 +4,7 @@ import compression from 'compression';
 import dotenv from 'dotenv';
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import crypto from 'crypto';
 import { buildRouter } from './server/routes';
 import { buildImageRouter } from './server/images';
@@ -389,22 +390,48 @@ app.use(buildRouter());
 // Uploaded images (persistent folder outside the app)
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d', fallthrough: false }));
 
-// Images from the previous WordPress store, kept at their old URLs
-const LEGACY_UPLOADS_DIR =
-  process.env.LEGACY_UPLOADS_DIR ||
-  path.join(process.env.HOME || '', 'domains/sreesathyasaisilks.com/public_html/wp-content/uploads');
+// Images from the previous WordPress store, kept at their old URLs.
+// Hostinger re-syncs public_html on every deploy, so they are copied once into the
+// persistent data folder (DATA_DIR/uploads/legacy-wp) and served from there.
+const homeCandidates = Array.from(
+  new Set([process.env.HOME, os.homedir(), path.dirname(STORE_DATA_DIR)].filter(Boolean) as string[])
+);
+const legacySourceCandidates = [
+  process.env.LEGACY_UPLOADS_DIR,
+  ...homeCandidates.map((h) => path.join(h, 'domains/sreesathyasaisilks.com/public_html/wp-content/uploads')),
+  path.resolve(process.cwd(), 'public_html/wp-content/uploads'),
+  path.resolve(process.cwd(), '../public_html/wp-content/uploads'),
+].filter(Boolean) as string[];
+const LEGACY_UPLOADS_DIR = legacySourceCandidates.find((d) => fs.existsSync(d)) || legacySourceCandidates[0];
 const legacyCopy = path.join(UPLOAD_DIR, 'legacy-wp');
-try {
-  // Keep a private copy of the old WordPress images, so later redeploys can't lose them
-  if (fs.existsSync(LEGACY_UPLOADS_DIR)) {
-    fs.cpSync(LEGACY_UPLOADS_DIR, legacyCopy, { recursive: true, force: false, errorOnExist: false });
+let legacyCopyStatus = 'not-started';
+function copyLegacyUploads() {
+  try {
+    if (LEGACY_UPLOADS_DIR && fs.existsSync(LEGACY_UPLOADS_DIR)) {
+      fs.cpSync(LEGACY_UPLOADS_DIR, legacyCopy, { recursive: true, force: false, errorOnExist: false });
+      legacyCopyStatus = `copied from ${LEGACY_UPLOADS_DIR}`;
+    } else {
+      legacyCopyStatus = 'source not found';
+    }
+  } catch (err: any) {
+    legacyCopyStatus = `copy failed: ${err.message}`;
+    console.warn('[Legacy uploads] copy failed:', err.message);
   }
-} catch (err: any) {
-  console.warn('[Legacy uploads] copy failed:', err.message);
 }
+copyLegacyUploads();
+app.get('/api/storage/legacy', (_req, res) => {
+  let copied = 0;
+  try {
+    const walk = (d: string) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : copied++));
+    if (fs.existsSync(legacyCopy)) walk(legacyCopy);
+  } catch {}
+  res.json({ success: true, status: legacyCopyStatus, source: LEGACY_UPLOADS_DIR, sourceExists: fs.existsSync(LEGACY_UPLOADS_DIR), copiedFiles: copied, candidates: legacySourceCandidates });
+});
 for (const dir of [legacyCopy, LEGACY_UPLOADS_DIR]) {
-  app.use('/wp-content/uploads', express.static(dir, { maxAge: '30d' }));
+  app.use('/wp-content/uploads', express.static(dir, { maxAge: '30d', fallthrough: true }));
 }
+// A missing image must not fall through to the website HTML
+app.use('/wp-content', (_req, res) => res.status(404).end());
 
 // Resized WebP versions of product images (fast pages on mobile)
 app.use(buildImageRouter([legacyCopy, LEGACY_UPLOADS_DIR]));
