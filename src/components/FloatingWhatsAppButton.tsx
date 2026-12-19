@@ -26,7 +26,7 @@ export const FloatingWhatsAppButton: React.FC = () => {
     >
       {/* Tooltip / Prompt bubble on desktop */}
       <div
-        className={`hidden sm:flex items-center gap-2 bg-stone-900 text-white text-xs px-3.5 py-2 rounded-2xl shadow-xl transition-all duration-300 pointer-events-auto border border-stone-800 ${
+        className={`hidden sm:flex items-center gap-2 bg-[#5A6B44] text-white text-xs px-3.5 py-2 rounded-2xl shadow-xl transition-all duration-300 pointer-events-auto border border-[#5A6B44] ${
           showTooltip ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2 pointer-events-none'
         }`}
       >

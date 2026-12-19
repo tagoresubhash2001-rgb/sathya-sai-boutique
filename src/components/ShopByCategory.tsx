@@ -57,7 +57,7 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
       {/* Header */}
       <div className="flex items-end justify-between mb-4 sm:mb-6">
         <div>
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#8B6B3D] font-bold">
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#0D3B4E] font-bold">
             {subtitle || 'Curated Wardrobe Silhouettes'}
           </span>
           <h2 className="text-xl sm:text-2xl md:text-3xl font-serif font-bold text-stone-900 mt-0.5">
@@ -71,7 +71,7 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
             type="button"
             onClick={() => scroll('left')}
             aria-label="Scroll categories left"
-            className="w-8 h-8 rounded-full border border-stone-300 hover:border-stone-900 text-stone-700 hover:text-stone-950 flex items-center justify-center transition-colors cursor-pointer bg-white shadow-2xs"
+            className="w-8 h-8 rounded-full border border-[#C85A3E]/60 hover:border-[#5A6B44] text-stone-700 hover:text-stone-950 flex items-center justify-center transition-colors cursor-pointer bg-[#F2E9DC] shadow-2xs"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -79,7 +79,7 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
             type="button"
             onClick={() => scroll('right')}
             aria-label="Scroll categories right"
-            className="w-8 h-8 rounded-full border border-stone-300 hover:border-stone-900 text-stone-700 hover:text-stone-950 flex items-center justify-center transition-colors cursor-pointer bg-white shadow-2xs"
+            className="w-8 h-8 rounded-full border border-[#C85A3E]/60 hover:border-[#5A6B44] text-stone-700 hover:text-stone-950 flex items-center justify-center transition-colors cursor-pointer bg-[#F2E9DC] shadow-2xs"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -111,11 +111,11 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
           <div
             className={`relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-full p-1 transition-all duration-300 ${
               currentSelected === 'all'
-                ? 'ring-3 ring-[#8B1E2D] ring-offset-2 scale-105'
+                ? 'ring-3 ring-[#5A6B44] ring-offset-2 scale-105'
                 : 'ring-1 ring-stone-200 group-hover:ring-stone-400 group-hover:scale-103'
             }`}
           >
-            <div className="w-full h-full rounded-full overflow-hidden bg-stone-900 flex items-center justify-center relative shadow-xs">
+            <div className="w-full h-full rounded-full overflow-hidden bg-[#5A6B44] flex items-center justify-center relative shadow-xs">
               <img
                 src="/assets/banners/saree-pink.webp"
                 alt="All Collections"
@@ -126,7 +126,7 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
               </span>
             </div>
             {currentSelected === 'all' && (
-              <span className="absolute bottom-0 right-0 w-5 h-5 bg-[#8B1E2D] text-white rounded-full flex items-center justify-center shadow-xs">
+              <span className="absolute bottom-0 right-0 w-5 h-5 bg-[#5A6B44] text-white rounded-full flex items-center justify-center shadow-xs">
                 <Check className="w-3 h-3 stroke-[3]" />
               </span>
             )}
@@ -136,7 +136,7 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
           <span
             className={`mt-2.5 text-xs sm:text-sm font-semibold tracking-wide text-center transition-colors max-w-[90px] sm:max-w-[110px] truncate ${
               currentSelected === 'all'
-                ? 'text-[#8B1E2D] font-bold'
+                ? 'text-[#5A6B44] font-bold'
                 : 'text-stone-800 group-hover:text-stone-950'
             }`}
           >
@@ -170,11 +170,11 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
               <div
                 className={`relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 aspect-square rounded-full p-1 transition-all duration-300 ${
                   isSelected
-                    ? 'ring-3 ring-[#8B1E2D] ring-offset-2 scale-105'
-                    : 'ring-1 ring-stone-200 group-hover:ring-[#D4AF37] group-hover:scale-103'
+                    ? 'ring-3 ring-[#5A6B44] ring-offset-2 scale-105'
+                    : 'ring-1 ring-stone-200 group-hover:ring-[#C85A3E] group-hover:scale-103'
                 }`}
               >
-                <div className="w-full h-full rounded-full overflow-hidden bg-stone-100 shadow-xs relative">
+                <div className="w-full h-full rounded-full overflow-hidden bg-[#E6D7C3] shadow-xs relative">
                   <BoutiqueImage
                     src={cat.imageUrl}
                     alt={cat.name}
@@ -185,7 +185,7 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
                   />
                 </div>
                 {isSelected && (
-                  <span className="absolute bottom-0 right-0 w-5 h-5 bg-[#8B1E2D] text-white rounded-full flex items-center justify-center shadow-xs">
+                  <span className="absolute bottom-0 right-0 w-5 h-5 bg-[#5A6B44] text-white rounded-full flex items-center justify-center shadow-xs">
                     <Check className="w-3 h-3 stroke-[3]" />
                   </span>
                 )}
@@ -195,8 +195,8 @@ export const ShopByCategory: React.FC<ShopByCategoryProps> = ({
               <span
                 className={`mt-2.5 text-xs sm:text-sm font-semibold tracking-wide text-center transition-colors max-w-[90px] sm:max-w-[120px] truncate ${
                   isSelected
-                    ? 'text-[#8B1E2D] font-bold'
-                    : 'text-stone-800 group-hover:text-[#8B1E2D]'
+                    ? 'text-[#5A6B44] font-bold'
+                    : 'text-stone-800 group-hover:text-[#5A6B44]'
                 }`}
               >
                 {cat.name}

@@ -13,7 +13,7 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF9F5;
+    background-color: #E6D7C3;
     color: #1C1917;
     overflow-x: hidden;
     width: 100%;
@@ -61,21 +61,21 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F3EF;
+  background: #E6D7C3;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D5C7B6;
+  background: #5A6B44;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8A590;
+  background: #48573A;
 }
 
 /* Subtle luxury shimmer */
 .bg-gold-shimmer {
-  background: linear-gradient(135deg, #DFD3C3 0%, #F8F5EE 50%, #C9B29B 100%);
+  background: linear-gradient(135deg, #DCCAB2 0%, #F2E9DC 50%, #DCCAB2 100%);
 }
 
 .text-gold-gradient {
@@ -93,3 +93,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Brand palette: sand background, olive actions, clay borders, teal highlights */
+::selection { background: #5A6B44; color: #fff; }
+input:focus, select:focus, textarea:focus { outline-color: #5A6B44; }
+input[type="checkbox"], input[type="radio"] { accent-color: #5A6B44; }

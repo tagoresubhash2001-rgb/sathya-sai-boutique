@@ -12,7 +12,6 @@ import {
   Filter,
   Check,
   ShoppingBag,
-  Sparkles,
   Loader2
 } from 'lucide-react';
 
@@ -192,11 +191,11 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
   };
 
   return (
-    <section aria-labelledby="customer-reviews-heading" className="pt-10 border-t border-stone-200/90 space-y-6">
+    <section aria-labelledby="customer-reviews-heading" className="pt-10 border-t border-[#C85A3E]/40 space-y-6">
       {/* SECTION HEADER & SUMMARY */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="text-[11px] uppercase tracking-widest text-[#8B6B3D] font-bold">
+          <span className="text-[11px] uppercase tracking-widest text-[#0D3B4E] font-bold">
             Customer Feedback
           </span>
           <h2 id="customer-reviews-heading" className="text-xl sm:text-2xl font-serif font-bold text-stone-900 mt-1">
@@ -214,7 +213,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
             setSubmitSuccess(false);
             setFormError(null);
           }}
-          className="px-5 py-2.5 bg-stone-900 hover:bg-[#8B1E2D] active:scale-95 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto shrink-0"
+          className="px-5 py-2.5 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-95 text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer self-start sm:self-auto shrink-0"
         >
           <MessageSquarePlus className="w-4 h-4" />
           <span>{isFormOpen ? 'Close Form' : 'Write a Review'}</span>
@@ -223,19 +222,19 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
 
       {/* RATING BREAKDOWN CARD - Only render full breakdown if reviews exist */}
       {stats.totalCount > 0 && (
-        <div className="bg-white p-5 rounded-2xl border border-stone-200 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div className="bg-[#F2E9DC] p-5 rounded-2xl border border-[#C85A3E]/40 shadow-2xs grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           {/* Left: Overall Score */}
-          <div className="md:col-span-4 flex flex-col items-center justify-center text-center p-3 border-b md:border-b-0 md:border-r border-stone-200">
+          <div className="md:col-span-4 flex flex-col items-center justify-center text-center p-3 border-b md:border-b-0 md:border-r border-[#C85A3E]/40">
             <span className="text-4xl sm:text-5xl font-serif font-bold text-stone-900 tabular-nums">
               {stats.avgRating}
             </span>
-            <div className="flex items-center gap-1 my-1.5 text-[#C49746]">
+            <div className="flex items-center gap-1 my-1.5 text-[#C85A3E]">
               {[1, 2, 3, 4, 5].map((star) => (
                 <Star
                   key={star}
                   className={`w-4 h-4 ${
                     star <= Math.round(stats.avgRating)
-                      ? 'fill-current text-[#C49746]'
+                      ? 'fill-current text-[#C85A3E]'
                       : 'text-stone-200'
                   }`}
                 />
@@ -254,11 +253,11 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                 <div key={num} className="flex items-center gap-2.5 text-xs">
                   <span className="w-10 font-medium text-stone-600 flex items-center gap-1 shrink-0">
                     <span>{num}</span>
-                    <Star className="w-3 h-3 fill-current text-[#C49746]" />
+                    <Star className="w-3 h-3 fill-current text-[#C85A3E]" />
                   </span>
-                  <div className="flex-1 h-2 bg-stone-100 rounded-full overflow-hidden">
+                  <div className="flex-1 h-2 bg-[#E6D7C3] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#D4AF37] to-[#8B1E2D] rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-[#C85A3E] to-[#0D3B4E] rounded-full transition-all duration-500"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -274,11 +273,11 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
 
       {/* VERIFIED REVIEW SUBMISSION FORM MODAL / PANEL */}
       {isFormOpen && (
-        <div className="bg-[#FAF9F5] p-5 sm:p-7 rounded-2xl border-2 border-[#8B1E2D]/40 shadow-md space-y-6 animate-in fade-in duration-200">
-          <div className="flex items-start justify-between pb-3 border-b border-stone-200 gap-3">
+        <div className="bg-[#E6D7C3] p-5 sm:p-7 rounded-2xl border-2 border-[#C85A3E]/40 shadow-md space-y-6 animate-in fade-in duration-200">
+          <div className="flex items-start justify-between pb-3 border-b border-[#C85A3E]/40 gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#8B1E2D] text-white">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#5A6B44] text-white">
                   Verified Purchaser Portal
                 </span>
                 <span className="text-[11px] text-stone-500">
@@ -296,7 +295,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
               type="button"
               onClick={() => setIsFormOpen(false)}
               aria-label="Close review form"
-              className="w-8 h-8 rounded-full bg-white hover:bg-stone-200 text-stone-600 flex items-center justify-center border border-stone-200 shrink-0 cursor-pointer"
+              className="w-8 h-8 rounded-full bg-[#F2E9DC] hover:bg-[#DCCAB2] text-stone-600 flex items-center justify-center border border-[#C85A3E]/40 shrink-0 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -315,13 +314,13 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
           ) : (
             <form onSubmit={handleSubmitReview} className="space-y-5 text-xs">
               {/* STEP 1: VERIFY PURCHASER WITH ORDER ID */}
-              <div className="p-4 bg-white rounded-xl border border-stone-300 space-y-3">
+              <div className="p-4 bg-[#F2E9DC] rounded-xl border border-[#C85A3E]/60 space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#8B1E2D]" />
+                    <ShieldCheck className="w-4 h-4 text-[#5A6B44]" />
                     <span>Step 1: Enter Sree Sathya Sai Silks Order ID *</span>
                   </label>
-                  <span className="text-[11px] text-[#8B6B3D] font-medium">
+                  <span className="text-[11px] text-[#0D3B4E] font-medium">
                     Order ID from invoice or SMS
                   </span>
                 </div>
@@ -335,14 +334,14 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                       setVerificationResult(null);
                     }}
                     placeholder="e.g. SSS-2026-89421"
-                    className="flex-1 bg-[#FAF9F5] border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 font-mono focus:outline-hidden focus:border-stone-900 uppercase"
+                    className="flex-1 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 font-mono focus:outline-hidden focus:border-[#5A6B44] uppercase"
                     required
                   />
                   <button
                     type="button"
                     onClick={handleVerifyOrderId}
                     disabled={isVerifying}
-                    className="px-5 py-2.5 bg-stone-900 hover:bg-[#8B1E2D] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer disabled:bg-stone-400"
+                    className="px-5 py-2.5 bg-[#5A6B44] hover:bg-[#5A6B44] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer disabled:bg-stone-400"
                   >
                     {isVerifying ? (
                       <>
@@ -376,7 +375,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                             }
                           });
                         }}
-                        className="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-lg font-mono text-[11px] text-stone-800 transition-colors cursor-pointer"
+                        className="px-2.5 py-1 bg-[#E6D7C3] hover:bg-[#DCCAB2] border border-[#C85A3E]/60 rounded-lg font-mono text-[11px] text-stone-800 transition-colors cursor-pointer"
                       >
                         {o.id}
                       </button>
@@ -422,7 +421,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                         <Star
                           className={`w-7 h-7 ${
                             star <= (hoverRating || rating)
-                              ? 'fill-current text-[#C49746]'
+                              ? 'fill-current text-[#C85A3E]'
                               : 'text-stone-300'
                           }`}
                         />
@@ -444,7 +443,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                     value={reviewTitle}
                     onChange={(e) => setReviewTitle(e.target.value)}
                     placeholder="e.g. Magnificent Bridal Kanjeevaram with pure gold zari luster!"
-                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-stone-900"
+                    className="w-full bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#5A6B44]"
                     required
                   />
                 </div>
@@ -459,7 +458,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Please share details on the fabric hand-feel, zari luster, pleat fall, color precision, blouse piece, and boutique packaging..."
-                    className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-stone-900"
+                    className="w-full bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#5A6B44]"
                     required
                   />
                 </div>
@@ -475,7 +474,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                       value={authorName}
                       onChange={(e) => setAuthorName(e.target.value)}
                       placeholder="e.g. Swathi Chennupati"
-                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-stone-900"
+                      className="w-full bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#5A6B44]"
                       required
                     />
                   </div>
@@ -489,7 +488,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="e.g. Tirupati / Hyderabad / Dallas, TX"
-                      className="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-stone-900"
+                      className="w-full bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl px-3.5 py-2.5 text-xs text-stone-900 focus:outline-hidden focus:border-[#5A6B44]"
                       required
                     />
                   </div>
@@ -508,14 +507,14 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                 <button
                   type="button"
                   onClick={() => setIsFormOpen(false)}
-                  className="px-5 py-2.5 border border-stone-300 hover:bg-stone-100 text-stone-700 rounded-full font-semibold uppercase tracking-wider text-xs transition-colors cursor-pointer"
+                  className="px-5 py-2.5 border border-[#C85A3E]/60 hover:bg-[#E6D7C3] text-stone-700 rounded-full font-semibold uppercase tracking-wider text-xs transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || !verificationResult?.verified}
-                  className="px-7 py-2.5 bg-stone-900 hover:bg-[#8B1E2D] disabled:bg-stone-400 text-white font-bold uppercase tracking-wider text-xs rounded-full shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-7 py-2.5 bg-[#5A6B44] hover:bg-[#5A6B44] disabled:bg-stone-400 text-white font-bold uppercase tracking-wider text-xs rounded-full shadow-sm transition-all flex items-center gap-2 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -524,7 +523,6 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                       <span>Publish Verified Review</span>
                     </>
                   )}
@@ -536,7 +534,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
       )}
 
       {/* FILTER & SORT TOOLBAR */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 pb-2 border-b border-stone-200 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2 pb-2 border-b border-[#C85A3E]/40 text-xs">
         {/* Star Rating Filters */}
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
           <span className="text-stone-500 font-semibold flex items-center gap-1 mr-1">
@@ -548,8 +546,8 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
             onClick={() => setFilterRating('all')}
             className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-all cursor-pointer ${
               filterRating === 'all'
-                ? 'bg-stone-900 text-white border-stone-900 shadow-xs'
-                : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'
+                ? 'bg-[#5A6B44] text-white border-[#5A6B44] shadow-xs'
+                : 'bg-[#F2E9DC] text-stone-700 border-[#C85A3E]/40 hover:border-[#C85A3E]'
             }`}
           >
             All ({productReviews.length})
@@ -561,12 +559,12 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
               onClick={() => setFilterRating(s)}
               className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                 filterRating === s
-                  ? 'bg-stone-900 text-white border-stone-900 shadow-xs'
-                  : 'bg-white text-stone-700 border-stone-200 hover:border-stone-400'
+                  ? 'bg-[#5A6B44] text-white border-[#5A6B44] shadow-xs'
+                  : 'bg-[#F2E9DC] text-stone-700 border-[#C85A3E]/40 hover:border-[#C85A3E]'
               }`}
             >
               <span>{s}</span>
-              <Star className="w-3 h-3 fill-current text-[#C49746]" />
+              <Star className="w-3 h-3 fill-current text-[#C85A3E]" />
             </button>
           ))}
         </div>
@@ -577,7 +575,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-white border border-stone-200 rounded-lg px-2.5 py-1 text-xs text-stone-800 font-medium focus:outline-hidden focus:border-stone-900 cursor-pointer"
+            className="bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-lg px-2.5 py-1 text-xs text-stone-800 font-medium focus:outline-hidden focus:border-[#5A6B44] cursor-pointer"
           >
             <option value="newest">Most Recent</option>
             <option value="highest">Highest Rating</option>
@@ -588,7 +586,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
 
       {/* REVIEWS LIST */}
       {displayedReviews.length === 0 ? (
-        <div className="text-center py-12 bg-white rounded-2xl border border-stone-200 space-y-3">
+        <div className="text-center py-12 bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 space-y-3">
           <ShoppingBag className="w-12 h-12 text-stone-300 mx-auto" />
           <h4 className="text-sm sm:text-base font-serif font-bold text-stone-800">
             {filterRating !== 'all' ? `No ${filterRating}-Star Reviews Found` : 'No Customer Reviews Yet'}
@@ -601,7 +599,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
           <button
             type="button"
             onClick={() => setIsFormOpen(true)}
-            className="px-5 py-2 bg-stone-900 hover:bg-[#8B1E2D] text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-colors cursor-pointer"
+            className="px-5 py-2 bg-[#5A6B44] hover:bg-[#5A6B44] text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-colors cursor-pointer"
           >
             Write a Review
           </button>
@@ -611,12 +609,12 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
           {displayedReviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white p-5 sm:p-6 rounded-2xl border border-stone-200/90 shadow-2xs space-y-3"
+              className="bg-[#F2E9DC] p-5 sm:p-6 rounded-2xl border border-[#C85A3E]/40 shadow-2xs space-y-3"
             >
               {/* Header: Author + Verified Badge + Date */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-stone-100">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#C85A3E]/25">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#FAF2E6] text-[#8B6B3D] border border-[#E8D8C4] flex items-center justify-center font-serif font-bold text-xs shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-[#F2E9DC] text-[#0D3B4E] border border-[#C85A3E]/40 flex items-center justify-center font-serif font-bold text-xs shrink-0">
                     {rev.author
                       .split(' ')
                       .map((n) => n[0])
@@ -643,12 +641,12 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
 
                 <div className="flex items-center gap-3">
                   {/* Rating Stars */}
-                  <div className="flex items-center gap-1 text-[#C49746]">
+                  <div className="flex items-center gap-1 text-[#C85A3E]">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
                         className={`w-3.5 h-3.5 ${
-                          i < rev.rating ? 'fill-current text-[#C49746]' : 'text-stone-200'
+                          i < rev.rating ? 'fill-current text-[#C85A3E]' : 'text-stone-200'
                         }`}
                       />
                     ))}
@@ -678,7 +676,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ product }) => 
                 <button
                   type="button"
                   onClick={() => handleHelpfulVote(rev.id)}
-                  className="flex items-center gap-1.5 px-3 py-1 bg-stone-50 hover:bg-stone-100 border border-stone-200 rounded-full text-[11px] text-stone-700 font-medium transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1 bg-[#E6D7C3] hover:bg-[#E6D7C3] border border-[#C85A3E]/40 rounded-full text-[11px] text-stone-700 font-medium transition-colors cursor-pointer"
                 >
                   <ThumbsUp className="w-3 h-3 text-stone-400" />
                   <span>Helpful ({helpfulVotes[rev.id] || rev.helpfulCount || 0})</span>

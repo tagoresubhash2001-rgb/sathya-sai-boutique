@@ -74,9 +74,9 @@ export const CartDrawer: React.FC = () => {
       aria-label="Shopping Bag"
       className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-xs flex justify-end animate-in fade-in duration-200"
     >
-      <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between border-l border-stone-200 pt-safe pb-safe animate-in slide-in-from-right duration-250">
+      <div className="w-full max-w-md bg-[#F2E9DC] h-full shadow-2xl flex flex-col justify-between border-l border-[#C85A3E]/40 pt-safe pb-safe animate-in slide-in-from-right duration-250">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between bg-[#FAF9F5]">
+        <div className="p-4 sm:p-5 border-b border-[#C85A3E]/40 flex items-center justify-between bg-[#E6D7C3]">
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-stone-800" />
             <h3 className="text-base sm:text-lg font-serif font-semibold text-stone-900">
@@ -94,10 +94,10 @@ export const CartDrawer: React.FC = () => {
         </div>
 
         {/* Free Shipping Progress Indicator */}
-        <div className="bg-[#FAF7F2] px-4 sm:px-5 py-3 border-b border-stone-200 text-xs">
+        <div className="bg-[#E6D7C3] px-4 sm:px-5 py-3 border-b border-[#C85A3E]/40 text-xs">
           <div className="flex items-center justify-between mb-1.5 font-medium text-stone-800">
             <span className="flex items-center gap-1.5 truncate">
-              <Truck className="w-3.5 h-3.5 text-[#8B6B3D] shrink-0" />
+              <Truck className="w-3.5 h-3.5 text-[#0D3B4E] shrink-0" />
               <span className="truncate">
                 {amountNeededForFreeShipping > 0
                   ? `Add ₹${amountNeededForFreeShipping.toLocaleString('en-IN')} for Free Shipping`
@@ -106,7 +106,7 @@ export const CartDrawer: React.FC = () => {
             </span>
             <span className="text-stone-500 tabular-nums shrink-0 ml-2">{freeShippingProgress}%</span>
           </div>
-          <div className="w-full bg-stone-200 h-1.5 rounded-full overflow-hidden">
+          <div className="w-full bg-[#DCCAB2] h-1.5 rounded-full overflow-hidden">
             <div
               className="bg-[#8B6B3D] h-full transition-all duration-300"
               style={{ width: `${freeShippingProgress}%` }}
@@ -118,7 +118,7 @@ export const CartDrawer: React.FC = () => {
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
           {cart.length === 0 ? (
             <div className="text-center py-16 space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-full bg-stone-100 flex items-center justify-center text-stone-400">
+              <div className="w-16 h-16 mx-auto rounded-full bg-[#E6D7C3] flex items-center justify-center text-stone-400">
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <div>
@@ -134,7 +134,7 @@ export const CartDrawer: React.FC = () => {
                   setActiveCategoryFilter('all');
                   navigate('/shop');
                 }}
-                className="px-6 py-2.5 bg-stone-900 text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-stone-800 transition-colors cursor-pointer"
+                className="px-6 py-2.5 bg-[#5A6B44] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#48573A] transition-colors cursor-pointer"
               >
                 Explore Collection
               </button>
@@ -143,10 +143,10 @@ export const CartDrawer: React.FC = () => {
             cart.map((item, idx) => (
               <div
                 key={`${item.product.id}-${item.selectedSize}-${item.selectedColor}-${idx}`}
-                className="flex gap-3 sm:gap-4 pb-4 border-b border-stone-100"
+                className="flex gap-3 sm:gap-4 pb-4 border-b border-[#C85A3E]/25"
               >
                 {/* Thumbnail */}
-                <div className="w-16 h-20 sm:w-20 sm:h-24 bg-stone-100 shrink-0 rounded-xl overflow-hidden border border-stone-200">
+                <div className="w-16 h-20 sm:w-20 sm:h-24 bg-[#E6D7C3] shrink-0 rounded-xl overflow-hidden border border-[#C85A3E]/40">
                   <BoutiqueImage
                     src={item.product.image}
                     alt={item.product.title}
@@ -190,14 +190,14 @@ export const CartDrawer: React.FC = () => {
 
                   {/* Quantity Stepper with Touch Targets >= 40px */}
                   <div className="flex items-center justify-between pt-2">
-                    <div className="flex items-center border border-stone-300 bg-white rounded-lg overflow-hidden">
+                    <div className="flex items-center border border-[#C85A3E]/60 bg-[#F2E9DC] rounded-lg overflow-hidden">
                       <button
                         type="button"
                         onClick={() =>
                           updateQuantity(item.product.id, item.selectedSize, item.selectedColor, item.quantity - 1)
                         }
                         aria-label="Decrease quantity"
-                        className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-100 text-sm font-bold active:scale-90 transition-transform cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-[#E6D7C3] text-sm font-bold active:scale-90 transition-transform cursor-pointer"
                       >
                         -
                       </button>
@@ -208,7 +208,7 @@ export const CartDrawer: React.FC = () => {
                           updateQuantity(item.product.id, item.selectedSize, item.selectedColor, item.quantity + 1)
                         }
                         aria-label="Increase quantity"
-                        className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-stone-100 text-sm font-bold active:scale-90 transition-transform cursor-pointer"
+                        className="w-8 h-8 flex items-center justify-center text-stone-600 hover:bg-[#E6D7C3] text-sm font-bold active:scale-90 transition-transform cursor-pointer"
                       >
                         +
                       </button>
@@ -226,7 +226,7 @@ export const CartDrawer: React.FC = () => {
 
         {/* Footer & Calculations */}
         {cart.length > 0 && (
-          <div className="p-4 sm:p-5 border-t border-stone-200 bg-[#FAF9F5] space-y-3.5">
+          <div className="p-4 sm:p-5 border-t border-[#C85A3E]/40 bg-[#E6D7C3] space-y-3.5">
             {/* Coupon Code Section */}
             <div>
               {appliedCoupon ? (
@@ -250,11 +250,11 @@ export const CartDrawer: React.FC = () => {
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                     placeholder="Coupon code (e.g. SSSFIRST)"
-                    className="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs text-stone-900 uppercase focus:outline-hidden focus:border-stone-900"
+                    className="flex-1 bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl px-3 py-2 text-xs text-stone-900 uppercase focus:outline-hidden focus:border-[#5A6B44]"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-stone-900 text-white text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-stone-800 cursor-pointer"
+                    className="px-4 py-2 bg-[#5A6B44] text-white text-xs font-semibold uppercase tracking-wider rounded-xl hover:bg-[#48573A] cursor-pointer"
                   >
                     Apply
                   </button>
@@ -264,7 +264,7 @@ export const CartDrawer: React.FC = () => {
             </div>
 
             {/* Subtotals */}
-            <div className="space-y-1.5 text-xs text-stone-600 border-t border-stone-200 pt-3">
+            <div className="space-y-1.5 text-xs text-stone-600 border-t border-[#C85A3E]/40 pt-3">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span className="font-numeric font-medium text-stone-900">₹{subtotal.toLocaleString('en-IN')}</span>
@@ -281,7 +281,7 @@ export const CartDrawer: React.FC = () => {
                   {shippingFee === 0 ? 'FREE' : `₹${shippingFee.toLocaleString('en-IN')}`}
                 </span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-stone-950 border-t border-stone-200 pt-2">
+              <div className="flex justify-between text-sm font-bold text-stone-950 border-t border-[#C85A3E]/40 pt-2">
                 <span>Total Amount</span>
                 <span className="font-numeric text-base">₹{finalTotal.toLocaleString('en-IN')}</span>
               </div>
@@ -291,7 +291,7 @@ export const CartDrawer: React.FC = () => {
             <button
               type="button"
               onClick={handleProceedToCheckout}
-              className="w-full min-h-[48px] py-3.5 bg-stone-900 hover:bg-[#8B1E2D] active:scale-98 text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              className="w-full min-h-[48px] py-3.5 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-98 text-white text-xs font-bold uppercase tracking-wider rounded-full transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" />

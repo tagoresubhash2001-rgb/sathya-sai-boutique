@@ -8,7 +8,6 @@ import { ProductCard } from '../components/ProductCard';
 import {
   SlidersHorizontal,
   ChevronRight,
-  Sparkles,
   RotateCcw,
   Check,
   Tag,
@@ -162,7 +161,7 @@ export const ShopPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] py-4 sm:py-8 animate-in fade-in duration-300">
+    <div className="min-h-screen bg-[#E6D7C3] py-4 sm:py-8 animate-in fade-in duration-300">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* 1. Breadcrumb Navigation */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-stone-500">
@@ -174,7 +173,7 @@ export const ShopPage: React.FC = () => {
           {activeCategoryFilter !== 'all' && (
             <>
               <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-[#8B6B3D] font-bold capitalize">
+              <span className="text-[#0D3B4E] font-bold capitalize">
                 {activeCategoryObj?.name || activeCategoryFilter}
               </span>
             </>
@@ -203,10 +202,10 @@ export const ShopPage: React.FC = () => {
         {/* Anchor for Smooth Scrolling from Banner CTA */}
         <div id="shop-collection-anchor" className="scroll-mt-24 pt-2">
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between pb-4 sm:pb-6 border-b border-stone-200/90 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between pb-4 sm:pb-6 border-b border-[#C85A3E]/40 gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#8B6B3D] font-bold">
+                <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#0D3B4E] font-bold">
                   Sree Sathya Sai Silks Catalogue
                 </span>
                 <span className="text-stone-300" aria-hidden="true">·</span>
@@ -228,7 +227,7 @@ export const ShopPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsFilterDrawerOpen(true)}
-                className="flex-1 py-2.5 px-4 bg-stone-900 text-white rounded-full text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="flex-1 py-2.5 px-4 bg-[#5A6B44] text-white rounded-full text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
                 <Filter className="w-3.5 h-3.5" />
                 <span>Filter &amp; Sort {activeFiltersCount > 0 && `(${activeFiltersCount})`}</span>
@@ -238,7 +237,7 @@ export const ShopPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="py-2.5 px-3 bg-white border border-stone-300 rounded-full text-xs text-stone-700 font-semibold"
+                  className="py-2.5 px-3 bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-full text-xs text-stone-700 font-semibold"
                   title="Reset all filters"
                 >
                   Reset
@@ -249,7 +248,7 @@ export const ShopPage: React.FC = () => {
         </div>
 
         {/* 4. Collection Tabs and Product Filters Bar */}
-        <div className="hidden md:flex bg-white rounded-2xl border border-stone-200/90 p-4 shadow-2xs items-center justify-between gap-4">
+        <div className="hidden md:flex bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-4 shadow-2xs items-center justify-between gap-4">
           {/* Collection Sub-tabs */}
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
             {[
@@ -265,8 +264,8 @@ export const ShopPage: React.FC = () => {
                 onClick={() => handleTabChange(tab.id as typeof activeTab)}
                 className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'bg-[#8B1E2D] text-white font-semibold shadow-xs'
-                    : 'text-stone-600 hover:text-stone-950 hover:bg-stone-100'
+                    ? 'bg-[#5A6B44] text-white font-semibold shadow-xs'
+                    : 'text-stone-600 hover:text-stone-950 hover:bg-[#E6D7C3]'
                 }`}
               >
                 {tab.label}
@@ -280,7 +279,7 @@ export const ShopPage: React.FC = () => {
             <select
               value={selectedFabric}
               onChange={(e) => setSelectedFabric(e.target.value)}
-              className="bg-[#FAF9F5] border border-stone-300 py-1.5 px-4 rounded-full text-xs text-stone-800 font-medium focus:outline-hidden focus:border-[#8B1E2D] cursor-pointer"
+              className="bg-[#E6D7C3] border border-[#C85A3E]/60 py-1.5 px-4 rounded-full text-xs text-stone-800 font-medium focus:outline-hidden focus:border-[#C85A3E] cursor-pointer"
             >
               <option value="all">All Fabrics</option>
               <option value="silk">Pure Silk / Mulberry</option>
@@ -291,7 +290,7 @@ export const ShopPage: React.FC = () => {
             </select>
 
             {/* In-Stock Toggle */}
-            <label className="flex items-center gap-2 text-xs font-medium text-stone-700 cursor-pointer select-none bg-[#FAF9F5] border border-stone-300 py-1.5 px-4 rounded-full hover:border-stone-400">
+            <label className="flex items-center gap-2 text-xs font-medium text-stone-700 cursor-pointer select-none bg-[#E6D7C3] border border-[#C85A3E]/60 py-1.5 px-4 rounded-full hover:border-[#C85A3E]">
               <input
                 type="checkbox"
                 checked={inStockOnly}
@@ -305,7 +304,7 @@ export const ShopPage: React.FC = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="bg-[#FAF9F5] border border-stone-300 py-1.5 px-4 rounded-full text-xs text-stone-800 font-medium focus:outline-hidden focus:border-[#8B1E2D] cursor-pointer"
+              className="bg-[#E6D7C3] border border-[#C85A3E]/60 py-1.5 px-4 rounded-full text-xs text-stone-800 font-medium focus:outline-hidden focus:border-[#C85A3E] cursor-pointer"
             >
               <option value="featured">Featured Curations</option>
               <option value="price-asc">Price: Low to High</option>
@@ -323,7 +322,7 @@ export const ShopPage: React.FC = () => {
             </span>
 
             {activeCategoryFilter !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF2E6] border border-[#E8D8C4] rounded-full text-stone-900 font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-full text-stone-900 font-medium">
                 <span>Category: {activeCategoryObj?.name || activeCategoryFilter}</span>
                 <button
                   type="button"
@@ -336,7 +335,7 @@ export const ShopPage: React.FC = () => {
             )}
 
             {activeTab !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF2E6] border border-[#E8D8C4] rounded-full text-stone-900 font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-full text-stone-900 font-medium">
                 <span>Collection: {activeTab}</span>
                 <button
                   type="button"
@@ -349,7 +348,7 @@ export const ShopPage: React.FC = () => {
             )}
 
             {selectedFabric !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF2E6] border border-[#E8D8C4] rounded-full text-stone-900 font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-full text-stone-900 font-medium">
                 <span>Fabric: {selectedFabric}</span>
                 <button
                   type="button"
@@ -362,7 +361,7 @@ export const ShopPage: React.FC = () => {
             )}
 
             {inStockOnly && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FAF2E6] border border-[#E8D8C4] rounded-full text-stone-900 font-medium">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-full text-stone-900 font-medium">
                 <span>In Stock Only</span>
                 <button
                   type="button"
@@ -387,7 +386,7 @@ export const ShopPage: React.FC = () => {
         {/* 5. Product Grid: Consistent CSS Grid grid-cols-2 md:grid-cols-4 gap-6 */}
         <div id="shop-products-grid">
           {filteredProducts.length === 0 ? (
-            <div className="text-center py-16 sm:py-20 bg-white rounded-3xl border border-stone-200 p-8 space-y-4 shadow-2xs">
+            <div className="text-center py-16 sm:py-20 bg-[#F2E9DC] rounded-3xl border border-[#C85A3E]/40 p-8 space-y-4 shadow-2xs">
               <Tag className="w-10 h-10 text-stone-400 mx-auto" />
               <h3 className="text-xl font-serif text-stone-800 font-semibold">
                 No creations matched your current filters
@@ -397,7 +396,7 @@ export const ShopPage: React.FC = () => {
               </p>
               <button
                 onClick={handleResetFilters}
-                className="px-6 py-2.5 text-xs font-semibold bg-stone-900 text-white uppercase tracking-wider rounded-full hover:bg-stone-800 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="px-6 py-2.5 text-xs font-semibold bg-[#5A6B44] text-white uppercase tracking-wider rounded-full hover:bg-[#48573A] transition-colors cursor-pointer inline-flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset All Filters</span>
@@ -413,9 +412,9 @@ export const ShopPage: React.FC = () => {
         </div>
 
         {/* 6. Additional Trust & Craftsmanship Strip */}
-        <div className="mt-12 sm:mt-16 bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+        <div className="mt-12 sm:mt-16 bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#FAF2E6] flex items-center justify-center text-[#8B6B3D] shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[#F2E9DC] flex items-center justify-center text-[#0D3B4E] shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
@@ -429,7 +428,7 @@ export const ShopPage: React.FC = () => {
           </div>
           <Link
             to="/about-us"
-            className="text-xs font-semibold uppercase tracking-wider text-[#8B1E2D] hover:underline shrink-0"
+            className="text-xs font-semibold uppercase tracking-wider text-[#5A6B44] hover:underline shrink-0"
           >
             Learn About Our Heritage &rarr;
           </Link>
@@ -451,12 +450,12 @@ export const ShopPage: React.FC = () => {
           />
 
           {/* Drawer Sheet */}
-          <div className="relative z-10 w-full bg-[#FAF9F5] rounded-t-3xl shadow-2xl max-h-[85vh] flex flex-col justify-between border-t border-stone-200 pb-safe animate-in slide-in-from-bottom duration-250">
+          <div className="relative z-10 w-full bg-[#E6D7C3] rounded-t-3xl shadow-2xl max-h-[85vh] flex flex-col justify-between border-t border-[#C85A3E]/40 pb-safe animate-in slide-in-from-bottom duration-250">
             {/* Grab Handle */}
             <div className="w-12 h-1.5 bg-stone-300 rounded-full mx-auto my-2.5" />
 
             {/* Header */}
-            <div className="px-5 py-3 border-b border-stone-200 flex items-center justify-between bg-white">
+            <div className="px-5 py-3 border-b border-[#C85A3E]/40 flex items-center justify-between bg-[#F2E9DC]">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-stone-800" />
                 <h3 className="text-base font-serif font-bold text-stone-900">
@@ -476,7 +475,7 @@ export const ShopPage: React.FC = () => {
             <div className="flex-1 overflow-y-auto p-5 space-y-6">
               {/* Collection Selector */}
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#8B6B3D] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#0D3B4E] block">
                   Curated Collection
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -494,8 +493,8 @@ export const ShopPage: React.FC = () => {
                       onClick={() => handleTabChange(col.id as any)}
                       className={`py-2 px-3 text-xs font-semibold rounded-xl border text-left transition-all ${
                         activeTab === col.id
-                          ? 'border-[#8B1E2D] bg-[#8B1E2D] text-white'
-                          : 'border-stone-200 bg-white text-stone-800'
+                          ? 'border-[#C85A3E] bg-[#5A6B44] text-white'
+                          : 'border-[#C85A3E]/40 bg-[#F2E9DC] text-stone-800'
                       }`}
                     >
                       {col.label}
@@ -506,7 +505,7 @@ export const ShopPage: React.FC = () => {
 
               {/* Category Filter */}
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#8B6B3D] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#0D3B4E] block">
                   Silhouette / Category
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -515,8 +514,8 @@ export const ShopPage: React.FC = () => {
                     onClick={() => handleCategoryChange('all')}
                     className={`py-2 px-3 text-xs font-semibold rounded-xl border text-left transition-all ${
                       activeCategoryFilter === 'all'
-                        ? 'border-stone-900 bg-stone-900 text-white'
-                        : 'border-stone-200 bg-white text-stone-800'
+                        ? 'border-[#5A6B44] bg-[#5A6B44] text-white'
+                        : 'border-[#C85A3E]/40 bg-[#F2E9DC] text-stone-800'
                     }`}
                   >
                     All Categories
@@ -528,8 +527,8 @@ export const ShopPage: React.FC = () => {
                       onClick={() => handleCategoryChange(cat.slug)}
                       className={`py-2 px-3 text-xs font-semibold rounded-xl border text-left transition-all truncate ${
                         activeCategoryFilter === cat.slug
-                          ? 'border-stone-900 bg-stone-900 text-white'
-                          : 'border-stone-200 bg-white text-stone-800'
+                          ? 'border-[#5A6B44] bg-[#5A6B44] text-white'
+                          : 'border-[#C85A3E]/40 bg-[#F2E9DC] text-stone-800'
                       }`}
                     >
                       {cat.name}
@@ -540,7 +539,7 @@ export const ShopPage: React.FC = () => {
 
               {/* Sort By */}
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#8B6B3D] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#0D3B4E] block">
                   Sort Order
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -556,8 +555,8 @@ export const ShopPage: React.FC = () => {
                       onClick={() => setSortBy(s.id as any)}
                       className={`py-2 px-3 text-xs font-semibold rounded-xl border text-left transition-all ${
                         sortBy === s.id
-                          ? 'border-[#8B1E2D] bg-[#8B1E2D] text-white'
-                          : 'border-stone-200 bg-white text-stone-800'
+                          ? 'border-[#C85A3E] bg-[#5A6B44] text-white'
+                          : 'border-[#C85A3E]/40 bg-[#F2E9DC] text-stone-800'
                       }`}
                     >
                       {s.label}
@@ -568,13 +567,13 @@ export const ShopPage: React.FC = () => {
 
               {/* Fabric Filter */}
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#8B6B3D] block">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#0D3B4E] block">
                   Fabric Type
                 </label>
                 <select
                   value={selectedFabric}
                   onChange={(e) => setSelectedFabric(e.target.value)}
-                  className="w-full bg-white border border-stone-300 rounded-xl p-2.5 text-xs text-stone-900"
+                  className="w-full bg-[#F2E9DC] border border-[#C85A3E]/60 rounded-xl p-2.5 text-xs text-stone-900"
                 >
                   <option value="all">All Fabrics</option>
                   <option value="silk">Pure Silk / Mulberry</option>
@@ -586,7 +585,7 @@ export const ShopPage: React.FC = () => {
               </div>
 
               {/* In-Stock Toggle */}
-              <div className="bg-white p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between">
+              <div className="bg-[#F2E9DC] p-3.5 rounded-2xl border border-[#C85A3E]/40 flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-stone-900 block">In-Stock Pieces Only</span>
                   <span className="text-[11px] text-stone-500">Hide out of stock items</span>
@@ -601,18 +600,18 @@ export const ShopPage: React.FC = () => {
             </div>
 
             {/* Footer Buttons */}
-            <div className="p-4 border-t border-stone-200 bg-white flex items-center gap-3">
+            <div className="p-4 border-t border-[#C85A3E]/40 bg-[#F2E9DC] flex items-center gap-3">
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="flex-1 py-3 bg-[#FAF7F2] border border-stone-300 text-stone-900 text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-stone-100 transition-colors"
+                className="flex-1 py-3 bg-[#E6D7C3] border border-[#C85A3E]/60 text-stone-900 text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#E6D7C3] transition-colors"
               >
                 Reset All
               </button>
               <button
                 type="button"
                 onClick={() => setIsFilterDrawerOpen(false)}
-                className="flex-1 py-3 bg-stone-900 text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#8B1E2D] transition-colors"
+                className="flex-1 py-3 bg-[#5A6B44] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#5A6B44] transition-colors"
               >
                 Apply Filters ({filteredProducts.length})
               </button>

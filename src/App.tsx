@@ -32,7 +32,7 @@ import { PaymentCallbackPage } from './pages/PaymentCallbackPage';
 
 const AdminRouteWrapper: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#F5F4F0]">
+    <div className="min-h-screen bg-[#E6D7C3]">
       <AdminDashboard />
       <ToastContainer />
     </div>
@@ -41,7 +41,7 @@ const AdminRouteWrapper: React.FC = () => {
 
 const StorefrontLayout: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-stone-900 flex flex-col justify-between selection:bg-[#E8D8C4] selection:text-stone-900">
+    <div className="min-h-screen bg-[#E6D7C3] text-stone-900 flex flex-col justify-between selection:bg-[#E8D8C4] selection:text-stone-900">
       {/* 1. Header with Sree Sathya Sai Silks Logo, Home & Shop Links, Profile, Wishlist, Cart & Search */}
       <Navbar />
 

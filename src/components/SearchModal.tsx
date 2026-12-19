@@ -44,9 +44,9 @@ export const SearchModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-start justify-center p-4 sm:p-6 animate-in fade-in pt-16 sm:pt-24">
-      <div className="bg-white max-w-2xl w-full rounded-3xl shadow-2xl border border-stone-200 overflow-hidden relative">
+      <div className="bg-[#F2E9DC] max-w-2xl w-full rounded-3xl shadow-2xl border border-[#C85A3E]/40 overflow-hidden relative">
         {/* Search Input Bar */}
-        <div className="p-4 sm:p-5 border-b border-stone-200 bg-[#FAF9F5] flex items-center gap-3">
+        <div className="p-4 sm:p-5 border-b border-[#C85A3E]/40 bg-[#E6D7C3] flex items-center gap-3">
           <Search className="w-5 h-5 text-stone-500 shrink-0" />
           <input
             type="text"
@@ -66,7 +66,7 @@ export const SearchModal: React.FC = () => {
           )}
           <button
             onClick={() => setIsSearchOpen(false)}
-            className="px-4 py-1.5 border border-stone-300 text-stone-700 hover:bg-stone-200 text-xs uppercase tracking-wider font-semibold rounded-full cursor-pointer"
+            className="px-4 py-1.5 border border-[#C85A3E]/60 text-stone-700 hover:bg-[#DCCAB2] text-xs uppercase tracking-wider font-semibold rounded-full cursor-pointer"
           >
             Close
           </button>
@@ -83,7 +83,7 @@ export const SearchModal: React.FC = () => {
                 <button
                   key={pick}
                   onClick={() => setQuery(pick)}
-                  className="px-4 py-2 bg-[#FAF7F2] hover:bg-[#EFE8DC] border border-stone-200 text-stone-800 text-xs font-medium rounded-full transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-[#E6D7C3] hover:bg-[#EFE8DC] border border-[#C85A3E]/40 text-stone-800 text-xs font-medium rounded-full transition-colors cursor-pointer"
                 >
                   {pick}
                 </button>
@@ -117,9 +117,9 @@ export const SearchModal: React.FC = () => {
                       setIsSearchOpen(false);
                       navigate(`/product/${product.slug || product.id}`);
                     }}
-                    className="flex items-center gap-4 p-3 border border-stone-100 hover:border-stone-300 bg-[#FAF9F5] hover:bg-white rounded-2xl cursor-pointer transition-all group"
+                    className="flex items-center gap-4 p-3 border border-[#C85A3E]/25 hover:border-[#C85A3E]/60 bg-[#E6D7C3] hover:bg-[#F2E9DC] rounded-2xl cursor-pointer transition-all group"
                   >
-                    <div className="w-14 h-18 rounded-xl bg-stone-200 shrink-0 overflow-hidden border border-stone-200 aspect-[3/4]">
+                    <div className="w-14 h-18 rounded-xl bg-[#DCCAB2] shrink-0 overflow-hidden border border-[#C85A3E]/40 aspect-[3/4]">
                       <BoutiqueImage
                         src={product.image}
                         alt={product.title}
@@ -135,7 +135,7 @@ export const SearchModal: React.FC = () => {
                       <div className="text-[10px] text-stone-500 uppercase tracking-wider">
                         {product.categoryLabel} · {product.fabric}
                       </div>
-                      <h4 className="text-xs font-serif font-bold text-stone-900 group-hover:text-[#8B1E2D] truncate">
+                      <h4 className="text-xs font-serif font-bold text-stone-900 group-hover:text-[#5A6B44] truncate">
                         {product.title}
                       </h4>
                       <div className="text-xs font-semibold text-stone-900 mt-0.5">

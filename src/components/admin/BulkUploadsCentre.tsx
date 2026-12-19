@@ -210,11 +210,11 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Header */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-5 sm:p-6 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
-              <UploadCloud className="w-5 h-5 text-[#8B1E2D]" /> Bulk Product Uploads
+              <UploadCloud className="w-5 h-5 text-[#5A6B44]" /> Bulk Product Uploads
             </h2>
             <p className="text-xs text-stone-500 mt-1">
               Share an upload link with your team or suppliers. Up to the set number of people can use one link. Their products
@@ -224,7 +224,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
           <button
             type="button"
             onClick={load}
-            className="px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-stone-50 cursor-pointer"
+            className="px-3 py-2 rounded-xl border border-[#C85A3E]/40 text-xs font-semibold flex items-center gap-1.5 hover:bg-[#E6D7C3] cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
           </button>
@@ -236,9 +236,9 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
             value={newLabel}
             onChange={(e) => setNewLabel(e.target.value)}
             placeholder="Link name (e.g. December sarees – shop staff)"
-            className="bg-[#FAF9F5] border border-stone-300 rounded-xl px-3 py-2.5 text-sm"
+            className="bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-3 py-2.5 text-sm"
           />
-          <label className="flex items-center gap-2 bg-[#FAF9F5] border border-stone-300 rounded-xl px-3 text-xs text-stone-600">
+          <label className="flex items-center gap-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-3 text-xs text-stone-600">
             <Users className="w-3.5 h-3.5" /> Max people
             <input
               type="number"
@@ -252,7 +252,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
           <button
             type="button"
             onClick={createLink}
-            className="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer hover:bg-stone-800"
+            className="px-4 py-2.5 rounded-xl bg-[#5A6B44] text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#48573A]"
           >
             <Link2 className="w-4 h-4" /> Create Upload Link
           </button>
@@ -262,13 +262,13 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
         {links.length > 0 && (
           <div className="mt-5 space-y-2">
             {links.map((l) => (
-              <div key={l.token} className="border border-stone-200 rounded-xl p-3 flex flex-col md:flex-row md:items-center gap-3 text-xs">
+              <div key={l.token} className="border border-[#C85A3E]/40 rounded-xl p-3 flex flex-col md:flex-row md:items-center gap-3 text-xs">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-stone-900 text-sm">{l.label}</span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                        l.active ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-stone-100 text-stone-500 border-stone-200'
+                        l.active ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-[#E6D7C3] text-stone-500 border-[#C85A3E]/40'
                       }`}
                     >
                       {l.active ? 'Active' : 'Closed'}
@@ -288,7 +288,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
                       navigator.clipboard?.writeText(linkUrl(l.token));
                       showToast('Link copied', 'success');
                     }}
-                    className="px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#C85A3E]/40 hover:bg-[#E6D7C3] flex items-center gap-1 cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" /> Copy
                   </button>
@@ -303,7 +303,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
                   <button
                     type="button"
                     onClick={() => toggleLink(l)}
-                    className="px-2.5 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-50 flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#C85A3E]/40 hover:bg-[#E6D7C3] flex items-center gap-1 cursor-pointer"
                   >
                     {l.active ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     {l.active ? 'Close link' : 'Re-open'}
@@ -316,7 +316,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
       </div>
 
       {/* Submissions */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-5 sm:p-6 shadow-2xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <h3 className="font-serif font-bold text-stone-900">
             Uploaded Products <span className="text-xs font-sans text-amber-700">({pendingCount} waiting for review)</span>
@@ -325,7 +325,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value as any)}
-              className="border border-stone-300 rounded-xl px-2.5 py-1.5 bg-[#FAF9F5]"
+              className="border border-[#C85A3E]/60 rounded-xl px-2.5 py-1.5 bg-[#E6D7C3]"
             >
               <option value="pending">Waiting for review</option>
               <option value="all">All uploads</option>
@@ -333,7 +333,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
             <select
               value={personFilter}
               onChange={(e) => setPersonFilter(e.target.value)}
-              className="border border-stone-300 rounded-xl px-2.5 py-1.5 bg-[#FAF9F5]"
+              className="border border-[#C85A3E]/60 rounded-xl px-2.5 py-1.5 bg-[#E6D7C3]"
             >
               <option value="all">All people</option>
               {people.map(([phone, name]) => (
@@ -346,7 +346,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
               type="button"
               disabled={!visibleSubs.length}
               onClick={() => downloadCsv(visibleSubs, `bulk-uploads-${new Date().toISOString().slice(0, 10)}.csv`)}
-              className="px-3 py-1.5 rounded-xl border border-stone-300 flex items-center gap-1 hover:bg-stone-50 disabled:opacity-40 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl border border-[#C85A3E]/60 flex items-center gap-1 hover:bg-[#E6D7C3] disabled:opacity-40 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" /> Download (Excel/CSV)
             </button>
@@ -362,11 +362,11 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
           const sel = selected[s.id] || [];
           const waiting = s.items.filter((i) => i.status === 'pending').length;
           return (
-            <div key={s.id} className="border border-stone-200 rounded-2xl overflow-hidden">
+            <div key={s.id} className="border border-[#C85A3E]/40 rounded-2xl overflow-hidden">
               <button
                 type="button"
                 onClick={() => setOpenId(isOpen ? null : s.id)}
-                className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3 text-left hover:bg-stone-50 cursor-pointer"
+                className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3 text-left hover:bg-[#E6D7C3] cursor-pointer"
               >
                 <div className="flex -space-x-2">
                   {s.items.slice(0, 4).map((i) => (
@@ -383,7 +383,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
                 </div>
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                    waiting ? STATUS_STYLE.pending : 'bg-stone-100 text-stone-600 border-stone-200'
+                    waiting ? STATUS_STYLE.pending : 'bg-[#E6D7C3] text-stone-600 border-[#C85A3E]/40'
                   }`}
                 >
                   {waiting ? `${waiting} waiting` : 'Reviewed'}
@@ -391,13 +391,13 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
               </button>
 
               {isOpen && (
-                <div className="border-t border-stone-200 p-4 space-y-4 bg-[#FAF9F5]">
+                <div className="border-t border-[#C85A3E]/40 p-4 space-y-4 bg-[#E6D7C3]">
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                     {s.items.map((i) => (
                       <label
                         key={i.id}
-                        className={`bg-white rounded-xl border p-2 text-xs space-y-1.5 cursor-pointer ${
-                          sel.includes(i.id) ? 'border-stone-900 ring-2 ring-stone-900/10' : 'border-stone-200'
+                        className={`bg-[#F2E9DC] rounded-xl border p-2 text-xs space-y-1.5 cursor-pointer ${
+                          sel.includes(i.id) ? 'border-[#5A6B44] ring-2 ring-[#5A6B44]/10' : 'border-[#C85A3E]/40'
                         }`}
                       >
                         <div className="relative">
@@ -425,7 +425,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
                         </div>
                         <div className="flex flex-wrap gap-1">
                           {(i.sizes.length ? i.sizes : ['Free Size']).map((sz) => (
-                            <span key={sz} className="px-1.5 py-0.5 rounded bg-stone-100 text-[10px] font-semibold">
+                            <span key={sz} className="px-1.5 py-0.5 rounded bg-[#E6D7C3] text-[10px] font-semibold">
                               {sz}
                             </span>
                           ))}
@@ -441,7 +441,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
                     <button
                       type="button"
                       onClick={() => downloadCsv([s], `${s.id}-${s.submitter.name}.csv`)}
-                      className="px-3 py-2 rounded-xl border border-stone-300 bg-white flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-2 rounded-xl border border-[#C85A3E]/60 bg-[#F2E9DC] flex items-center gap-1 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" /> Download
                     </button>
@@ -465,7 +465,7 @@ export const BulkUploadsCentre: React.FC<Props> = ({ showToast, onCatalogChanged
                       type="button"
                       disabled={busy === s.id}
                       onClick={() => decide(s, 'publish')}
-                      className="px-4 py-2 rounded-xl bg-stone-900 text-white font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                      className="px-4 py-2 rounded-xl bg-[#5A6B44] text-white font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer disabled:opacity-50"
                     >
                       <UploadCloud className="w-3.5 h-3.5" /> Approve &amp; Publish
                     </button>

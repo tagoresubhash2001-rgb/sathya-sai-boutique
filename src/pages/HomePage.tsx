@@ -22,7 +22,7 @@ export const HomePage: React.FC = () => {
       <TrustStrip />
 
       {/* 3. Horizontal Shop by Category Collection (BioCart Style Unified with Shop Page) */}
-      <div className="bg-white border-b border-stone-200">
+      <div className="bg-[#F2E9DC] border-b border-[#C85A3E]/40">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <ShopByCategory
             placement="home"

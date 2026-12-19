@@ -10,7 +10,7 @@ export const PrivacyPolicyPage: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] py-8 sm:py-16 animate-in fade-in duration-300">
+    <div className="min-h-screen bg-[#E6D7C3] py-8 sm:py-16 animate-in fade-in duration-300">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Back Link */}
         <Link
@@ -22,8 +22,8 @@ export const PrivacyPolicyPage: React.FC = () => {
         </Link>
 
         {/* Page Header */}
-        <div className="border-b border-stone-200 pb-6 space-y-2">
-          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#8B6B3D] font-bold">
+        <div className="border-b border-[#C85A3E]/40 pb-6 space-y-2">
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#0D3B4E] font-bold">
             Data Governance &amp; Privacy Standards
           </span>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">
@@ -44,10 +44,10 @@ export const PrivacyPolicyPage: React.FC = () => {
         </div>
 
         {/* Content Body */}
-        <div className="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <div className="bg-[#F2E9DC] rounded-3xl border border-[#C85A3E]/40 p-6 sm:p-10 shadow-2xs space-y-8 text-xs sm:text-sm text-stone-700 leading-relaxed">
           {/* Section 1 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-stone-100 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
               1. Information We Collect
             </h2>
             <p>
@@ -71,7 +71,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
           {/* Section 2 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-stone-100 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
               2. How We Use Your Information
             </h2>
             <p>We process your data exclusively for legitimate commercial purposes:</p>
@@ -87,7 +87,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
           {/* Section 3 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-stone-100 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
               3. Technology Stack &amp; Data Processors
             </h2>
             <p>
@@ -108,7 +108,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
           {/* Section 4 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-stone-100 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
               4. Cookies &amp; Local Storage
             </h2>
             <p>
@@ -118,7 +118,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
           {/* Section 5 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-stone-100 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
               5. Your Legal Rights &amp; Data Subject Choices
             </h2>
             <p>
@@ -134,16 +134,16 @@ export const PrivacyPolicyPage: React.FC = () => {
 
           {/* Section 6 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-stone-100 pb-2">
+            <h2 className="text-lg font-serif font-bold text-stone-900 border-b border-[#C85A3E]/25 pb-2">
               6. Grievance Redressal &amp; Privacy Contact
             </h2>
             <p>
               For questions regarding this policy, data rights, or grievance matters, please contact our designated coordinator:
             </p>
-            <div className="bg-[#FAF9F5] p-3.5 rounded-xl border border-stone-200 space-y-1 text-xs">
+            <div className="bg-[#E6D7C3] p-3.5 rounded-xl border border-[#C85A3E]/40 space-y-1 text-xs">
               <p className="font-semibold text-stone-900">Sree Sathya Sai Silks — Grievance Officer</p>
               <p>Gandhi Road, Varadaraja Nagar, Tirupati, AP — 517501</p>
-              <p>Email: <a href="mailto:privacy@sreesathyasaisilks.com" className="text-[#8B1E2D] font-semibold underline">privacy@sreesathyasaisilks.com</a> / <a href="mailto:support@sreesathyasaisilks.com" className="text-[#8B1E2D] font-semibold underline">support@sreesathyasaisilks.com</a></p>
+              <p>Email: <a href="mailto:sreesathyasaisilks2@gmail.com" className="text-[#5A6B44] font-semibold underline">sreesathyasaisilks2@gmail.com</a> / <a href="mailto:sreesathyasaisilks2@gmail.com" className="text-[#5A6B44] font-semibold underline">sreesathyasaisilks2@gmail.com</a></p>
               <p>Phone: 077806 68564</p>
             </div>
           </section>

@@ -77,9 +77,9 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
       aria-label="Unified Order Detail View"
       className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
     >
-      <div className="bg-white max-w-3xl w-full max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl border border-stone-200 relative flex flex-col my-auto">
+      <div className="bg-[#F2E9DC] max-w-3xl w-full max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl border border-[#C85A3E]/40 relative flex flex-col my-auto">
         {/* Header */}
-        <div className="p-4 sm:p-6 border-b border-stone-200 bg-[#FAF9F5] flex items-center justify-between sticky top-0 z-10">
+        <div className="p-4 sm:p-6 border-b border-[#C85A3E]/40 bg-[#E6D7C3] flex items-center justify-between sticky top-0 z-10">
           <div>
             <div className="flex items-center gap-2">
               <span className="font-serif font-bold text-lg text-stone-900">{order.id}</span>
@@ -103,15 +103,15 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-stone-400 hover:text-stone-800 hover:bg-stone-200 transition-colors cursor-pointer"
+            className="p-1.5 rounded-full text-stone-400 hover:text-stone-800 hover:bg-[#DCCAB2] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Unified Lifecycle Timeline Strip */}
-        <div className="p-4 sm:p-6 bg-white border-b border-stone-100">
-          <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#8B6B3D] mb-3">
+        <div className="p-4 sm:p-6 bg-[#F2E9DC] border-b border-[#C85A3E]/25">
+          <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#0D3B4E] mb-3">
             Unified Order &amp; Fulfilment Pipeline
           </h4>
           <div className="grid grid-cols-4 gap-2 text-center text-xs">
@@ -120,19 +120,19 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
               <span>Order Placed</span>
             </div>
             <div className={`p-2.5 rounded-xl border text-xs font-semibold ${
-              isPaid ? 'bg-purple-50 border-purple-200 text-[#5f259f]' : 'bg-stone-50 border-stone-200 text-stone-500'
+              isPaid ? 'bg-purple-50 border-purple-200 text-[#0D3B4E]' : 'bg-[#E6D7C3] border-[#C85A3E]/40 text-stone-500'
             }`}>
               <span className="block text-[10px] text-purple-700 font-bold">STEP 2</span>
               <span>Paid Online</span>
             </div>
             <div className={`p-2.5 rounded-xl border text-xs font-semibold ${
-              isShipped || isDelivered ? 'bg-blue-50 border-blue-200 text-[#28328c]' : 'bg-stone-50 border-stone-200 text-stone-500'
+              isShipped || isDelivered ? 'bg-blue-50 border-blue-200 text-[#0D3B4E]' : 'bg-[#E6D7C3] border-[#C85A3E]/40 text-stone-500'
             }`}>
               <span className="block text-[10px] text-blue-700 font-bold">STEP 3</span>
               <span>Shiprocket Dispatched</span>
             </div>
             <div className={`p-2.5 rounded-xl border text-xs font-semibold ${
-              isDelivered ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-stone-50 border-stone-200 text-stone-500'
+              isDelivered ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-[#E6D7C3] border-[#C85A3E]/40 text-stone-500'
             }`}>
               <span className="block text-[10px] text-emerald-700 font-bold">STEP 4</span>
               <span>Delivered</span>
@@ -148,14 +148,14 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
             <div className="p-4 rounded-2xl bg-purple-50/50 border border-purple-200 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-lg bg-[#5f259f] text-white flex items-center justify-center font-bold text-[10px]">
+                  <div className="w-6 h-6 rounded-lg bg-[#0D3B4E] text-white flex items-center justify-center font-bold text-[10px]">
                     पे
                   </div>
                   <h4 className="font-bold text-xs text-purple-950 uppercase tracking-wider">
                     Payment (Razorpay)
                   </h4>
                 </div>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-[#5f259f]">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-100 text-[#0D3B4E]">
                   {phonePe.status}
                 </span>
               </div>
@@ -190,12 +190,12 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
             <div className="p-4 rounded-2xl bg-blue-50/50 border border-blue-200 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Truck className="w-5 h-5 text-[#28328c]" />
+                  <Truck className="w-5 h-5 text-[#0D3B4E]" />
                   <h4 className="font-bold text-xs text-blue-950 uppercase tracking-wider">
                     Shiprocket Courier Fulfilment
                   </h4>
                 </div>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-[#28328c]">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-[#0D3B4E]">
                   {shiprocket.status}
                 </span>
               </div>
@@ -207,7 +207,7 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
                 </div>
                 <div className="flex justify-between">
                   <span className="text-stone-500">AWB Code:</span>
-                  <span className="font-mono text-[#28328c] font-bold text-[11px]">{shiprocket.awbCode}</span>
+                  <span className="font-mono text-[#0D3B4E] font-bold text-[11px]">{shiprocket.awbCode}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-stone-500">Estimated Delivery:</span>
@@ -226,9 +226,9 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
           </div>
 
           {/* Consignee & Delivery Address */}
-          <div className="p-4 rounded-2xl bg-[#FAF9F5] border border-stone-200 space-y-2">
+          <div className="p-4 rounded-2xl bg-[#E6D7C3] border border-[#C85A3E]/40 space-y-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-[#8B6B3D]" />
+              <MapPin className="w-4 h-4 text-[#0D3B4E]" />
               <span>Consignee Shipping Details</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-stone-700">
@@ -256,14 +256,14 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
             <h4 className="text-xs font-bold uppercase tracking-wider text-stone-800">
               Creations in Order ({order.items.length})
             </h4>
-            <div className="divide-y divide-stone-100 border border-stone-200 rounded-2xl overflow-hidden">
+            <div className="divide-y divide-[#C85A3E]/25 border border-[#C85A3E]/40 rounded-2xl overflow-hidden">
               {order.items.map((item, idx) => (
-                <div key={idx} className="p-3.5 bg-white flex items-center justify-between gap-3">
+                <div key={idx} className="p-3.5 bg-[#F2E9DC] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <img
                       src={item.product.image || item.product.additionalImages?.[0] || 'https://images.unsplash.com/photo-1610030469983-98e550d6193c'}
                       alt={item.product.title}
-                      className="w-12 h-14 object-cover rounded-lg border border-stone-200 shrink-0"
+                      className="w-12 h-14 object-cover rounded-lg border border-[#C85A3E]/40 shrink-0"
                     />
                     <div>
                       <h5 className="font-serif font-bold text-xs text-stone-900">{item.product.title}</h5>
@@ -284,7 +284,7 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
           </div>
 
           {/* Price Breakdown */}
-          <div className="bg-[#FAF9F5] p-4 rounded-2xl border border-stone-200 text-xs space-y-1.5">
+          <div className="bg-[#E6D7C3] p-4 rounded-2xl border border-[#C85A3E]/40 text-xs space-y-1.5">
             <div className="flex justify-between text-stone-600">
               <span>Subtotal</span>
               <span className="font-medium">₹{order.subtotal.toLocaleString('en-IN')}</span>
@@ -299,7 +299,7 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
               <span>Shipping Fee ({order.shippingMethod})</span>
               <span>{order.shippingCost === 0 ? 'FREE' : `₹${order.shippingCost}`}</span>
             </div>
-            <div className="flex justify-between text-sm font-bold text-stone-950 border-t border-stone-200 pt-2">
+            <div className="flex justify-between text-sm font-bold text-stone-950 border-t border-[#C85A3E]/40 pt-2">
               <span>Total Paid / Payable</span>
               <span>₹{order.total.toLocaleString('en-IN')}</span>
             </div>
@@ -307,14 +307,14 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
         </div>
 
         {/* Footer */}
-        <div className="p-4 sm:p-6 border-t border-stone-200 bg-[#FAF9F5] flex items-center justify-between">
+        <div className="p-4 sm:p-6 border-t border-[#C85A3E]/40 bg-[#E6D7C3] flex items-center justify-between">
           <span className="text-xs text-stone-500 font-mono">
             Sree Sathya Sai Silks Admin Engine
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold uppercase tracking-wider rounded-full cursor-pointer"
+            className="px-6 py-2.5 bg-[#5A6B44] hover:bg-[#48573A] text-white text-xs font-bold uppercase tracking-wider rounded-full cursor-pointer"
           >
             Close View
           </button>

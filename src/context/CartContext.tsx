@@ -40,7 +40,7 @@ export const INITIAL_SETTINGS: StoreSettings = {
   brandName: 'Sree Sathya Sai Silks',
   phone: '077806 68564',
   whatsapp: '917780668564',
-  email: 'support@sreesathyasaisilks.com',
+  email: 'sreesathyasaisilks2@gmail.com',
   address: 'Gandhi Road, Varadaraja Nagar',
   landmark: 'Gandhi Road',
   city: 'Tirupati',
@@ -1302,7 +1302,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       'Inventory',
       `Patron ${cleanEmail} joined restock waitlist for "${reqData.productTitle}" (SKU: ${reqData.productSku})`
     );
-    showToast("✨ You're on the priority notification list! We'll notify you when back in stock.", 'success');
+    showToast(" You're on the priority notification list! We'll notify you when back in stock.", 'success');
     return true;
   };
 

@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { ProductCard } from './ProductCard';
-import { SlidersHorizontal, ArrowRight, Sparkles, RotateCcw } from 'lucide-react';
+import { SlidersHorizontal, ArrowRight, RotateCcw } from 'lucide-react';
 
 export const ProductSection: React.FC = () => {
   const navigate = useNavigate();
@@ -69,13 +69,12 @@ export const ProductSection: React.FC = () => {
   }, [products]);
 
   return (
-    <div id="catalog-section" className="space-y-12 sm:space-y-16 py-10 sm:py-16 bg-[#FAF9F5]">
+    <div id="catalog-section" className="space-y-12 sm:space-y-16 py-10 sm:py-16 bg-[#E6D7C3]">
       {/* 1. SECTION HEADER */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-stone-200/90 gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 pb-4 border-b border-[#C85A3E]/40 gap-4">
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-wider font-bold text-[#8B6B3D]">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-wider font-bold text-[#0D3B4E]">
               <span>Tirupati Boutique Vault</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1">
@@ -92,7 +91,7 @@ export const ProductSection: React.FC = () => {
                 setActiveCategoryFilter('all');
                 navigate('/shop');
               }}
-              className="text-xs font-semibold uppercase tracking-wider text-stone-800 hover:text-[#8B6B3D] flex items-center gap-1.5 transition-colors cursor-pointer py-1"
+              className="text-xs font-semibold uppercase tracking-wider text-stone-800 hover:text-[#0D3B4E] flex items-center gap-1.5 transition-colors cursor-pointer py-1"
             >
               <span>Explore All Products</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -115,8 +114,8 @@ export const ProductSection: React.FC = () => {
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`px-3.5 sm:px-5 py-2 text-xs font-semibold rounded-full whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 ${
                 activeTab === tab.id
-                  ? 'bg-stone-900 text-white shadow-xs'
-                  : 'bg-white text-stone-700 hover:bg-stone-200/60 border border-stone-200/90'
+                  ? 'bg-[#5A6B44] text-white shadow-xs'
+                  : 'bg-[#F2E9DC] text-stone-700 hover:bg-[#DCCAB2] border border-[#C85A3E]/40'
               }`}
             >
               {tab.label}
@@ -125,7 +124,7 @@ export const ProductSection: React.FC = () => {
         </div>
 
         {/* Filters and Sort Row */}
-        <div className="bg-white rounded-2xl border border-stone-200/90 p-3 sm:p-4 mb-6 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-3 sm:p-4 mb-6 shadow-2xs flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="text-stone-500 uppercase tracking-wider font-semibold flex items-center gap-1.5">
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -136,7 +135,7 @@ export const ProductSection: React.FC = () => {
             <select
               value={selectedFabric}
               onChange={(e) => setSelectedFabric(e.target.value)}
-              className="bg-[#FAF9F5] border border-stone-300 py-1.5 px-3 rounded-full text-stone-800 font-medium focus:outline-hidden focus:border-stone-600 cursor-pointer"
+              className="bg-[#E6D7C3] border border-[#C85A3E]/60 py-1.5 px-3 rounded-full text-stone-800 font-medium focus:outline-hidden focus:border-stone-600 cursor-pointer"
             >
               <option value="all">All Fabrics</option>
               <option value="silk">Pure Silk / Mulberry</option>
@@ -147,7 +146,7 @@ export const ProductSection: React.FC = () => {
             </select>
 
             {/* Stock Filter Toggle */}
-            <label className="flex items-center gap-1.5 text-stone-700 cursor-pointer select-none bg-[#FAF9F5] border border-stone-300 py-1.5 px-3 rounded-full hover:border-stone-400">
+            <label className="flex items-center gap-1.5 text-stone-700 cursor-pointer select-none bg-[#E6D7C3] border border-[#C85A3E]/60 py-1.5 px-3 rounded-full hover:border-[#C85A3E]">
               <input
                 type="checkbox"
                 checked={inStockOnly}
@@ -164,7 +163,7 @@ export const ProductSection: React.FC = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[#FAF9F5] border border-stone-300 py-1.5 px-3 sm:px-4 rounded-full text-stone-800 font-medium focus:outline-hidden focus:border-stone-600 cursor-pointer"
+              className="bg-[#E6D7C3] border border-[#C85A3E]/60 py-1.5 px-3 sm:px-4 rounded-full text-stone-800 font-medium focus:outline-hidden focus:border-stone-600 cursor-pointer"
             >
               <option value="featured">Featured Curations</option>
               <option value="price-asc">Price: Low to High</option>
@@ -176,7 +175,7 @@ export const ProductSection: React.FC = () => {
 
         {/* 4-Column (Desktop) / 3-Column (Tablet) / 2-Column (Mobile) Product Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="text-center py-16 bg-white rounded-3xl border border-stone-200 p-8 space-y-3">
+          <div className="text-center py-16 bg-[#F2E9DC] rounded-3xl border border-[#C85A3E]/40 p-8 space-y-3">
             <h3 className="text-lg font-serif text-stone-800 font-semibold">No creations matched your filters</h3>
             <p className="text-xs text-stone-500">Try switching your category or fabric filter.</p>
             <button
@@ -186,7 +185,7 @@ export const ProductSection: React.FC = () => {
                 setSelectedFabric('all');
                 setInStockOnly(false);
               }}
-              className="px-6 py-2.5 text-xs font-semibold bg-stone-900 text-white uppercase tracking-wider rounded-full hover:bg-stone-800 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              className="px-6 py-2.5 text-xs font-semibold bg-[#5A6B44] text-white uppercase tracking-wider rounded-full hover:bg-[#48573A] transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -203,10 +202,9 @@ export const ProductSection: React.FC = () => {
 
       {/* 3. NEW ARRIVALS & TRENDING WEAVES (Responsive Grid) */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-stone-200/90 gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-3 border-b border-[#C85A3E]/40 gap-2">
           <div>
-            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-wider font-bold text-[#8B6B3D]">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-xs uppercase tracking-wider font-bold text-[#0D3B4E]">
               <span>Fresh Off The Looms</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1">
@@ -219,7 +217,7 @@ export const ProductSection: React.FC = () => {
               setActiveCategoryFilter('all');
               navigate('/shop');
             }}
-            className="text-xs font-semibold uppercase tracking-wider text-stone-800 hover:text-[#8B6B3D] flex items-center gap-1.5 transition-colors self-start sm:self-auto cursor-pointer py-1"
+            className="text-xs font-semibold uppercase tracking-wider text-stone-800 hover:text-[#0D3B4E] flex items-center gap-1.5 transition-colors self-start sm:self-auto cursor-pointer py-1"
           >
             <span>Explore All New Arrivals</span>
             <ArrowRight className="w-3.5 h-3.5" />

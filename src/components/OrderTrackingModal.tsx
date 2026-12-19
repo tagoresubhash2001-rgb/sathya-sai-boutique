@@ -46,11 +46,11 @@ export const OrderTrackingModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-fade-in">
-      <div className="bg-white max-w-2xl w-full rounded-none shadow-2xl border border-stone-200 overflow-hidden relative space-y-6 p-6 sm:p-8">
+      <div className="bg-[#F2E9DC] max-w-2xl w-full rounded-none shadow-2xl border border-[#C85A3E]/40 overflow-hidden relative space-y-6 p-6 sm:p-8">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-stone-200 pb-4">
+        <div className="flex items-center justify-between border-b border-[#C85A3E]/40 pb-4">
           <div className="flex items-center gap-2.5">
-            <Truck className="w-5 h-5 text-[#8B6B3D]" />
+            <Truck className="w-5 h-5 text-[#0D3B4E]" />
             <h3 className="text-xl font-serif font-semibold text-stone-900">
               Live Order & Shipment Tracking
             </h3>
@@ -70,11 +70,11 @@ export const OrderTrackingModal: React.FC = () => {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Enter Order ID (e.g. SSS-2026-89421) or 10-digit Phone"
-            className="flex-1 px-4 py-2.5 border border-stone-300 rounded text-xs focus:outline-none focus:border-stone-900"
+            className="flex-1 px-4 py-2.5 border border-[#C85A3E]/60 rounded text-xs focus:outline-none focus:border-[#5A6B44]"
           />
           <button
             type="submit"
-            className="px-6 py-2.5 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold uppercase tracking-wider transition-colors shrink-0"
+            className="px-6 py-2.5 bg-[#5A6B44] hover:bg-[#48573A] text-white text-xs font-semibold uppercase tracking-wider transition-colors shrink-0"
           >
             Track Order
           </button>
@@ -91,7 +91,7 @@ export const OrderTrackingModal: React.FC = () => {
         {searchedOrder && (
           <div className="space-y-6 pt-2">
             {/* Status bar */}
-            <div className="bg-[#FAF7F2] p-4 border border-stone-200 flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div className="bg-[#E6D7C3] p-4 border border-[#C85A3E]/40 flex flex-wrap items-center justify-between gap-4 text-xs">
               <div>
                 <span className="text-stone-500">Order ID:</span>
                 <span className="font-mono font-bold text-stone-900 ml-1.5">{searchedOrder.id}</span>
@@ -114,7 +114,7 @@ export const OrderTrackingModal: React.FC = () => {
             <div className="relative pt-4 pb-2">
               <div className="grid grid-cols-4 text-center text-xs relative">
                 {/* Connecting line */}
-                <div className="absolute top-4 left-[12%] right-[12%] h-0.5 bg-stone-200 -z-0" />
+                <div className="absolute top-4 left-[12%] right-[12%] h-0.5 bg-[#DCCAB2] -z-0" />
 
                 {[
                   { id: 'confirmed', label: 'Order Placed', time: searchedOrder.date },
@@ -128,11 +128,11 @@ export const OrderTrackingModal: React.FC = () => {
                       <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                           state === 'completed'
-                            ? 'bg-[#1C1917] text-[#D4AF37]'
-                            : 'bg-white border-2 border-stone-300 text-stone-400'
+                            ? 'bg-[#0D3B4E] text-[#C85A3E]'
+                            : 'bg-[#F2E9DC] border-2 border-[#C85A3E]/60 text-stone-400'
                         }`}
                       >
-                        {state === 'completed' ? <CheckCircle2 className="w-5 h-5 text-[#D4AF37]" /> : <Clock className="w-4 h-4" />}
+                        {state === 'completed' ? <CheckCircle2 className="w-5 h-5 text-[#C85A3E]" /> : <Clock className="w-4 h-4" />}
                       </div>
                       <span className="font-semibold text-stone-900 text-[11px]">{step.label}</span>
                       <span className="text-[10px] text-stone-500">{step.time}</span>
@@ -143,15 +143,15 @@ export const OrderTrackingModal: React.FC = () => {
             </div>
 
             {/* Items summary */}
-            <div className="border-t border-stone-200 pt-4 space-y-3">
+            <div className="border-t border-[#C85A3E]/40 pt-4 space-y-3">
               <h4 className="text-xs uppercase tracking-wider text-stone-500 font-semibold">
                 Shipment Ensembles
               </h4>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {searchedOrder.items.map((item: any, idx: number) => (
-                  <div key={idx} className="flex items-center justify-between text-xs p-2 bg-stone-50 border border-stone-100">
+                  <div key={idx} className="flex items-center justify-between text-xs p-2 bg-[#E6D7C3] border border-[#C85A3E]/25">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-12 overflow-hidden border border-stone-200 shrink-0">
+                      <div className="w-10 h-12 overflow-hidden border border-[#C85A3E]/40 shrink-0">
                         <BoutiqueImage
                           src={item.product.image}
                           alt=""
@@ -177,7 +177,7 @@ export const OrderTrackingModal: React.FC = () => {
             </div>
 
             {/* Delivery address snippet */}
-            <div className="border-t border-stone-200 pt-4 text-xs text-stone-600 flex justify-between">
+            <div className="border-t border-[#C85A3E]/40 pt-4 text-xs text-stone-600 flex justify-between">
               <div>
                 <span className="font-semibold text-stone-800">Delivering to:</span>
                 <p>

@@ -205,17 +205,17 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Header with Live Status & Credentials Guard */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-5 sm:p-6 shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#C85A3E]/40">
           <div>
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#5f259f] text-white flex items-center justify-center font-bold text-xs shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-[#0D3B4E] text-white flex items-center justify-center font-bold text-xs shadow-xs">
                 ₹
               </div>
               <div>
                 <h2 className="text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
                   <span>Online Payments (Razorpay)</span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-[#5f259f] border border-purple-200">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-[#0D3B4E] border border-purple-200">
                     Live
                   </span>
                 </h2>
@@ -227,8 +227,8 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-[#5f259f] text-xs font-semibold flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#5f259f]" />
+            <div className="px-3 py-1.5 rounded-xl bg-purple-50 border border-purple-200 text-[#0D3B4E] text-xs font-semibold flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#0D3B4E]" />
               <a href="https://dashboard.razorpay.com" target="_blank" rel="noreferrer" className="text-[11px] underline">Open Razorpay Dashboard</a>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-1.5">
@@ -241,7 +241,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
         {/* 6 Key Performance Metric Tiles */}
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 pt-4">
           {/* Total Transactions */}
-          <div className="bg-[#FAF9F5] p-3.5 rounded-xl border border-stone-200">
+          <div className="bg-[#E6D7C3] p-3.5 rounded-xl border border-[#C85A3E]/40">
             <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
               Total Attempts
             </span>
@@ -265,7 +265,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
           </div>
 
           {/* Success Rate */}
-          <div className="bg-[#FAF9F5] p-3.5 rounded-xl border border-stone-200">
+          <div className="bg-[#E6D7C3] p-3.5 rounded-xl border border-[#C85A3E]/40">
             <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
               Success Rate
             </span>
@@ -301,13 +301,13 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
 
           {/* Refunds Disbursed */}
           <div className="bg-purple-50/70 p-3.5 rounded-xl border border-purple-200">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#5f259f] block">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0D3B4E] block">
               Disbursed Refunds
             </span>
-            <p className="text-xl font-calibri font-bold text-[#5f259f] mt-1">
+            <p className="text-xl font-calibri font-bold text-[#0D3B4E] mt-1">
               ₹{metrics.totalRefundedVolume.toLocaleString('en-IN')}
             </p>
-            <span className="text-[10px] text-[#5f259f] font-medium">
+            <span className="text-[10px] text-[#0D3B4E] font-medium">
               <span className="font-calibri font-bold">{metrics.refundedCount}</span> transactions returned
             </span>
           </div>
@@ -315,7 +315,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -323,7 +323,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
             placeholder="Search by Order ID, Payment ID, Customer Name, or Phone..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-[#FAF9F5] border border-stone-300 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#5f259f]"
+            className="w-full pl-10 pr-4 py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#0D3B4E]"
           />
         </div>
 
@@ -344,8 +344,8 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
               onClick={() => setStatusFilter(tab.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === tab.id
-                  ? 'bg-stone-900 text-white shadow-2xs'
-                  : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                  ? 'bg-[#5A6B44] text-white shadow-2xs'
+                  : 'bg-[#E6D7C3] hover:bg-[#DCCAB2] text-stone-700'
               }`}
             >
               {tab.label}
@@ -355,8 +355,8 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
       </div>
 
       {/* Transactions Table */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 shadow-2xs overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 shadow-2xs overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#C85A3E]/40 flex items-center justify-between">
           <h3 className="text-sm font-serif font-bold text-stone-900">
             Razorpay Payment Ledger ({filteredList.length} Transactions)
           </h3>
@@ -368,7 +368,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 bg-[#FAF9F5] text-stone-600 uppercase tracking-wider text-[10px]">
+              <tr className="border-b border-[#C85A3E]/40 bg-[#E6D7C3] text-stone-600 uppercase tracking-wider text-[10px]">
                 <th className="py-3 px-4">Order &amp; Txn ID</th>
                 <th className="py-3 px-4">Customer Details</th>
                 <th className="py-3 px-4">Instrument / UTR</th>
@@ -378,7 +378,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#C85A3E]/25">
               {filteredList.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-stone-500 text-xs">
@@ -392,7 +392,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                   const isRefunded = phonePe.status === 'REFUNDED' || phonePe.status === 'REFUND_PENDING';
 
                   return (
-                    <tr key={order.id} className="hover:bg-stone-50/80 transition-colors">
+                    <tr key={order.id} className="hover:bg-[#E6D7C3] transition-colors">
                       {/* Order & Txn */}
                       <td className="py-3.5 px-4">
                         <div className="font-bold text-stone-900 flex items-center gap-1.5">
@@ -427,7 +427,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
 
                       {/* Instrument / UTR */}
                       <td className="py-3.5 px-4">
-                        <span className="px-2 py-0.5 rounded bg-stone-100 text-stone-800 font-semibold text-[10px] inline-block mb-1">
+                        <span className="px-2 py-0.5 rounded bg-[#E6D7C3] text-stone-800 font-semibold text-[10px] inline-block mb-1">
                           {phonePe.paymentInstrument.type}
                         </span>
                         {phonePe.paymentInstrument.utr && (
@@ -490,7 +490,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                           type="button"
                           onClick={() => handleRecheckStatus(order, phonePe)}
                           disabled={isVerifying === order.id}
-                          className="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
+                          className="px-2.5 py-1 bg-[#E6D7C3] hover:bg-[#DCCAB2] text-stone-800 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
                           title="Re-check this payment with Razorpay"
                         >
                           <RotateCcw className={`w-3 h-3 ${isVerifying === order.id ? 'animate-spin' : ''}`} />
@@ -502,7 +502,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenRefund(order, phonePe)}
-                            className="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-[#5f259f] border border-purple-200 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer"
+                            className="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-[#0D3B4E] border border-purple-200 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer"
                             title="Record a refund issued in the Razorpay Dashboard"
                           >
                             Refund
@@ -525,10 +525,10 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
           aria-modal="true"
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in"
         >
-          <div className="bg-white max-w-md w-full rounded-2xl p-6 shadow-2xl border border-stone-200 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+          <div className="bg-[#F2E9DC] max-w-md w-full rounded-2xl p-6 shadow-2xl border border-[#C85A3E]/40 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#C85A3E]/40">
               <div className="flex items-center gap-2">
-                <RotateCcw className="w-5 h-5 text-[#5f259f]" />
+                <RotateCcw className="w-5 h-5 text-[#0D3B4E]" />
                 <h3 className="font-serif font-bold text-base text-stone-900">
                   Record Refund
                 </h3>
@@ -564,7 +564,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                   value={refundAmount}
                   max={refundModalOrder.total}
                   onChange={(e) => setRefundAmount(Math.min(refundModalOrder.total, Math.max(1, parseInt(e.target.value) || 0)))}
-                  className="w-full bg-[#FAF9F5] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold"
+                  className="w-full bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-3 py-2 text-stone-900 font-bold"
                 />
               </div>
 
@@ -575,7 +575,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                 <select
                   value={refundReason}
                   onChange={(e) => setRefundReason(e.target.value)}
-                  className="w-full bg-[#FAF9F5] border border-stone-300 rounded-xl px-3 py-2 text-stone-900"
+                  className="w-full bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-3 py-2 text-stone-900"
                 >
                   <option value="Customer Request - Size/Fit Adjustment">Customer Request - Size/Fit Adjustment</option>
                   <option value="Fabric Customization Changed">Fabric Customization Changed</option>
@@ -585,11 +585,11 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-stone-200">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#C85A3E]/40">
               <button
                 type="button"
                 onClick={() => setRefundModalOrder(null)}
-                className="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-[#E6D7C3] hover:bg-[#DCCAB2] text-stone-700 text-xs font-semibold rounded-xl cursor-pointer"
               >
                 Cancel
               </button>
@@ -597,7 +597,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                 type="button"
                 onClick={handleExecuteRefund}
                 disabled={isProcessingRefund}
-                className="px-5 py-2 bg-[#5f259f] hover:bg-[#4d1d82] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-[#0D3B4E] hover:bg-[#0D3B4E] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {`Mark Refunded ₹${refundAmount.toLocaleString('en-IN')}`}
               </button>

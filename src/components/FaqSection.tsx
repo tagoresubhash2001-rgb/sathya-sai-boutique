@@ -32,10 +32,10 @@ export const FaqSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 bg-white border-b border-stone-200">
+    <section className="py-16 bg-[#F2E9DC] border-b border-[#C85A3E]/40">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#8B6B3D]">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#0D3B4E]">
             Help & Advisory
           </span>
           <h2 className="text-3xl font-serif text-stone-900 mt-2">
@@ -52,11 +52,11 @@ export const FaqSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="border border-stone-200/90 rounded-xl bg-[#FAF9F5] overflow-hidden transition-all shadow-2xs"
+                className="border border-[#C85A3E]/40 rounded-xl bg-[#E6D7C3] overflow-hidden transition-all shadow-2xs"
               >
                 <button
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full py-4 px-5 text-left flex items-center justify-between gap-4 font-serif text-base text-stone-900 hover:text-[#8B6B3D] transition-colors"
+                  className="w-full py-4 px-5 text-left flex items-center justify-between gap-4 font-serif text-base text-stone-900 hover:text-[#0D3B4E] transition-colors"
                 >
                   <span className="font-semibold">{faq.q}</span>
                   <ChevronDown
@@ -67,7 +67,7 @@ export const FaqSection: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-4 text-xs sm:text-sm text-stone-600 leading-relaxed font-light border-t border-stone-200/50 pt-3">
+                  <div className="px-5 pb-4 text-xs sm:text-sm text-stone-600 leading-relaxed font-light border-t border-[#C85A3E]/40 pt-3">
                     {faq.a}
                   </div>
                 )}

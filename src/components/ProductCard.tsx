@@ -49,10 +49,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
       onKeyDown={(e) => {
         if (e.key === 'Enter') handleCardClick();
       }}
-      className="group bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-stone-900/20"
+      className="group bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-2xl sm:rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#5A6B44]/20"
     >
       {/* 1. Standardized 3:4 Aspect Ratio Image with Disciplined BioCart Framing */}
-      <div className="relative m-1.5 sm:m-2.5 rounded-xl sm:rounded-2xl overflow-hidden aspect-[3/4] bg-stone-100 shadow-2xs">
+      <div className="relative m-1.5 sm:m-2.5 rounded-xl sm:rounded-2xl overflow-hidden aspect-[3/4] bg-[#E6D7C3] shadow-2xs">
         <BoutiqueImage
           src={product.image}
           alt={product.title}
@@ -67,11 +67,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
 
         {/* Badges: Out of Stock or Discount */}
         {isOutOfStock ? (
-          <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-stone-900/90 text-white text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs backdrop-blur-xs">
+          <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-[#5A6B44]/90 text-white text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs backdrop-blur-xs">
             Sold Out
           </span>
         ) : product.discountPercent && product.discountPercent > 0 ? (
-          <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-[#8B1E2D] text-white text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
+          <span className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 bg-[#5A6B44] text-white text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-xs">
             {product.discountPercent}% OFF
           </span>
         ) : null}
@@ -83,11 +83,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
           aria-label={isSaved ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
           className={`absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all shadow-xs cursor-pointer ${
             isSaved
-              ? 'bg-rose-50 text-[#8B1E2D] scale-105'
-              : 'bg-white/90 text-stone-600 hover:bg-white hover:text-stone-900 active:scale-90'
+              ? 'bg-rose-50 text-[#5A6B44] scale-105'
+              : 'bg-white/90 text-stone-600 hover:bg-[#F2E9DC] hover:text-stone-900 active:scale-90'
           }`}
         >
-          <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSaved ? 'fill-current text-[#8B1E2D]' : ''}`} />
+          <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSaved ? 'fill-current text-[#5A6B44]' : ''}`} />
         </button>
 
         {/* Quick View Hover Strip (visible on hover or tablet/desktop) */}
@@ -95,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
           <button
             type="button"
             onClick={handleQuickView}
-            className="w-full py-1.5 sm:py-2 bg-white/95 text-stone-900 hover:bg-white text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider rounded-full shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+            className="w-full py-1.5 sm:py-2 bg-white/95 text-stone-900 hover:bg-[#F2E9DC] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider rounded-full shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>Quick View</span>
@@ -109,12 +109,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
           {/* Category & Fabric */}
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-stone-500 uppercase tracking-wider gap-1">
             <span className="truncate">{product.subCategory || product.categoryLabel}</span>
-            <span className="text-[#8B6B3D] font-medium shrink-0 hidden xs:inline">{product.fabric.split(' ')[0]}</span>
+            <span className="text-[#0D3B4E] font-medium shrink-0 hidden xs:inline">{product.fabric.split(' ')[0]}</span>
           </div>
 
           {/* Product Title (2-line clamp with uniform height) */}
           <h3
-            className="text-xs sm:text-sm font-serif font-bold text-stone-900 group-hover:text-[#8B6B3D] transition-colors line-clamp-2 leading-snug min-h-[2rem] sm:min-h-[2.5rem]"
+            className="text-xs sm:text-sm font-serif font-bold text-stone-900 group-hover:text-[#0D3B4E] transition-colors line-clamp-2 leading-snug min-h-[2rem] sm:min-h-[2.5rem]"
             title={product.title}
           >
             {product.title}
@@ -122,12 +122,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
 
           {/* Star Rating */}
           <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-stone-500 pt-0.5">
-            <div className="flex items-center text-[#C49746]">
+            <div className="flex items-center text-[#C85A3E]">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
                   className={`w-2.5 h-2.5 sm:w-3 sm:h-3 ${
-                    i < Math.floor(product.rating) ? 'fill-current text-[#C49746]' : 'text-stone-300'
+                    i < Math.floor(product.rating) ? 'fill-current text-[#C85A3E]' : 'text-stone-300'
                   }`}
                 />
               ))}
@@ -138,7 +138,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
         </div>
 
         {/* 3. Price & Add to Cart Row */}
-        <div className="pt-2 border-t border-stone-100 flex items-center justify-between gap-1.5">
+        <div className="pt-2 border-t border-[#C85A3E]/25 flex items-center justify-between gap-1.5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-1.5">
               <span className="text-xs sm:text-base font-bold text-stone-900 font-numeric">
@@ -159,8 +159,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect, pri
             disabled={isOutOfStock}
             className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider rounded-full transition-all flex items-center gap-1 shrink-0 shadow-xs cursor-pointer ${
               isOutOfStock
-                ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
-                : 'bg-stone-900 hover:bg-[#8B1E2D] active:scale-95 text-white'
+                ? 'bg-[#DCCAB2] text-stone-500 cursor-not-allowed'
+                : 'bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-95 text-white'
             }`}
             title={isOutOfStock ? 'Currently out of stock' : 'Add to bag'}
           >

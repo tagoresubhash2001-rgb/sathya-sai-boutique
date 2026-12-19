@@ -88,14 +88,14 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-stone-950/70 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-stone-200 animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#48573A]/70 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-[#F2E9DC] rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-[#C85A3E]/40 animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="p-6 bg-gradient-to-b from-[#FAF7F2] to-white border-b border-stone-200 text-center relative">
+        <div className="p-6 bg-gradient-to-b from-[#E6D7C3] to-white border-b border-[#C85A3E]/40 text-center relative">
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-5 left-5 p-2 rounded-full hover:bg-stone-200/60 text-stone-600 transition-colors"
+            className="absolute top-5 left-5 p-2 rounded-full hover:bg-[#DCCAB2] text-stone-600 transition-colors"
             title="Return to Store"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -127,7 +127,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
               type="button"
               onClick={handleGoogleSignIn}
               disabled={loadingGoogle || loadingEmail}
-              className="w-full py-3 px-4 bg-white hover:bg-stone-50 active:scale-[0.99] border border-stone-300 rounded-xl text-xs font-semibold text-stone-800 transition-all flex items-center justify-center gap-3 shadow-xs cursor-pointer disabled:opacity-50"
+              className="w-full py-3 px-4 bg-[#F2E9DC] hover:bg-[#E6D7C3] active:scale-[0.99] border border-[#C85A3E]/60 rounded-xl text-xs font-semibold text-stone-800 transition-all flex items-center justify-center gap-3 shadow-xs cursor-pointer disabled:opacity-50"
             >
               {loadingGoogle ? (
                 <Loader2 className="w-4 h-4 animate-spin text-stone-600" />
@@ -159,9 +159,9 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex-1 h-px bg-stone-200" />
+            <div className="flex-1 h-px bg-[#DCCAB2]" />
             <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider">or sign in with password</span>
-            <div className="flex-1 h-px bg-stone-200" />
+            <div className="flex-1 h-px bg-[#DCCAB2]" />
           </div>
 
           {/* Option 2: Email and Password */}
@@ -178,7 +178,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={AUTHORIZED_ADMIN_EMAIL}
                   required
-                  className="w-full pl-9 pr-3 py-2.5 bg-[#FAF9F5] border border-stone-300 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-stone-900"
+                  className="w-full pl-9 pr-3 py-2.5 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#5A6B44]"
                 />
               </div>
             </div>
@@ -195,7 +195,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   required
-                  className="w-full pl-9 pr-3 py-2.5 bg-[#FAF9F5] border border-stone-300 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-stone-900"
+                  className="w-full pl-9 pr-3 py-2.5 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#5A6B44]"
                 />
               </div>
             </div>
@@ -203,7 +203,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
             <button
               type="submit"
               disabled={loadingEmail || loadingGoogle}
-              className="w-full py-3 bg-stone-900 hover:bg-[#8B1E2D] active:scale-[0.99] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+              className="w-full py-3 bg-[#5A6B44] hover:bg-[#5A6B44] active:scale-[0.99] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
             >
               {loadingEmail ? (
                 <>
@@ -217,7 +217,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({ isOpen, onClos
           </form>
         </div>
 
-        <div className="p-4 bg-stone-50 border-t border-stone-200 text-center">
+        <div className="p-4 bg-[#E6D7C3] border-t border-[#C85A3E]/40 text-center">
           <p className="text-[11px] text-stone-500">
             Protected area. Unauthorised attempts are logged.
           </p>

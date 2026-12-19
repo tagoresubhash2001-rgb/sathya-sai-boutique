@@ -328,17 +328,17 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Header */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-200">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-5 sm:p-6 shadow-2xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#C85A3E]/40">
           <div>
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#28328c] text-white flex items-center justify-center font-bold text-xs shadow-xs">
+              <div className="w-8 h-8 rounded-xl bg-[#0D3B4E] text-white flex items-center justify-center font-bold text-xs shadow-xs">
                 <Truck className="w-4 h-4" />
               </div>
               <div>
                 <h2 className="text-lg font-serif font-bold text-stone-900 flex items-center gap-2">
                   <span>Shiprocket Unified Shipping Control Centre</span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-[#28328c] border border-blue-200">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-[#0D3B4E] border border-blue-200">
                     Live Courier Network
                   </span>
                 </h2>
@@ -350,8 +350,8 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#28328c] text-xs font-semibold flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#28328c]" />
+            <div className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[#0D3B4E] text-xs font-semibold flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#0D3B4E]" />
               <span className="text-[11px]">Origin: <strong className="font-mono text-stone-900">Tirupati (517501)</strong></span>
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-1.5">
@@ -363,7 +363,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
 
         {/* 6 Performance Tiles */}
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 pt-4">
-          <div className="bg-[#FAF9F5] p-3.5 rounded-xl border border-stone-200">
+          <div className="bg-[#E6D7C3] p-3.5 rounded-xl border border-[#C85A3E]/40">
             <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">
               Total Shipments
             </span>
@@ -426,10 +426,10 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
       </div>
 
       {/* PIN Code Serviceability & Rate Check Widget */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-2xs space-y-4">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-5 shadow-2xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Navigation className="w-4 h-4 text-[#28328c]" />
+            <Navigation className="w-4 h-4 text-[#0D3B4E]" />
             <h3 className="font-serif font-bold text-stone-900 text-sm">
               PIN Code Courier Serviceability &amp; Air Freight Rate Calculator
             </h3>
@@ -448,7 +448,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
               maxLength={6}
               onChange={(e) => setCalcPincode(e.target.value.replace(/\D/g, ''))}
               placeholder="e.g. 500034"
-              className="w-full bg-[#FAF9F5] border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-stone-900"
+              className="w-full bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-3 py-2 text-xs font-mono font-bold text-stone-900"
             />
           </div>
 
@@ -461,14 +461,14 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
               step="0.05"
               value={calcWeight}
               onChange={(e) => setCalcWeight(parseFloat(e.target.value) || 0.5)}
-              className="w-full bg-[#FAF9F5] border border-stone-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-stone-900"
+              className="w-full bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl px-3 py-2 text-xs font-mono font-bold text-stone-900"
             />
           </div>
 
           <button
             type="submit"
             disabled={isCalculating}
-            className="w-full sm:w-auto px-5 py-2.5 bg-[#28328c] hover:bg-[#1f266e] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#0D3B4E] hover:bg-[#1f266e] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs cursor-pointer flex items-center justify-center gap-1.5"
           >
             <Search className="w-3.5 h-3.5" />
             <span>{isCalculating ? 'Checking...' : 'Check Serviceability'}</span>
@@ -476,20 +476,20 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
         </form>
 
         {calcResult && (
-          <div className="pt-3 border-t border-stone-100 animate-in fade-in">
+          <div className="pt-3 border-t border-[#C85A3E]/25 animate-in fade-in">
             <p className="text-xs font-bold text-stone-800 mb-2 flex items-center gap-1.5">
               <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
               <span>Available Courier Partners from Tirupati to PIN {calcPincode}:</span>
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               {calcResult.couriers.map((c, idx) => (
-                <div key={idx} className="p-3 bg-[#FAF9F5] rounded-xl border border-stone-200 space-y-1">
+                <div key={idx} className="p-3 bg-[#E6D7C3] rounded-xl border border-[#C85A3E]/40 space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-stone-900">{c.name.split(' ')[0]}</span>
                     <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-bold">★ {c.rating}</span>
                   </div>
                   <p className="text-[11px] text-stone-500">{c.name}</p>
-                  <div className="flex items-center justify-between pt-1 border-t border-stone-200">
+                  <div className="flex items-center justify-between pt-1 border-t border-[#C85A3E]/40">
                     <span className="text-[10px] text-stone-600 font-mono">ETD: {c.etd}</span>
                     <span className="text-xs font-bold text-stone-900">₹{c.rate}</span>
                   </div>
@@ -501,7 +501,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 p-4 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -509,7 +509,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
             placeholder="Search by Order ID, AWB Code, Courier, Consignee Name, or City..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-[#FAF9F5] border border-stone-300 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#28328c]"
+            className="w-full pl-10 pr-4 py-2 bg-[#E6D7C3] border border-[#C85A3E]/60 rounded-xl text-xs text-stone-900 focus:outline-hidden focus:border-[#0D3B4E]"
           />
         </div>
 
@@ -529,8 +529,8 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
               onClick={() => setStatusFilter(tab.id as any)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 statusFilter === tab.id
-                  ? 'bg-stone-900 text-white shadow-2xs'
-                  : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+                  ? 'bg-[#5A6B44] text-white shadow-2xs'
+                  : 'bg-[#E6D7C3] hover:bg-[#DCCAB2] text-stone-700'
               }`}
             >
               {tab.label}
@@ -540,8 +540,8 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
       </div>
 
       {/* Shipments Table */}
-      <div className="bg-white rounded-2xl border border-stone-200/90 shadow-2xs overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-stone-200 flex items-center justify-between">
+      <div className="bg-[#F2E9DC] rounded-2xl border border-[#C85A3E]/40 shadow-2xs overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#C85A3E]/40 flex items-center justify-between">
           <h3 className="text-sm font-serif font-bold text-stone-900">
             Shiprocket Live Fulfilment Roster ({filteredList.length} Consignments)
           </h3>
@@ -553,7 +553,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 bg-[#FAF9F5] text-stone-600 uppercase tracking-wider text-[10px]">
+              <tr className="border-b border-[#C85A3E]/40 bg-[#E6D7C3] text-stone-600 uppercase tracking-wider text-[10px]">
                 <th className="py-3 px-4">Order &amp; Consignee</th>
                 <th className="py-3 px-4">AWB &amp; Courier</th>
                 <th className="py-3 px-4">Destination</th>
@@ -563,7 +563,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-[#C85A3E]/25">
               {filteredList.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-stone-500 text-xs">
@@ -577,7 +577,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
                   const isReady = shipment.status === 'READY_TO_SHIP' || shipment.status === 'AWAITING_PROCESSING' || shipment.status === 'NEW';
 
                   return (
-                    <tr key={order.id} className="hover:bg-stone-50/80 transition-colors">
+                    <tr key={order.id} className="hover:bg-[#E6D7C3] transition-colors">
                       {/* Order & Customer */}
                       <td className="py-3.5 px-4">
                         <div className="font-bold text-stone-900 flex items-center gap-1.5">
@@ -601,7 +601,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
 
                       {/* AWB & Courier Partner */}
                       <td className="py-3.5 px-4">
-                        <div className="font-mono text-xs font-bold text-[#28328c] flex items-center gap-1">
+                        <div className="font-mono text-xs font-bold text-[#0D3B4E] flex items-center gap-1">
                           <span>{shipment.awbCode}</span>
                         </div>
                         <div className="text-[11px] text-stone-600 font-medium mt-0.5">
@@ -658,7 +658,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
                         <button
                           type="button"
                           onClick={() => setActiveTrackingShipment({ order, shipment })}
-                          className="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
+                          className="px-2.5 py-1 bg-[#E6D7C3] hover:bg-[#DCCAB2] text-stone-800 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
                         >
                           <MapPin className="w-3 h-3" />
                           <span>Track</span>
@@ -668,7 +668,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
                         <button
                           type="button"
                           onClick={() => handlePrintLabel(order, shipment)}
-                          className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-[#28328c] border border-blue-200 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
+                          className="px-2.5 py-1 bg-blue-50 hover:bg-blue-100 text-[#0D3B4E] border border-blue-200 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer inline-flex items-center gap-1"
                           title="Print Shiprocket Thermal Shipping Label"
                         >
                           <Printer className="w-3 h-3" />
@@ -680,7 +680,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
                           <button
                             type="button"
                             onClick={() => handleMarkShipped(order, shipment)}
-                            className="px-2.5 py-1 bg-[#8B1E2D] hover:bg-[#721824] text-white rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1"
+                            className="px-2.5 py-1 bg-[#5A6B44] hover:bg-[#48573A] text-white rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1"
                           >
                             <Send className="w-3 h-3" />
                             <span>Dispatch</span>
@@ -703,10 +703,10 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
           aria-modal="true"
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 animate-in fade-in"
         >
-          <div className="bg-white max-w-lg w-full rounded-2xl p-6 shadow-2xl border border-stone-200 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+          <div className="bg-[#F2E9DC] max-w-lg w-full rounded-2xl p-6 shadow-2xl border border-[#C85A3E]/40 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#C85A3E]/40">
               <div className="flex items-center gap-2">
-                <Truck className="w-5 h-5 text-[#28328c]" />
+                <Truck className="w-5 h-5 text-[#0D3B4E]" />
                 <div>
                   <h3 className="font-serif font-bold text-base text-stone-900">
                     Live Shiprocket Courier Tracking
@@ -725,7 +725,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
               </button>
             </div>
 
-            <div className="p-3 bg-[#FAF9F5] rounded-xl border border-stone-200 text-xs space-y-1">
+            <div className="p-3 bg-[#E6D7C3] rounded-xl border border-[#C85A3E]/40 text-xs space-y-1">
               <p><strong>Order:</strong> {activeTrackingShipment.order.id}</p>
               <p><strong>Consignee:</strong> {activeTrackingShipment.order.shippingAddress.fullName}</p>
               <p><strong>Delivery Address:</strong> {activeTrackingShipment.order.shippingAddress.addressLine1}, {activeTrackingShipment.order.shippingAddress.city}, {activeTrackingShipment.order.shippingAddress.state} - {activeTrackingShipment.order.shippingAddress.pincode}</p>
@@ -737,10 +737,10 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
               <h4 className="text-xs font-bold uppercase tracking-wider text-stone-700">
                 Courier Transit History
               </h4>
-              <div className="space-y-3 relative before:absolute before:inset-0 before:left-3 before:w-0.5 before:bg-stone-200">
+              <div className="space-y-3 relative before:absolute before:inset-0 before:left-3 before:w-0.5 before:bg-[#DCCAB2]">
                 {activeTrackingShipment.shipment.trackingHistory.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-3 relative pl-6">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#28328c] ring-4 ring-white absolute left-2 top-1" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0D3B4E] ring-4 ring-white absolute left-2 top-1" />
                     <div className="text-xs">
                       <p className="font-bold text-stone-900">{item.activity}</p>
                       <p className="text-[11px] text-stone-500">{item.location} · {item.date}</p>
@@ -750,11 +750,11 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-stone-200">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#C85A3E]/40">
               <button
                 type="button"
                 onClick={() => handlePrintLabel(activeTrackingShipment.order, activeTrackingShipment.shipment)}
-                className="px-4 py-2 bg-blue-50 text-[#28328c] border border-blue-200 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 bg-blue-50 text-[#0D3B4E] border border-blue-200 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1.5"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print Thermal Label</span>
@@ -762,7 +762,7 @@ export const ShiprocketControlCentre: React.FC<ShiprocketControlCentreProps> = (
               <button
                 type="button"
                 onClick={() => setActiveTrackingShipment(null)}
-                className="px-4 py-2 bg-stone-900 text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-[#5A6B44] text-white text-xs font-bold uppercase tracking-wider rounded-xl cursor-pointer"
               >
                 Close
               </button>

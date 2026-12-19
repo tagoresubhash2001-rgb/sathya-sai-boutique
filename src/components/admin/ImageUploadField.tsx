@@ -85,7 +85,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
           {label}
         </label>
         {aspectRatioLabel && (
-          <span className="text-[10px] text-[#8B6B3D] font-medium bg-[#FAF2E6] px-2 py-0.5 rounded-md border border-[#E8D8C4]">
+          <span className="text-[10px] text-[#0D3B4E] font-medium bg-[#F2E9DC] px-2 py-0.5 rounded-md border border-[#C85A3E]/40">
             {aspectRatioLabel}
           </span>
         )}
@@ -94,7 +94,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
         {/* Preview Container */}
         <div
-          className={`relative shrink-0 overflow-hidden bg-stone-100 border border-stone-300 shadow-2xs ${
+          className={`relative shrink-0 overflow-hidden bg-[#E6D7C3] border border-[#C85A3E]/60 shadow-2xs ${
             isCircular
               ? 'w-20 h-20 rounded-full'
               : 'w-24 h-24 rounded-2xl'
@@ -113,7 +113,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
               <button
                 type="button"
                 onClick={() => onChange('')}
-                className="absolute top-1 right-1 p-1 bg-stone-900/80 hover:bg-rose-900 text-white rounded-full transition-colors"
+                className="absolute top-1 right-1 p-1 bg-[#5A6B44]/90 hover:bg-rose-900 text-white rounded-full transition-colors"
                 title="Remove image"
               >
                 <X className="w-3 h-3" />
@@ -125,7 +125,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
 
           {isUploading && (
             <div className="absolute inset-0 bg-black/60 backdrop-blur-2xs flex flex-col items-center justify-center text-white">
-              <Loader2 className="w-5 h-5 animate-spin text-[#D4AF37]" />
+              <Loader2 className="w-5 h-5 animate-spin text-[#C85A3E]" />
               <span className="text-[9px] font-bold mt-1">{progress}%</span>
             </div>
           )}
@@ -141,8 +141,8 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
             onClick={() => fileInputRef.current?.click()}
             className={`p-3.5 border-2 border-dashed rounded-xl cursor-pointer text-center transition-all ${
               dragActive
-                ? 'border-[#8B1E2D] bg-[#FAF2E6]'
-                : 'border-stone-300 hover:border-stone-500 bg-white hover:bg-[#FAF9F5]'
+                ? 'border-[#C85A3E] bg-[#F2E9DC]'
+                : 'border-[#C85A3E]/60 hover:border-[#C85A3E] bg-[#F2E9DC] hover:bg-[#E6D7C3]'
             }`}
           >
             <input
@@ -157,7 +157,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
               }}
             />
             <div className="flex items-center justify-center gap-2 text-xs font-semibold text-stone-800">
-              <Upload className="w-4 h-4 text-[#8B6B3D]" />
+              <Upload className="w-4 h-4 text-[#0D3B4E]" />
               <span>Click to Upload or Drag &amp; Drop Image</span>
             </div>
             <p className="text-[10px] text-stone-500 mt-1">
@@ -173,7 +173,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
               value={value}
               onChange={(e) => onChange(e.target.value)}
               placeholder="https://images.unsplash.com/..."
-              className="flex-1 px-3 py-1.5 bg-white border border-stone-200 rounded-lg text-xs text-stone-800 focus:outline-hidden focus:border-stone-900"
+              className="flex-1 px-3 py-1.5 bg-[#F2E9DC] border border-[#C85A3E]/40 rounded-lg text-xs text-stone-800 focus:outline-hidden focus:border-[#5A6B44]"
             />
           </div>
         </div>

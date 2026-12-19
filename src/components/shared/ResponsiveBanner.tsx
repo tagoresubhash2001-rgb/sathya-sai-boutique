@@ -55,7 +55,7 @@ export const ResponsiveBanner: React.FC<ResponsiveBannerProps> = ({
     <section
       id={id}
       aria-label={title}
-      className={`relative w-full rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden bg-stone-950 text-white shadow-xl my-2 sm:my-4 transition-all duration-300 ${
+      className={`relative w-full rounded-2xl sm:rounded-3xl lg:rounded-[2rem] overflow-hidden bg-[#48573A] text-white shadow-xl my-2 sm:my-4 transition-all duration-300 ${
         compact ? 'min-h-[260px] sm:min-h-[320px]' : 'min-h-[360px] sm:min-h-[440px] lg:min-h-[480px]'
       }`}
     >
@@ -85,7 +85,7 @@ export const ResponsiveBanner: React.FC<ResponsiveBannerProps> = ({
         {/* Optional Breadcrumb inside banner or pill */}
         {badge && (
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#D4AF37] border border-[#D4AF37]/30 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] backdrop-blur-xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#C85A3E] border border-[#C85A3E]/30 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] backdrop-blur-xs">
               {badge}
             </span>
           </div>
@@ -111,7 +111,7 @@ export const ResponsiveBanner: React.FC<ResponsiveBannerProps> = ({
                 <Link
                   to={ctaLink}
                   onClick={onCtaClick}
-                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-white text-stone-950 hover:bg-[#D4AF37] hover:text-stone-950 active:scale-95 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 flex items-center gap-2 shadow-md cursor-pointer shrink-0"
+                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-[#5A6B44] text-white hover:bg-[#48573A] hover:text-white active:scale-95 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 flex items-center gap-2 shadow-md cursor-pointer shrink-0"
                 >
                   <span>{ctaText}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -120,7 +120,7 @@ export const ResponsiveBanner: React.FC<ResponsiveBannerProps> = ({
                 <button
                   type="button"
                   onClick={onCtaClick}
-                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-white text-stone-950 hover:bg-[#D4AF37] hover:text-stone-950 active:scale-95 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 flex items-center gap-2 shadow-md cursor-pointer shrink-0"
+                  className="px-6 sm:px-8 py-3 sm:py-3.5 bg-[#5A6B44] text-white hover:bg-[#48573A] hover:text-white active:scale-95 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 flex items-center gap-2 shadow-md cursor-pointer shrink-0"
                 >
                   <span>{ctaText}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -135,7 +135,7 @@ export const ResponsiveBanner: React.FC<ResponsiveBannerProps> = ({
                   onClick={handleSecondaryClick}
                   className="px-5 sm:px-7 py-3 sm:py-3.5 bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/30 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 backdrop-blur-xs flex items-center gap-2 cursor-pointer shrink-0"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#C85A3E]" />
                   <span>{secondaryCtaText}</span>
                 </Link>
               ) : (
@@ -144,7 +144,7 @@ export const ResponsiveBanner: React.FC<ResponsiveBannerProps> = ({
                   onClick={handleSecondaryClick}
                   className="px-5 sm:px-7 py-3 sm:py-3.5 bg-white/10 hover:bg-white/20 active:scale-95 text-white border border-white/30 text-xs font-bold uppercase tracking-[0.16em] rounded-full transition-all duration-200 backdrop-blur-xs flex items-center gap-2 cursor-pointer shrink-0"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#C85A3E]" />
                   <span>{secondaryCtaText}</span>
                 </button>
               )
