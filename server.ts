@@ -431,13 +431,8 @@ if (fs.existsSync(DIST_DIR)) {
 
 export default app;
 
-const isDirectRun = Boolean(
-  process.argv[1] &&
-  (process.argv[1].endsWith('server.ts') || process.argv[1].endsWith('server.js')) &&
-  !process.argv.includes('--test')
-);
-
-if (isDirectRun && process.env.NODE_ENV !== 'test') {
+// Always start listening (Hostinger starts the app through its own loader)
+if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
     console.log(`[Sree Sathya Sai Silks] Server listening on port ${PORT} (Razorpay ${GATEWAY_MODE} mode)`);
   });
