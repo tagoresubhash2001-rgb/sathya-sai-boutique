@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { fetchPublicCatalog, fetchAdminCatalog, saveAdminCatalog } from '../services/catalogApi';
+import { submitOrder, fetchAdminOrders, adminOrderApi } from '../services/ordersApi';
 import {
   Product,
   CartItem,
@@ -161,7 +162,7 @@ interface CartContextType {
 
   // Orders
   setOrders: React.Dispatch<React.SetStateAction<Order[]>>;
-  placeOrder: (orderData: Omit<Order, 'id' | 'date' | 'orderStatus' | 'items' | 'subtotal' | 'discount' | 'total' | 'trackingNumber' | 'estimatedDelivery'> & { customOrderId?: string }) => Order;
+  placeOrder: (orderData: Omit<Order, 'id' | 'date' | 'orderStatus' | 'items' | 'subtotal' | 'discount' | 'total' | 'trackingNumber' | 'estimatedDelivery'> & { customOrderId?: string; keepCart?: boolean }) => Order;
   confirmOnlineOrderPayment: (orderId: string, phonePeRecord: PhonePePaymentRecord) => void;
   updateOrderStatus: (orderId: string, status: Order['orderStatus'], trackingNumber?: string) => void;
   trackOrderFromFirestore: (orderId: string) => Promise<Order | null>;
@@ -215,6 +216,7 @@ interface CartContextType {
   setIsEnquiryOpen: (open: boolean) => void;
   isAdminView: boolean;
   reloadCatalog: () => Promise<void>;
+  replaceOrder: (order: Order) => void;
   setIsAdminView: (admin: boolean) => void;
   selectedProduct: Product | null;
   setSelectedProduct: (p: Product | null) => void;
@@ -320,6 +322,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setCategories(c.categories);
         adminCatalogLoadedRef.current = true;
       }
+      // The admin sees every customer order from the store server
+      const serverOrders = await fetchAdminOrders();
+      if (serverOrders) setOrders(serverOrders);
     } else {
       const c = await fetchPublicCatalog();
       if (c && !isCatalogAdminRef.current) {
@@ -764,7 +769,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     orderData: Omit<
       Order,
       'id' | 'date' | 'orderStatus' | 'items' | 'subtotal' | 'discount' | 'total' | 'trackingNumber' | 'estimatedDelivery'
-    > & { customOrderId?: string }
+    > & { customOrderId?: string; keepCart?: boolean }
   ): Order => {
     const orderId = orderData.customOrderId || `SSS-2026-${Math.floor(10000 + Math.random() * 90000)}`;
     const now = new Date();
@@ -868,6 +873,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     setOrders((prev) => [newOrder, ...prev]);
     saveOrderToFirestore(newOrder);
+    submitOrder(newOrder);
 
     if (isConfirmed) {
       addAuditLog('New Order Placed', 'Orders', `Order ${orderId} placed for ₹${finalTotal} by ${orderData.shippingAddress.fullName}`);
@@ -893,7 +899,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           console.warn('WhatsApp alert dispatch error:', err);
         });
 
-      clearCart();
+      // COD keeps the cart until the store server has saved the order (checkout clears it then)
+      if (!orderData.keepCart) clearCart();
     }
 
     return newOrder;
@@ -984,6 +991,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     clearCart();
   };
 
+  const replaceOrder = (order: Order) => {
+    setOrders((prev) => (prev.some((o) => o.id === order.id) ? prev.map((o) => (o.id === order.id ? order : o)) : [order, ...prev]));
+  };
+
   const updateOrderStatus = (orderId: string, status: Order['orderStatus'], trackingNumber?: string) => {
     setOrders((prev) => {
       const updatedList = prev.map((o) => {
@@ -1001,6 +1012,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return updatedList;
     });
     addAuditLog('Order Status Updated', 'Orders', `Order ${orderId} status changed to ${status}`);
+    if (isCatalogAdminRef.current) {
+      adminOrderApi
+        .patch(orderId, { orderStatus: status, ...(trackingNumber ? { trackingNumber } : {}) })
+        .catch((err) => showToast(`Order status not saved on server: ${err.message}`, 'error'));
+    }
     showToast(`Order ${orderId} updated to ${status}.`, 'info');
   };
 
@@ -1400,6 +1416,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setIsEnquiryOpen,
         isAdminView,
         reloadCatalog,
+        replaceOrder,
         setIsAdminView,
         selectedProduct,
         setSelectedProduct,

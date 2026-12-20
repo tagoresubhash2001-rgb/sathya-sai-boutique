@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { submitOrder } from '../services/ordersApi';
 import { useCart } from '../context/CartContext';
 import { OrderAddress, Order } from '../types';
 import {
@@ -35,6 +36,7 @@ export const CheckoutModal: React.FC = () => {
     placeOrder,
     setIsTrackingOpen,
     showToast,
+    clearCart,
   } = useCart();
 
   const [step, setStep] = useState<'details' | 'payment' | 'confirmation'>('details');
@@ -122,7 +124,17 @@ export const CheckoutModal: React.FC = () => {
         paymentMethod: 'cod',
         paymentStatus: 'pending',
         couponCode: appliedCoupon?.code,
+        keepCart: true,
       });
+      const saved = await submitOrder(order);
+      if (!saved.success) {
+        const msg = saved.error || 'Could not place your order. Please try again.';
+        setPaymentError(msg);
+        showToast(msg, 'error');
+        setIsSubmitting(false);
+        return;
+      }
+      clearCart();
       setCreatedOrder(order);
       setIsSubmitting(false);
       setStep('confirmation');
@@ -136,8 +148,8 @@ export const CheckoutModal: React.FC = () => {
     const orderRef = `SSS-2026-${Math.floor(10000 + Math.random() * 90000)}`;
 
     try {
-      // 1. Create pending order on client and sync to Firestore
-      placeOrder({
+      // 1. Create the order and save it on the store server (the server sets the amount to pay)
+      const pendingOrder = placeOrder({
         shippingAddress: address,
         shippingMethod,
         shippingCost: shippingFee,
@@ -147,10 +159,13 @@ export const CheckoutModal: React.FC = () => {
         customOrderId: orderRef,
       });
 
+      const saved = await submitOrder(pendingOrder);
+      if (!saved.success) throw new Error(saved.error || 'Could not save your order. Please try again.');
+
       // 2. Create Razorpay hosted payment on backend
       const result = await initiateOnlinePayment({
         orderId: orderRef,
-        amount: finalTotal,
+        amount: saved.total || finalTotal,
         customerName: address.fullName || 'Valued Patron',
         customerPhone: address.phone || '',
         customerEmail: (address as any).email || '',

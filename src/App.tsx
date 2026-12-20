@@ -22,6 +22,7 @@ import { AccountModal } from './components/AccountModal';
 import { ToastContainer } from './components/ToastContainer';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
+const PrintSlipPage = lazy(() => import('./pages/PrintSlipPage').then((m) => ({ default: m.PrintSlipPage })));
 const BulkUploadPage = lazy(() => import('./pages/BulkUploadPage').then((m) => ({ default: m.BulkUploadPage })));
 const PageLoader = () => (
   <div className="min-h-[60vh] flex items-center justify-center">
@@ -93,6 +94,7 @@ export default function App() {
       <ScrollToTop />
       <CartProvider>
         <Routes>
+          <Route path="/admin/print/:orderId" element={<Suspense fallback={<PageLoader />}><PrintSlipPage /></Suspense>} />
           <Route path="/bulk-upload/:token" element={<Suspense fallback={<PageLoader />}><BulkUploadPage /></Suspense>} />
           <Route path="/admin" element={<AdminRouteWrapper />} />
           <Route path="/admin/login" element={<AdminRouteWrapper />} />

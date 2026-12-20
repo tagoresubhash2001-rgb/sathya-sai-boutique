@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Order, PhonePePaymentRecord } from '../../types';
 import { verifyOnlinePayment } from '../../services/paymentService';
+import { adminOrderApi } from '../../services/ordersApi';
 import {
   CreditCard,
   CheckCircle,
@@ -23,12 +24,14 @@ import {
 interface PhonePeControlCentreProps {
   orders: Order[];
   onUpdateOrder: (order: Order) => void;
+  replaceOrder?: (order: Order) => void;
   onOpenOrderDetail?: (order: Order) => void;
   showToast: (msg: string, type?: 'success' | 'info' | 'error') => void;
 }
 
 export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
   orders,
+  replaceOrder,
   onUpdateOrder,
   onOpenOrderDetail,
   showToast
@@ -176,30 +179,21 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
   };
 
   // Record a refund that was already processed in the Razorpay Dashboard
-  const handleExecuteRefund = () => {
+  // Refund through Razorpay from here (the money goes back to the customer's account)
+  const handleExecuteRefund = async () => {
     if (!refundModalOrder) return;
-    const prev: PhonePePaymentRecord = refundModalOrder.phonePe || {
-      merchantTransactionId: '—',
-      phonePeTransactionId: '—',
-      amount: refundModalOrder.total,
-      status: 'PAYMENT_SUCCESS' as const,
-      paymentInstrument: { type: 'UPI_INTENT' as const },
-      initiatedAt: refundModalOrder.date
-    };
-    const updatedOrder: Order = {
-      ...refundModalOrder,
-      orderStatus: 'cancelled',
-      phonePe: {
-        ...prev,
-        status: 'REFUNDED',
-        refundAmount,
-        refundReason,
-        refundInitiatedAt: new Date().toISOString()
-      }
-    };
-    onUpdateOrder(updatedOrder);
-    setRefundModalOrder(null);
-    showToast(`Refund of ₹${refundAmount.toLocaleString('en-IN')} recorded for ${refundModalOrder.id}.`, 'success');
+    if (!window.confirm(`Refund ₹${refundAmount.toLocaleString('en-IN')} to ${refundModalOrder.shippingAddress.fullName} through Razorpay? This sends money back and cannot be undone.`)) return;
+    setIsProcessingRefund(true);
+    try {
+      const data = await adminOrderApi.refund(refundModalOrder.id, refundAmount, refundReason);
+      replaceOrder?.(data.order);
+      setRefundModalOrder(null);
+      showToast(`Razorpay refund of ₹${refundAmount.toLocaleString('en-IN')} started for ${refundModalOrder.id} (${data.refund.id}).`, 'success');
+    } catch (err: any) {
+      showToast(err.message || 'Refund failed', 'error');
+    } finally {
+      setIsProcessingRefund(false);
+    }
   };
 
   return (
@@ -220,7 +214,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                   </span>
                 </h2>
                 <p className="text-xs text-stone-500">
-                  Online orders paid through Razorpay. Re-check status with Razorpay; refunds are issued from the Razorpay Dashboard.
+                  Online orders paid through Razorpay. Re-check status and refund payments here.
                 </p>
               </div>
             </div>
@@ -503,7 +497,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                             type="button"
                             onClick={() => handleOpenRefund(order, phonePe)}
                             className="px-2.5 py-1 bg-purple-50 hover:bg-purple-100 text-[#0D3B4E] border border-purple-200 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer"
-                            title="Record a refund issued in the Razorpay Dashboard"
+                            title="Refund this payment through Razorpay"
                           >
                             Refund
                           </button>
@@ -530,7 +524,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
               <div className="flex items-center gap-2">
                 <RotateCcw className="w-5 h-5 text-[#0D3B4E]" />
                 <h3 className="font-serif font-bold text-base text-stone-900">
-                  Record Refund
+                  Refund via Razorpay
                 </h3>
               </div>
               <button
@@ -549,9 +543,8 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
             </div>
 
             <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900">
-              First process the refund in the{' '}
-              <a href="https://dashboard.razorpay.com/app/payments" target="_blank" rel="noreferrer" className="underline font-semibold">Razorpay Dashboard</a>
-              {' '}(Payments → select payment → Issue Refund). This button only records it on the order.
+              The refund is sent through Razorpay to the customer's original payment method (usually 5–7 working days).
+              Razorpay keeps its refund fee rules.
             </div>
 
             <div className="space-y-3 text-xs">
@@ -599,7 +592,7 @@ export const PhonePeControlCentre: React.FC<PhonePeControlCentreProps> = ({
                 disabled={isProcessingRefund}
                 className="px-5 py-2 bg-[#0D3B4E] hover:bg-[#0D3B4E] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
               >
-                {`Mark Refunded ₹${refundAmount.toLocaleString('en-IN')}`}
+                {isProcessingRefund ? 'Refunding…' : `Refund ₹${refundAmount.toLocaleString('en-IN')} via Razorpay`}
               </button>
             </div>
           </div>

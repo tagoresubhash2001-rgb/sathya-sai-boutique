@@ -5,6 +5,7 @@ import path from 'path';
 import { readJson, writeJson, UPLOAD_DIR, DATA_DIR, isWritable } from './store';
 import { requireAdmin, getAdminFromRequest } from './auth';
 import seedCatalog from '../src/data/seedCatalog.json';
+import { generateProductDescription } from '../src/utils/describe';
 
 type Catalog = { products: any[]; categories: any[]; updatedAt: string };
 export const SIZE_OPTIONS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
@@ -26,6 +27,7 @@ function loadCatalog(): Catalog {
   return seeded;
 }
 let catalog = loadCatalog();
+export const getCatalogProducts = () => catalog.products;
 function saveCatalog() {
   catalog.updatedAt = new Date().toISOString();
   writeJson('catalog.json', catalog);
@@ -76,7 +78,7 @@ function cleanItem(raw: any): BulkItem | null {
   const price = Math.round(Number(raw?.price) || 0);
   const mrp = Math.round(Number(raw?.mrp) || 0) || price;
   if (!title || !image || price <= 0) return null;
-  if (!image.startsWith('/uploads/')) return null;
+  if (!image.startsWith('/uploads/') && !image.startsWith('/wp-content/uploads/')) return null;
   const sizes = Array.isArray(raw?.sizes)
     ? raw.sizes.map((s: any) => str(s, 10)).filter((s: string) => SIZE_OPTIONS.includes(s))
     : [];
@@ -172,8 +174,18 @@ function itemsToProducts(items: BulkItem[], publish: boolean, submitter: string)
       reviewCount: 0,
       image: images[0],
       additionalImages: images.slice(1),
-      description: group.find((g) => g.description)?.description || '',
-      highlights: [],
+      ...(() => {
+        const auto = generateProductDescription({
+          title: first.title,
+          colours: colors.map((c) => c.name),
+          categoryName: catLabel(first.category),
+          sizes,
+        });
+        return {
+          description: group.find((g) => g.description)?.description || auto.description,
+          highlights: auto.highlights,
+        };
+      })(),
       isDraft: !publish,
       uploadedBy: submitter,
     });
@@ -243,6 +255,17 @@ export function buildRouter(): Router {
     const name = `${Date.now().toString(36)}-${rid(6)}.${MIME_EXT[m[1]]}`;
     fs.writeFileSync(path.join(dir, name), buf);
     res.json({ success: true, url: `/uploads/${sub}/${name}` });
+  });
+
+  // Admin "Add products" (same form as bulk upload): items -> products, draft or live
+  r.post('/api/admin/products/from-items', express.json({ limit: '2mb' }), requireAdmin, (req, res) => {
+    const raw = Array.isArray(req.body?.items) ? req.body.items.slice(0, 300) : [];
+    const items = raw.map(cleanItem).filter(Boolean) as BulkItem[];
+    if (!items.length) return res.status(400).json({ success: false, error: 'Add at least one product with photo, title and price.' });
+    const created = itemsToProducts(items, Boolean(req.body?.publish), `Admin (${(req as any).adminEmail})`);
+    catalog.products = [...created, ...catalog.products];
+    saveCatalog();
+    res.json({ success: true, productsCreated: created.length, products: created.map((p) => ({ id: p.id, title: p.title })) });
   });
 
   // ---------------- Bulk links (admin)

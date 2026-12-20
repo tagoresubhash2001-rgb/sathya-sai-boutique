@@ -65,7 +65,8 @@ import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { AdminLoginModal } from './AdminLoginModal';
 import { PhonePeControlCentre } from './PhonePeControlCentre';
 import { BulkUploadsCentre } from './BulkUploadsCentre';
-import { ShiprocketControlCentre } from './ShiprocketControlCentre';
+import { AddProductsPanel } from './AddProductsPanel';
+import { ShippingCentre } from './ShippingCentre';
 import { UnifiedOrderDetailModal } from './UnifiedOrderDetailModal';
 
 export const AdminDashboard: React.FC = () => {
@@ -121,6 +122,7 @@ export const AdminDashboard: React.FC = () => {
     backInStockRequests,
     markBackInStockNotified,
     reloadCatalog,
+    replaceOrder,
   } = useCart();
 
   // Active navigation tab
@@ -140,6 +142,7 @@ export const AdminDashboard: React.FC = () => {
     | 'coupons'
     | 'settings'
   >('overview');
+  const [showAddProducts, setShowAddProducts] = useState(false);
 
   // Unified Order Detail Modal State
   const [selectedUnifiedOrder, setSelectedUnifiedOrder] = useState<Order | null>(null);
@@ -723,7 +726,7 @@ export const AdminDashboard: React.FC = () => {
                   }`}
                 >
                   <Truck className="w-4.5 h-4.5 text-[#E6D7C3] shrink-0" />
-                  <span>8. Shiprocket Shipping</span>
+                  <span>8. Shipping &amp; Dispatch</span>
                   <span className="ml-auto text-[10px] px-2 py-0.5 bg-blue-100 text-[#0D3B4E] border border-blue-200 rounded-full font-bold">
                     Air &amp; AWB
                   </span>
@@ -1039,7 +1042,7 @@ export const AdminDashboard: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        handleOpenCreateProduct();
+                        setShowAddProducts(true);
                         setActiveSection('products');
                       }}
                       className="p-4 rounded-xl border border-[#C85A3E]/40 hover:border-[#5A6B44] text-left transition-all hover:shadow-xs group cursor-pointer bg-[#E6D7C3]"
@@ -1672,8 +1675,8 @@ export const AdminDashboard: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={handleOpenCreateProduct}
-                    className="px-4 py-2 bg-[#5A6B44] hover:bg-[#5A6B44] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer self-start sm:self-auto"
+                    onClick={() => setShowAddProducts(true)}
+                    className="px-4 py-2 bg-[#5A6B44] hover:bg-[#48573A] text-white text-xs font-bold uppercase tracking-wider rounded-full transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer self-start sm:self-auto"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add New Product</span>
@@ -2862,6 +2865,7 @@ export const AdminDashboard: React.FC = () => {
             {activeSection === 'payments' && (
               <PhonePeControlCentre
                 orders={orders}
+                replaceOrder={replaceOrder}
                 onUpdateOrder={(updatedOrder) => {
                   updateOrderStatus(updatedOrder.id, updatedOrder.orderStatus);
                 }}
@@ -2874,11 +2878,9 @@ export const AdminDashboard: React.FC = () => {
             {/* SECTION 8: SHIPROCKET COURIER FULFILMENT CENTRE */}
             {/* ---------------------------------------------------------------- */}
             {activeSection === 'shipping' && (
-              <ShiprocketControlCentre
+              <ShippingCentre
                 orders={orders}
-                onUpdateOrder={(updatedOrder) => {
-                  updateOrderStatus(updatedOrder.id, updatedOrder.orderStatus, updatedOrder.trackingNumber);
-                }}
+                replaceOrder={replaceOrder}
                 onOpenOrderDetail={(order) => setSelectedUnifiedOrder(order)}
                 showToast={showToast}
               />
@@ -2910,6 +2912,14 @@ export const AdminDashboard: React.FC = () => {
           updateOrderStatus(orderId, status, tracking);
         }}
       />
+      {showAddProducts && (
+        <AddProductsPanel
+          categories={categories.filter((c) => c.isActive !== false).map((c) => ({ id: c.id, name: c.name }))}
+          onClose={() => setShowAddProducts(false)}
+          onSaved={reloadCatalog}
+          showToast={showToast}
+        />
+      )}
     </div>
   );
 };

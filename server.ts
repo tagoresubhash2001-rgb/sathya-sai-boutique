@@ -6,8 +6,10 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import crypto from 'crypto';
-import { buildRouter } from './server/routes';
+import { buildRouter, getCatalogProducts } from './server/routes';
 import { buildImageRouter } from './server/images';
+import { RAZORPAY_KEY_ID, GATEWAY_MODE, razorpayConfigured, razorpayRequest } from './server/razorpay';
+import { buildOrdersRouter, getStoredOrder, markOrderPaid, setOrderPaymentRef, setCatalogLookup } from './server/orders';
 import { DATA_DIR as STORE_DATA_DIR, UPLOAD_DIR } from './server/store';
 
 dotenv.config();
@@ -38,12 +40,8 @@ app.use('/api', (req, res, next) => {
 });
 
 const PORT = Number(process.env.PORT) || 3001;
-const RAZORPAY_KEY_ID = (process.env.RAZORPAY_KEY_ID || '').trim();
-const RAZORPAY_KEY_SECRET = (process.env.RAZORPAY_KEY_SECRET || '').trim();
 const RAZORPAY_WEBHOOK_SECRET = (process.env.RAZORPAY_WEBHOOK_SECRET || '').trim();
 const APP_URL = (process.env.APP_URL || 'https://sreesathyasaisilks.com').replace(/\/$/, '');
-const GATEWAY_MODE = RAZORPAY_KEY_ID.startsWith('rzp_live_') ? 'LIVE' : 'TEST';
-const RZP_API = 'https://api.razorpay.com/v1';
 
 export interface StoredPayment {
   merchantOrderId: string; // our reference_id sent to Razorpay
@@ -110,30 +108,6 @@ initDurableStorage();
 // -------------------------------------------------------------
 // Razorpay helpers
 // -------------------------------------------------------------
-function razorpayConfigured(): boolean {
-  return Boolean(RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET);
-}
-
-async function razorpayRequest(method: 'GET' | 'POST', endpoint: string, body?: unknown) {
-  const auth = Buffer.from(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`).toString('base64');
-  const res = await fetch(`${RZP_API}${endpoint}`, {
-    method,
-    headers: {
-      Authorization: `Basic ${auth}`,
-      'Content-Type': 'application/json',
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const text = await res.text();
-  let data: any;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    data = { raw: text };
-  }
-  return { ok: res.ok, status: res.status, data };
-}
-
 function publicPaymentView(payment: StoredPayment) {
   return {
     success: true,
@@ -207,7 +181,12 @@ app.post('/api/payment/create', async (req: Request, res: Response) => {
       return res.status(400).json({ success: false, error: 'Valid orderId is required' });
     }
 
-    const numAmount = Number(amount);
+    const storedOrder = getStoredOrder(orderId);
+    if (storedOrder && storedOrder.paymentStatus === 'paid') {
+      return res.status(409).json({ success: false, error: 'This order is already paid.' });
+    }
+    // Charge the total the server calculated for this order, not a number sent by the browser
+    const numAmount = storedOrder ? Number(storedOrder.total) : Number(amount);
     if (isNaN(numAmount) || numAmount < 1) {
       return res.status(400).json({ success: false, error: 'Valid payment amount (minimum ₹1) is required' });
     }
@@ -270,6 +249,7 @@ app.post('/api/payment/create', async (req: Request, res: Response) => {
       customerPhone,
     };
     persistToStorage(paymentRecord);
+    setOrderPaymentRef(orderId, merchantOrderId);
 
     return res.status(200).json({
       success: true,
@@ -320,6 +300,13 @@ app.get('/api/payment/verify/:merchantOrderId', async (req: Request, res: Respon
         if (captured?.payment_id) {
           await enrichWithPaymentDetails(payment, captured.payment_id);
         }
+        markOrderPaid(payment.orderId, {
+          merchantOrderId: payment.merchantOrderId,
+          paymentId: payment.razorpayPaymentId,
+          method: payment.paymentMode,
+          utr: payment.utr,
+          amount: payment.amount,
+        });
       } else if (linkStatus === 'expired') {
         payment.state = 'EXPIRED';
       } else if (linkStatus === 'cancelled') {
@@ -375,6 +362,13 @@ app.post('/api/payment/webhook', async (req: any, res: Response) => {
         payment.utr = pay?.acquirer_data?.rrn || pay?.acquirer_data?.upi_transaction_id || payment.utr;
         payment.updatedAt = new Date().toISOString();
         persistToStorage(payment);
+        markOrderPaid(payment.orderId, {
+          merchantOrderId: payment.merchantOrderId,
+          paymentId: payment.razorpayPaymentId,
+          method: payment.paymentMode,
+          utr: payment.utr,
+          amount: payment.amount,
+        });
       }
     }
     return res.status(200).json({ success: true });
@@ -383,6 +377,10 @@ app.post('/api/payment/webhook', async (req: any, res: Response) => {
     return res.status(200).json({ success: true });
   }
 });
+
+// Orders, Shiprocket shipping and Razorpay refunds
+setCatalogLookup(getCatalogProducts);
+app.use(buildOrdersRouter());
 
 // Catalog, image uploads and bulk-upload links
 app.use(buildRouter());

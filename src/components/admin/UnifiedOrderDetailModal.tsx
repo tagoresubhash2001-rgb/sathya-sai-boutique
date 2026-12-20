@@ -48,26 +48,20 @@ export const UnifiedOrderDetailModal: React.FC<UnifiedOrderDetailModalProps> = (
   };
 
   // Derived or recorded Shiprocket details
-  const shiprocket = order.shiprocket || {
-    shipmentId: `SR_SHP_${order.id.replace(/[^0-9]/g, '')}`,
+  const shiprocket: any = order.shiprocket || {
+    shipmentId: '—',
     orderId: order.id,
-    channelOrderId: `CH_VRB_${order.id.replace(/[^0-9]/g, '')}`,
-    awbCode: order.trackingNumber || `SR${Math.floor(1000000000 + Math.random() * 9000000000)}`,
-    courierName: 'Blue Dart Express Surface/Air',
-    status: isDelivered ? 'DELIVERED' : isShipped ? 'IN_TRANSIT' : 'READY_TO_SHIP',
-    pickupLocation: 'Sree Sathya Sai Silks Flagship, Gandhi Road, Tirupati 517501',
+    channelOrderId: order.id,
+    awbCode: '—',
+    courierName: 'Not dispatched yet',
+    status: isDelivered ? 'DELIVERED' : 'NEW',
+    pickupLocation: '—',
     etd: order.estimatedDelivery,
-    weightKg: 0.85,
-    lengthCm: 32,
-    breadthCm: 24,
-    heightCm: 6,
-    trackingHistory: [
-      {
-        date: order.date,
-        activity: 'Shipment created and manifested via Shiprocket API',
-        location: 'Sree Sathya Sai Silks Flagship, Tirupati'
-      }
-    ]
+    weightKg: 0,
+    lengthCm: 0,
+    breadthCm: 0,
+    heightCm: 0,
+    trackingHistory: [],
   };
 
   return (
